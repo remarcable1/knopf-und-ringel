@@ -39,6 +39,7 @@ const FILES = [
   './js/actions/task.js',
   './js/art/figures.js',
   './js/art/logo.js',
+  './js/art/scenes.js',
   './js/chest/bar.js',
   './js/chest/chest.js',
   './js/config.js',

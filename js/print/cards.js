@@ -1,4 +1,5 @@
-import { boat, captain, gull, island, octopus, waves } from '../art/figures.js';
+import { boat, captain, compass, octopus, waves } from '../art/figures.js';
+import { cardScene } from '../art/scenes.js';
 import { barPicture } from '../chest/bar.js';
 import { LEVEL_TASKS, TASKS } from '../core/tasks.js';
 import { t } from '../i18n/index.js';
@@ -12,20 +13,30 @@ const card = (html, cls = '', attrs = '') =>
 
 const taskCard = x =>
   card(
-    `<header><b>${t('task', { n: x.n })}</b><span>${t('lv')[x.lv]}</span></header><div class="row">${startChest(x)}${restChips(x)}</div>`,
-    'ctask',
+    `${cardScene(x.lv)}<header><b>${t('task', { n: x.n })}</b><span>${t('lv')[x.lv]}</span></header><div class="row">${startChest(x)}${restChips(x)}</div>`,
+    `ctask scene${x.lv} ${x.open.length > 4 ? 'many' : ''}`,
     levelStyle(x.lv),
   );
 
 const solutionCard = list =>
   card(
-    `<header><b>${text().solutions}</b><span>${range(list)}</span></header><div class="four">${list
+    `${compass('rose')}<header><b>${text().solutions}</b><span>${range(list)}</span></header><div class="four">${list
       .map(x => `<div ${levelStyle(x.lv)}><b>${x.n}</b>${solvedChest(x)}</div>`)
       .join('')}</div>`,
     'csol',
   );
 
 const textCard = (title, html, cls = '') => card(`<h2>${title}</h2>${html}`, `ctext ${cls}`);
+
+/** Titelbild einer Insel. Damit hat jede Insel ihren eigenen Stapel, denn auf keiner Karte mischen sich zwei Inseln. */
+const isleCard = (lv, html) =>
+  card(
+    `${cardScene(lv)}<h2>${t('lv')[lv]}</h2><span class="rg">${range(LEVEL_TASKS[lv])}</span><p class="sub">${t('lvSub')[lv]}</p>${html}`,
+    `cisle scene${lv}`,
+    levelStyle(lv),
+  );
+
+const box = (title, html) => `<div class="tip"><b>${title}</b>${html}</div>`;
 
 const PER_SHEET = 8;
 
@@ -35,16 +46,17 @@ export function cardPages() {
     solutions = [];
   for (let i = 0; i < TASKS.length; i += 4) solutions.push(solutionCard(TASKS.slice(i, i + 4)));
 
+  const titles = [
+    `${captain('host', 'point')}${box(t('r5h'), `<p>${t('r5p')}</p>`)}`,
+    octopus('host', 'happy'),
+    boat('host', 'worry', 'worry'),
+    octopus('host', 'worry'),
+    box(t('secretH'), `<p>${t('secretP')} ${t('secretSteps')[1]}</p>`) +
+      '<img class="host" src="./assets/img/chest-drawer.webp" alt="">',
+  ];
+
   const sides = [
-    card(
-      `${gull('g1')}<h1>${gameName()}</h1><h2>${T.cards}</h2><p>${T.cardsSub}</p>${boat()}${waves()}`,
-      'ccover',
-    ),
-    textCard(t('w1H'), `<p>${t('w1P')}</p>${boat('', 'worry', 'worry')}`),
-    textCard(
-      T.isles,
-      `<div class="isles">${LEVEL_TASKS.map((l, i) => `<div ${levelStyle(i)}>${island(i)}<b>${t('lv')[i]}</b><span>${range(l)}</span></div>`).join('')}</div>`,
-    ),
+    card(`<h1>${gameName()}</h1><h2>${T.cards}</h2><p>${t('w1P')}</p>${boat()}${waves()}`, 'ccover'),
     textCard(T.playH, `${numbered(T.play)}<p>${T.one} ${T.solCards}</p>`, 'dense'),
     textCard(t('r2h'), `<p>${t('r2p')}</p>${fitsRow()}`),
     textCard(T.readH, numbered(T.read), 'dense'),
@@ -52,15 +64,10 @@ export function cardPages() {
       t('r4h'),
       `<p>${t('r4p')}</p><div class="sides">${barPicture(7, 0)}${barPicture(7, 1)}</div><p>${T.colors}</p>`,
     ),
-    textCard(t('r5h'), `<p>${t('r5p')}</p>${octopus('low', 'point')}`),
     textCard(t('r7h'), `<p>${t('r7p')}</p>${duoScene(0)}`),
-    ...TASKS.map(taskCard),
+    ...LEVEL_TASKS.flatMap((l, lv) => [isleCard(lv, titles[lv]), ...l.map(taskCard)]),
     ...solutions,
     textCard(T.backH, `<p>${T.backP}</p><div class="qrs">${qrCodes()}</div>${captain('low', 'hello')}`),
-    textCard(
-      t('secretH'),
-      `<p>${t('secretP')} ${t('secretSteps')[1]}</p><img src="./assets/img/chest-drawer.webp" alt="">`,
-    ),
   ];
 
   const none = '<div class="card"></div>',

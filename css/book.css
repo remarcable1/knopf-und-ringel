@@ -736,3 +736,136 @@
 #print .four b::before {
   display: none;
 }
+
+/* Schatzkarten im Stil ihrer Insel, Bilder: js/art/scenes.js */
+#print .scenebg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#print .card .in > :not(.scenebg, .low, .boat, .waves, .rose, .host) {
+  position: relative;
+}
+#print .scene0 .in {
+  background: linear-gradient(#a9e4f5, #e6f8f6 60%);
+}
+#print .scene1 .in {
+  background: linear-gradient(#a6e6cf, #e8fbe6 65%);
+}
+#print .scene2 .in {
+  background: linear-gradient(#b4cde6, #e4eef7 60%);
+}
+#print .scene3 .in {
+  background: linear-gradient(#ffb48f, #ffe6c4 60%);
+}
+#print .scene4 .in {
+  background: linear-gradient(#b7a3ef, #e2d8ff 65%);
+}
+#print .ctask .in {
+  padding-left: 1mm;
+}
+#print .ctask header {
+  padding-left: 2.5mm;
+}
+#print .ctask .row {
+  justify-content: flex-start;
+  gap: 1mm;
+}
+#print .ctask .rest {
+  width: 14.5mm;
+  margin-top: 0.5mm;
+  gap: 0.7mm;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+}
+#print .ctask .rest span {
+  width: 100%;
+  text-align: center;
+}
+#print .ctask .rest b {
+  margin: 0 2mm;
+  border: 0.4mm solid #fff;
+}
+#print .ctask.many .rest {
+  gap: 0.8mm;
+}
+#print .ctask.many .rest b {
+  width: 6.8mm;
+  height: 6.8mm;
+  margin: 0;
+  font-size: 11.5pt;
+}
+#print .cisle .in {
+  color: var(--lci);
+  text-align: center;
+  padding: 5mm 3mm 3mm;
+}
+#print .cisle h2 {
+  font-size: 19pt;
+  line-height: 1.1;
+}
+#print .cisle .rg {
+  display: inline-block;
+  margin-top: 2mm;
+  background: var(--ls);
+  color: var(--lsi);
+  border-radius: 9mm;
+  padding: 1.3mm 3.5mm;
+  font: 600 9.5pt/1 var(--display);
+}
+#print .cisle .host {
+  position: absolute;
+  left: 3mm;
+  bottom: 8mm;
+  width: 45mm;
+}
+#print .cisle.scene0 .host {
+  bottom: 3mm;
+  width: 25mm;
+}
+#print .cisle.scene2 .host {
+  bottom: 11mm;
+  width: 43mm;
+}
+#print .cisle.scene4 .host {
+  bottom: 1.5mm;
+  width: 33mm;
+}
+#print .cisle .sub {
+  margin-top: 2mm;
+  font-size: 10.5pt;
+  line-height: 1.3;
+}
+#print .cisle .tip {
+  margin-top: 2.5mm;
+  background: #fffdf6;
+  color: #12303d;
+  border-radius: 3mm;
+  padding: 2.5mm 3mm;
+  text-align: left;
+  font-size: 9.4pt;
+  line-height: 1.3;
+}
+#print .cisle .tip b {
+  font: 600 11.5pt/1.2 var(--display);
+}
+#print .ccover .in {
+  padding-top: 5mm;
+}
+#print .ccover p {
+  font-size: 9.6pt;
+  line-height: 1.3;
+  margin-top: 2mm;
+}
+#print .csol .in {
+  background: url('../assets/img/parchment.webp') center / 118% 112%;
+}
+#print .csol .rose {
+  position: absolute;
+  width: 34mm;
+  left: 14.5mm;
+  top: 31mm;
+  opacity: 0.25;
+}
