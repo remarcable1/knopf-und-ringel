@@ -204,7 +204,7 @@ export function chestHTML(o = {}) {
       still.filter(b => b.kind !== 'help1'),
     )}</div><div class="pieces">${moving.map(b => piece(name, b, o)).join('')}</div>${frame(name, 'marks', marks(name, pair, clash))}${extra}</div>`;
   };
-  return `<div class="scene"><div class="chest ${state}${half ? ` just-${half}` : ''}">${part('lid', `${ROOF}<i class="lidfront"></i>`)}${part('box', '<i class="front"></i>')}</div></div>`;
+  return `<div class="table3d"><div class="chest ${state}${half ? ` just-${half}` : ''}">${part('lid', `${ROOF}<i class="lidfront"></i>`)}${part('box', '<i class="front"></i>')}</div></div>`;
 }
 
 /** An welchen Feldern treffen zwei Knöpfe oder zwei Ringe aufeinander? */

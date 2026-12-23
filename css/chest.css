@@ -8,7 +8,7 @@
   margin: 0 auto;
   touch-action: manipulation;
 }
-.scene {
+.table3d {
   position: absolute;
   left: calc(9 * var(--mm));
   top: calc(-26 * var(--mm));
@@ -57,12 +57,12 @@
   overflow: hidden;
 }
 /* Nur Riegel und Plätze reagieren auf Tippen, sonst fängt im Räumlichen eine andere Ebene den Finger ab */
-.scene,
-.scene * {
+.table3d,
+.table3d * {
   pointer-events: none;
 }
-.scene [data-act],
-.scene [data-act] * {
+.table3d [data-act],
+.table3d [data-act] * {
   pointer-events: auto;
 }
 .reliefs,
@@ -132,7 +132,7 @@
 .fold:has(.just-box) {
   aspect-ratio: 182 / 164;
 }
-.scene:has(.just-box) {
+.table3d:has(.just-box) {
   top: calc(-138 * var(--mm));
 }
 

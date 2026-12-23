@@ -324,6 +324,13 @@ describe('Darstellung', { concurrency: 4 }, () => {
           for (const view of ['home', 'bars', 'rules']) {
             await go(view);
             await look(view);
+            if (view === 'home') {
+              const gap = await a.page.evaluate(() => {
+                const top = q => document.querySelector(q).getBoundingClientRect();
+                return top('.big1').top - top('.bubble').bottom;
+              });
+              if (gap < -1) problems.push(`${lang} ${width}x${height} home: Knopf liegt auf der Sprechblase`);
+            }
           }
           await go('island', { lv: 1 });
           await look('island');
