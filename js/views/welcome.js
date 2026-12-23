@@ -1,5 +1,6 @@
 import { boat, gull, waves } from '../art/figures.js';
 import { barPicture } from '../chest/bar.js';
+import { chestPicture } from '../chest/pictures.js';
 import { LANGS } from '../config.js';
 import { app } from '../core/state.js';
 import { t } from '../i18n/index.js';
@@ -29,10 +30,10 @@ const stepStory = () => ({
 /** Schritt 2: Ohne echte Truhe ergibt die App keinen Sinn. */
 const stepChest = () => ({
   top: back(0),
-  art: '<img class="pic" src="./assets/img/chest-open.webp" alt="" width="657" height="887">',
+  art: chestPicture('open', 'pic has-lids'),
   card: `<div class="shead"><h1 data-say>${t('w2H')}</h1>${sayButton()}</div><p data-say>${t('w2P')}</p>
-    <ul class="needs"><li>${ic('chest')}${t('needChest')}</li><li>${ic('bars')}${t('needBars')}</li></ul>
-    <button class="btn pri wide" data-act="wStep" data-s="2">${ic('check')}${t('haveIt')}</button>
+    <p class="lbl" data-say>${t('lidQ')}</p>
+    <div class="lids">${['arch', 'flat'].map(l => `<button data-act="lid" data-l="${l}">${chestPicture('closed', '', l === 'flat')}<b>${t(l)}</b></button>`).join('')}</div>
     <button class="btn txt wide" data-act="noChest">${t('noChest')}</button>`,
 });
 

@@ -1,8 +1,10 @@
+import { app } from '../core/state.js';
 import { pat } from '../core/progress.js';
 import { t } from '../i18n/index.js';
 import { ink, shade } from '../lib/color.js';
 import { esc } from '../lib/text.js';
 import { colorOf } from '../ui/theme.js';
+import { isFlat } from './pictures.js';
 import { BAR, PITCH, bar, studs } from './bar.js';
 
 /* Die aufgeklappte Truhe von vorn gesehen, in Millimetern: unten der Kasten, darüber der Deckel.
@@ -178,6 +180,9 @@ const ROOF = (() => {
   }).join('');
 })();
 
+/** Der flache Deckel ist eine einzige Platte. Vorn steht die Lasche ein Stück über. */
+const ROOF_FLAT = '<i class="roof" style="--y:148.4;--z:-3.4;--l:147;--r:180deg;--s:164;--o:-11"></i>';
+
 /**
  * Die Truhe in der App, schräg von vorn wie am Tisch. Der Deckel lässt sich wirklich zuklappen (css/chest.css).
  * half: nur diese Hälfte zeigt Plätze und Riegel. Riegel mit der Klasse in werden sichtbar eingelegt.
@@ -204,7 +209,7 @@ export function chestHTML(o = {}) {
       still.filter(b => b.kind !== 'help1'),
     )}</div><div class="pieces">${moving.map(b => piece(name, b, o)).join('')}</div>${frame(name, 'marks', marks(name, pair, clash))}${extra}</div>`;
   };
-  return `<div class="table3d"><div class="chest ${state}${half ? ` just-${half}` : ''}">${part('lid', `${ROOF}<i class="lidfront"></i>`)}${part('box', '<i class="front"></i>')}</div></div>`;
+  return `<div class="table3d"><div class="chest ${state}${isFlat() ? ` flat${app.data.drawer ? '' : ' low'}` : ''}${half ? ` just-${half}` : ''}">${part('lid', `${isFlat() ? ROOF_FLAT : ROOF}<i class="lidfront"></i>`)}${part('box', '<i class="front"></i>')}</div></div>`;
 }
 
 /** An welchen Feldern treffen zwei Knöpfe oder zwei Ringe aufeinander? */

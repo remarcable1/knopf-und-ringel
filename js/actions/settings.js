@@ -97,6 +97,14 @@ Object.assign(ACTIONS, {
     settingsSheet();
   },
 
+  drawerSet(d) {
+    app.data.drawer = !!+d.v;
+    save();
+    sfx.tap();
+    render(false);
+    settingsSheet();
+  },
+
   haptic(d) {
     app.data.haptic = !!+d.v;
     save();

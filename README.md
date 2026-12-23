@@ -46,7 +46,9 @@ Die App ist eine Web-App ohne Framework und ohne Build-Schritt. Was hier liegt, 
 - Der Name des Spiels steht nur in `js/config.js` unter `NAME`, für jede Sprache einzeln.
 - Knopf = 1, Ring = 0. Die Muster in `RODS` passen zu den 3D-Druckdateien und zu allen 105 Schätzen. Nicht ändern.
 - `KEY` in `js/config.js` und `PREFIX` in `sw.js` nie ändern, sonst gehen Spielstände verloren.
-- Die Zeichnung der offenen Truhe rechnet in Millimetern (`js/chest/chest.js`, `css/chest.css`). `inside.webp`, `roof.webp` und `front.webp` sind genau darauf zugeschnitten.
+- Die Zeichnung der offenen Truhe rechnet in Millimetern (`js/chest/chest.js`, `css/chest.css`). `inside.webp`, `roof.webp` und `front.webp` sind genau darauf zugeschnitten, ebenso die Bilder mit `-flat` für den flachen Deckel.
+- Es gibt Truhen mit rundem oder flachem Deckel, mit oder ohne Geheimfach. `app.data.lid` und `app.data.drawer` merken sich, welche das Kind hat, `js/chest/pictures.js` liefert das passende Bild. Nach dem Geheimfach fragt die App erst nach dem ersten Schatz, damit es eine Überraschung bleibt.
+- Die Landschaften der Inseln (`js/art/scenes.js`) stehen auf den Karten und in der App, die Farben dazu in `css/land.css`.
 - Die Truhe ist eine räumliche Zeichnung mit CSS. Ob Safari sie richtig zeigt, sieht man nur im Browser selbst, die Tests laufen in Chromium.
 - Das Logo steht in `js/art/logo.js`. Die `icon-*.png` sind daraus erzeugt.
 - `MW_URL` in `js/config.js` ist der Link zu MakerWorld. Solange er leer ist, zeigt die App ihn nirgends.

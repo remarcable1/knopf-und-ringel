@@ -121,6 +121,23 @@
   transform: rotateX(-90deg) translateY(calc(-1 * var(--mm)));
 }
 
+/* Flacher Deckel, ohne Geheimfach ist auch der Kasten niedriger */
+.flat .roof {
+  background-image: url('../assets/img/roof-flat.webp');
+}
+.flat .lidfront {
+  height: calc(3.4 * var(--mm));
+  background-image: url('../assets/img/lidfront-flat.webp');
+  transform: translateZ(calc(-3.4 * var(--mm))) rotateX(90deg);
+}
+.low .front {
+  height: calc(52 * var(--mm));
+  background:
+    url('../assets/img/front-flat.webp') 0 0 / 100% 100%,
+    linear-gradient(#5d3016, #5d3016) 50% calc(2 * var(--mm)) / calc(140 * var(--mm)) calc(47 * var(--mm))
+      no-repeat;
+}
+
 /* Zu zweit: Es ist nur eine Hälfte da, dafür größer */
 .just-lid .half.box,
 .just-box .half.lid {

@@ -8,7 +8,7 @@ import { sfx } from '../lib/feedback.js';
 import { esc } from '../lib/text.js';
 import { ic } from '../ui/icons.js';
 import { closeSheet, confirmSheet, openSheet } from '../ui/sheet.js';
-import { profileSheet } from '../views/settings.js';
+import { profileSheet, settingsSheet } from '../views/settings.js';
 import { ACTIONS } from './registry.js';
 
 Object.assign(ACTIONS, {
@@ -74,6 +74,17 @@ Object.assign(ACTIONS, {
     sfx.tap();
     render(true);
     if (+d.s === 2) setTimeout(() => document.getElementById('nm')?.focus({ preventScroll: true }), 400);
+  },
+
+  /* Runder oder flacher Deckel: Danach zeigt die App immer die eigene Truhe */
+  lid(d) {
+    app.data.lid = d.l;
+    save();
+    if (app.data.players.length) {
+      sfx.tap();
+      render(false);
+      settingsSheet();
+    } else ACTIONS.wStep({ s: 2 });
   },
 
   noChest() {

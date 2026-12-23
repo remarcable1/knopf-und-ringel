@@ -1,6 +1,6 @@
 /* Service Worker: speichert die komplette App auf dem Gerät, damit sie ohne Internet läuft.
    VERSION und FILES schreibt "npm run release" (tools/release.mjs). Nicht von Hand ändern. */
-const VERSION = '1.2';
+const VERSION = '1.3';
 const FILES = [
   './',
   './assets/fonts/fredoka-latin-wght-normal.woff2',
@@ -10,15 +10,24 @@ const FILES = [
   './assets/img/chest-half.webp',
   './assets/img/chest-jam.webp',
   './assets/img/chest-open.webp',
+  './assets/img/flat-closed.webp',
+  './assets/img/flat-drawer.webp',
+  './assets/img/flat-half.webp',
+  './assets/img/flat-jam.webp',
+  './assets/img/flat-open.webp',
+  './assets/img/front-flat.webp',
   './assets/img/front.webp',
   './assets/img/inside.webp',
+  './assets/img/lidfront-flat.webp',
   './assets/img/lidfront.webp',
   './assets/img/parchment.webp',
+  './assets/img/roof-flat.webp',
   './assets/img/roof.webp',
   './css/base.css',
   './css/book.css',
   './css/chest.css',
   './css/components.css',
+  './css/land.css',
   './css/map.css',
   './css/print.css',
   './css/task.css',
@@ -42,6 +51,7 @@ const FILES = [
   './js/art/scenes.js',
   './js/chest/bar.js',
   './js/chest/chest.js',
+  './js/chest/pictures.js',
   './js/config.js',
   './js/core/offline.js',
   './js/core/progress.js',

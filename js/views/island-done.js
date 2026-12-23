@@ -1,4 +1,5 @@
-import { boat, island, waves } from '../art/figures.js';
+import { boat, waves } from '../art/figures.js';
+import { landscape } from '../art/scenes.js';
 import { coinsOf, levelSolved } from '../core/progress.js';
 import { app, player } from '../core/state.js';
 import { LEVEL_TASKS, TASKS } from '../core/tasks.js';
@@ -18,7 +19,7 @@ export function viewIslandDone() {
       : t(l === 0 ? 'isle0P' : c[3] === LEVEL_TASKS[l].length ? 'islePerfect' : 'isleDoneP', {
           n: LEVEL_TASKS[l].length,
         });
-  return `<main class="full sea idone"><div class="scenec">${island(l)}${boat('', 'happy', 'happy')}${waves()}</div>
+  return `<main class="full sea idone at${l}"><div class="scenec">${landscape(l)}${boat('', 'happy', 'happy')}${waves()}</div>
     <div class="wcard"><div class="shead"><h1 data-say>${all ? t('allDoneH', { n: TASKS.length }) : t('isleDoneH', { lv: t('lv')[l] })}</h1>${sayButton()}</div><p data-say>${text}</p>${purse(c)}
     ${next > 0 && !all ? `<button class="btn pri wide" data-act="toIsland" data-l="${next}">${t('isleNext', { lv: t('lv')[next] })}</button>` : ''}
     <button class="btn ton wide" data-act="toMap">${t('toMap')}</button></div></main>`;

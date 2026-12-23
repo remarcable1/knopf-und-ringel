@@ -1,8 +1,9 @@
 import { coin } from '../art/figures.js';
 import { barPicture } from '../chest/bar.js';
+import { chestPicture, knowsDrawer } from '../chest/pictures.js';
 import { turnOf } from '../chest/chest.js';
 import { coinFor, helpCount, taskPhase } from '../core/progress.js';
-import { app, player, taskState } from '../core/state.js';
+import { app, taskState } from '../core/state.js';
 import { TASKS } from '../core/tasks.js';
 import { slotName, symChar, t } from '../i18n/index.js';
 import { cap, esc } from '../lib/text.js';
@@ -64,12 +65,12 @@ export function fitsSheet() {
 
 /** Geprüft wird mit der echten Truhe: Geht der Deckel zu, stimmt alles. */
 export function shutSheet() {
-  openSheet(`${title(t('shutH'), 0, 'point')}<img class="pic" src="./assets/img/chest-closed.webp" alt="" width="760" height="603"><p data-say>${t(player().secret ? 'shutP2' : 'shutP')}</p>
+  openSheet(`${title(t('shutH'), 0, 'point')}${chestPicture('closed', 'pic')}<p data-say>${t(knowsDrawer() ? 'shutP2' : 'shutP')}</p>
     <div class="cta"><button class="btn ton" data-act="jam">${ic('close')}${t('shutNo')}</button><button class="btn pri" data-act="shutYes">${ic('check')}${t('shutYes')}</button></div>`);
 }
 
 export function jamSheet() {
-  openSheet(`${title(t('jamH'), 0, 'worry')}<img class="pic" src="./assets/img/chest-jam.webp" alt="" width="760" height="585"><p data-say>${t('jamP')}</p><div class="choices">
+  openSheet(`${title(t('jamH'), 0, 'worry')}${chestPicture('jam', 'pic')}<p data-say>${t('jamP')}</p><div class="choices">
     ${choice('entry', 'eye', t('jamWhere'), t('jamWhereP'))}${choice('tip', 'bulb', t('jamTip'), t('jamTipP'))}${choice('closeSheet', 'bars', t('jamSelf'), t('jamSelfP'))}</div>`);
 }
 

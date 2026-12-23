@@ -23,6 +23,8 @@ export function normalize(s) {
   }
   if (!['auto', 'light', 'dark'].includes(s.theme)) s.theme = 'auto';
   s.motion = s.motion !== false;
+  if (s.lid !== 'flat') s.lid = 'arch';
+  if (typeof s.drawer !== 'boolean') s.drawer = s.players.some(p => p && p.secret) ? true : null;
   s.players = s.players.filter(p => p && p.id && typeof p.name === 'string');
   s.players.forEach(p => {
     p.done = p.done && typeof p.done === 'object' ? p.done : {};

@@ -1,7 +1,8 @@
 import { boat, coin } from '../art/figures.js';
 import { barPicture } from '../chest/bar.js';
+import { chestPicture, knowsDrawer } from '../chest/pictures.js';
 import { chestHTML, crossSection } from '../chest/chest.js';
-import { app, player } from '../core/state.js';
+import { app } from '../core/state.js';
 import { TASKS } from '../core/tasks.js';
 import { t } from '../i18n/index.js';
 import { duoScene } from './duo.js';
@@ -36,7 +37,6 @@ export function demoChest() {
 }
 
 export function viewRules() {
-  const secret = player().secret;
   const cards = [
     ['r1h', 'r1p', boat('', 'hello', 'hello')],
     ['r2h', 'r2p', fits()],
@@ -53,14 +53,12 @@ export function viewRules() {
       'r7p',
       `${duoScene(0)}<button class="btn ton wide" data-act="duoNext">${ic('duo')}${t('duoGo')}</button>`,
     ],
-    secret
-      ? [
-          'r8h',
-          'r8p',
-          '<img class="pic" src="./assets/img/chest-drawer.webp" alt="" width="760" height="642">',
-        ]
-      : ['r8hNo', 'r8pNo', ''],
-  ];
+    knowsDrawer()
+      ? ['r8h', 'r8p', chestPicture('drawer', 'pic')]
+      : app.data.drawer === false
+        ? null
+        : ['r8hNo', 'r8pNo', ''],
+  ].filter(Boolean);
   return `<main class="view rulesv"><section class="phead sea">${topBar()}<h1>${t('rulesH')}</h1><p>${t('rulesP')}</p></section>
     <div class="body rules">${cards.map(([h, p, art], i) => rule(i + 1, t(h), t(p), art)).join('')}</div>${navBar()}</main>`;
 }

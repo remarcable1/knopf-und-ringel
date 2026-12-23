@@ -7,9 +7,21 @@ export const fr = {
   w1Go: 'Je vous aide !',
   w2H: 'Va chercher ton coffre !',
   w2P: 'Tu joues avec ton vrai coffre sur la table. L’appli raconte l’histoire, montre comment préparer et donne des indices.',
-  needChest: 'ton coffre',
-  needBars: '10 barres',
-  haveIt: 'Il est devant moi !',
+  lidQ: 'Comment est le couvercle ?',
+  arch: 'Couvercle rond',
+  flat: 'Couvercle plat',
+  archS: 'rond',
+  flatS: 'plat',
+  lidSet: 'Couvercle du coffre',
+  drawerSet: 'Tiroir secret',
+  with: 'avec',
+  without: 'sans',
+  drawerH: 'Chut ! Ton coffre a-t-il un secret ?',
+  drawerP: 'Laisse le couvercle fermé et tire le cadenas devant. Un tiroir s’ouvre en bas ?',
+  drawerYes: 'Oui, un tiroir secret !',
+  drawerNo: 'Non, il n’y a rien',
+  secretPrint:
+    'Certains coffres ont un tiroir secret. Il ne s’ouvre que si tu as bien sauvé le trésor. Tire le cadenas devant !',
   noChest: 'Je n’ai pas de coffre',
   noChestH: 'Il te faut le coffre',
   noChestP:
@@ -254,14 +266,14 @@ export const fr = {
     'Ne convient pas aux enfants de moins de 3 ans, car de petites pièces peuvent se détacher. Le coffre a besoin d’une table bien plane. Vérifiez de temps en temps les vis, le cadenas et les pièces dorées.',
   treatH: 'Astuce : cacher une surprise',
   treatP:
-    'En bas du coffre se trouve un tiroir secret, que l’appli ne révèle qu’après le premier trésor. Les pièces d’or imprimées vont devant, les cartes derrière, sur le lève-cartes. Des bonbons seulement emballés. Le tiroir s’enclenche quand le coffre est ouvert.',
+    'Certains coffres ont en bas un tiroir secret, que l’appli ne révèle qu’après le premier trésor. Les pièces d’or imprimées vont devant, les cartes derrière, sur le lève-cartes. Des bonbons seulement emballés. Le tiroir s’enclenche quand le coffre est ouvert.',
   fullP:
     'Les 6 places sont prises. On peut supprimer un joueur dans les réglages, sous « Pour les adultes ».',
   bkSetP: 'Langue, apparence et couleurs des barres',
   bookP:
     'L’histoire, les règles, les 105 trésors et les solutions dans un livret. L’A5 est pratique, l’A4 se lit le mieux.',
   cardsP:
-    'Cartes de 67 x 95 mm, imprimées recto verso : règles, les 105 trésors et les solutions. Le paquet tient dans le tiroir secret si le papier ne dépasse pas 0,3 mm d’épaisseur.',
+    'Cartes de 67 x 95 mm, imprimées recto verso : règles, les 105 trésors et les solutions. Le paquet tient en bas du coffre si le papier ne dépasse pas 0,3 mm d’épaisseur.',
   backupP: 'Enregistre les joueurs, les pièces et les réglages, par exemple pour un nouveau téléphone.',
   restoreBad: 'Ce n’est pas une sauvegarde de cette appli.',
   printMine: 'Avec les couleurs de mes barres',

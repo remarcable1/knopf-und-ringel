@@ -3,7 +3,7 @@ import { glow, luminance, shade } from '../lib/color.js';
 import { colorOf } from '../ui/theme.js';
 
 /* Alle Maße in Millimetern, wie in den Druckdateien: Raster 22, Riegel 130 x 19,4, Knopf 8, Ring 15 / 10,4.
-   Nur Zahl und Zeichen sind etwas größer und sitzen etwas weiter außen als am echten Riegel (dort Mitte 54,8), damit man sie auf dem Handy lesen kann. */
+   Zahl und Zeichen sitzen wie am echten Riegel 58 mm neben der Mitte. Sie sind nur etwas größer (dort 5,6 hoch), damit man sie auf dem Handy lesen kann. */
 export const PITCH = 22;
 export const BAR = { l: 130, w: 19.4, knob: 4, ring: 7.5, hole: 5.2 };
 
@@ -38,10 +38,10 @@ function mark(rod, side, t) {
         : `<path d="M-61.9 0L-54.8 -3.9V3.9Z" fill="${t.ink}"/>`,
     line =
       rod === 6 || rod === 9
-        ? `<path d="M55.3 6.4H61.3" stroke="${t.ink}" stroke-width="1.5" stroke-linecap="round"/>`
+        ? `<path d="M55.6 6.3H61.2" stroke="${t.ink}" stroke-width="1.5" stroke-linecap="round"/>`
         : '',
-    y = line ? 3 : rod > 9 ? 2.7 : 3.9;
-  return `${sign}<text x="58.3" y="${y}" font-size="${rod > 9 ? 7.4 : 10.6}" fill="${t.ink}">${rod}</text>${line}`;
+    y = line ? 2.9 : 3.6;
+  return `${sign}<text x="58.7" y="${y}" font-size="10" fill="${t.ink}">${rod}</text>${line}`;
 }
 
 /** Ein Riegel, liegend, Mitte bei 0/0, Zeichen links, Zahl rechts. */

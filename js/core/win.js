@@ -17,7 +17,7 @@ export function win(coin) {
   delete p.task[x.id];
   const levelUp = full() && !was;
   if (x.lv === 0 && full()) p.intro = 1;
-  const secret = coin > 0 && !p.secret;
+  const secret = coin > 0 && !p.secret && app.data.drawer !== false;
   if (secret) p.secret = 1;
   save();
   app.route.win = { coin, levelUp, secret };

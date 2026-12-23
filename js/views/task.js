@@ -1,3 +1,4 @@
+import { landscape } from '../art/scenes.js';
 import { coin, gull } from '../art/figures.js';
 import { barPicture } from '../chest/bar.js';
 import { chestHTML, turnOf } from '../chest/chest.js';
@@ -270,13 +271,13 @@ const stage = x =>
 
 export function viewTask() {
   const x = TASKS[app.route.i];
-  return `<main class="view task"><div class="thd"><header class="tbar">
+  return `<main class="view task at${x.lv}"><div class="thd"><header class="tbar">
       <button class="ib" data-act="overview" aria-label="${esc(t('back'))}">${ic('back')}</button>
       <h1>${t('task', { n: x.n })}<small>${t('lv')[x.lv]}</small></h1>
       <span id="left">${coinLeft(x)}</span>
       <button class="ib" data-act="more" aria-label="${esc(t('more'))}">${ic('more')}</button></header>
     <div class="steps" id="steps">${stepsHTML(stepIndex(x))}</div></div>
-    <div class="bbox"><div id="chest">${stage(x)}</div><div class="under" id="under">${underChest(x)}</div></div>
+    <div class="bbox">${landscape(x.lv)}<div id="chest">${stage(x)}</div><div class="under" id="under">${underChest(x)}</div></div>
     <div class="side"><div class="guide" id="guide" aria-hidden="true">${guide(x)}</div><section class="dock" id="dock">${taskDock(x)}</section></div></main>`;
 }
 

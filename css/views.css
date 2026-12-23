@@ -148,6 +148,10 @@
   position: relative;
   z-index: 1;
 }
+/* Hier steht unten mehr, deshalb ist die Truhe kleiner */
+.wart .pic.has-lids {
+  max-height: min(360px, calc(var(--vh) * 0.36));
+}
 .tale {
   position: relative;
   width: min(100%, 420px);
@@ -231,24 +235,34 @@
 .wbrand small {
   color: var(--ink2);
 }
-.needs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+/* Welche Truhe hast du? */
+.lids {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
 }
-.needs li {
+.lids button {
   display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: flex-end;
   gap: 8px;
-  background: var(--pric);
-  color: var(--onpric);
-  border-radius: 14px;
-  padding: 8px 14px;
-  font: 600 17px/1.2 var(--display);
+  padding: 10px 8px 12px;
+  border-radius: 20px;
+  background: var(--card2);
+  box-shadow: 0 4px 0 var(--edge);
+  color: var(--ink);
 }
-.needs svg {
-  width: 24px;
+.lids button:active {
+  translate: 0 3px;
+  box-shadow: 0 1px 0 var(--edge);
+}
+.lids img {
+  width: min(100%, 150px);
+}
+.lids b {
+  font: 600 17px/1.2 var(--display);
 }
 .ten {
   display: grid;
@@ -604,6 +618,12 @@ html.dark .fit.yes b {
     wiggle 0.5s ease-in-out 0.4s 2 both,
     gone 0.15s 1.5s both;
 }
+.ask .flipc .a {
+  width: 88%;
+  left: 6%;
+  bottom: 8%;
+  animation: wiggle 0.5s ease-in-out 0.4s 4 both;
+}
 .flipc .b {
   animation: come 0.45s var(--spring) 1.5s both;
 }
@@ -704,7 +724,8 @@ html.dark .fit.yes b {
     min-width: 0;
     padding-top: calc(var(--safe-t) + 30px);
   }
-  .wart .pic {
+  .wart .pic,
+  .wart .pic.has-lids {
     max-height: calc(var(--vh) * 0.74);
   }
   .wcard {

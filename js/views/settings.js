@@ -65,6 +65,14 @@ export function settingsSheet() {
     ${onOff(t('motion'), d.motion, 'motion')}
     ${onOff(t('haptic'), d.haptic, 'haptic')}
     <details class="adults"${open}><summary><span>${t('adults')}<small>${t('adultsP')}</small></span>${ic('back')}</summary>
+      ${segment(
+        t('lidSet'),
+        ['arch', 'flat'].map(l => [d.lid === l, 'lid', `data-l="${l}"`, t(`${l}S`)]),
+      )}
+      ${segment(
+        t('drawerSet'),
+        [1, 0].map(v => [d.drawer === !!v, 'drawerSet', `data-v="${v}"`, t(v ? 'with' : 'without')]),
+      )}
       <div class="safe"><b>${t('safeH')}</b><p>${t('safeP')}</p><b>${t('treatH')}</b><p>${t('treatP')}</p></div>
       <div class="stack"><button class="btn ton wide" data-act="printSheet">${ic('print')}${t('printG')}</button>
         ${MW_URL ? `<a class="btn ton wide" href="${esc(MW_URL)}" target="_blank" rel="noopener">${t('mwH')}</a>` : ''}

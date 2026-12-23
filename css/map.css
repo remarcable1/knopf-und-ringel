@@ -267,10 +267,10 @@ html.dark .parch {
   gap: 4px;
   position: relative;
 }
-.iscene > .isle {
+.iscene::before {
+  content: '';
   flex: 0 1 290px;
-  width: 40%;
-  min-width: 0;
+  width: 26%;
 }
 .talk {
   flex: 0 1 430px;
@@ -467,9 +467,8 @@ html.dark .who {
   }
 }
 @media (max-width: 480px) {
-  .iscene > .isle {
-    flex-basis: 108px;
-    flex-shrink: 0;
+  .iscene::before {
+    flex: 0 0 84px;
   }
   .talk > .fig {
     width: 72px;

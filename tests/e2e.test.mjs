@@ -140,7 +140,8 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     await a.tap('.wcard [data-act=wStep]');
     await a.tap('[data-act=noChest]');
     await closeSheet(a.page);
-    await a.tap('.wcard .pri');
+    await a.tap('.lids [data-l=flat]');
+    assert.equal(await a.page.evaluate(() => T.app.data.lid), 'flat');
     await a.page.fill('#nm', 'Mia');
     await a.tap('.wcard .pri');
     await a.tap('[data-act=start]');
@@ -151,7 +152,7 @@ describe('Durchspielen', { concurrency: 4 }, () => {
   test('Andere Riegelfarben: Die Einführung geht danach weiter', async () => {
     const a = await open();
     await a.tap('.wcard [data-act=wStep]');
-    await a.tap('.wcard .pri');
+    await a.tap('.lids [data-l=arch]');
     await a.tap('.wcard .pri');
     await a.tap('[data-act=paint]');
     await a.tap('.paint [data-n="3"]');
@@ -252,11 +253,37 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     assert.equal(await a.page.locator('img[src*=drawer]').count(), 0);
     await solve(a, 0);
     await a.tap('[data-act=secret]');
-    await a.page.waitForSelector('.secret');
+    await a.page.waitForSelector('.secret.ask');
+    await a.tap('[data-act=drawer][data-v="1"]');
     await a.tap('[data-act=secretDone]');
     await a.page.waitForSelector('.view.task');
     await solve(a, 1);
     assert.equal(await a.page.locator('[data-act=secret]').count(), 0);
+    await a.close();
+  });
+
+  test('Truhe ohne Geheimfach: Die App erzählt nichts mehr davon', async () => {
+    const a = await open({ data: { ...saved(), lid: 'flat' } });
+    await solve(a, 0);
+    assert.ok(await a.page.locator('.chest.flat.low').count(), 'flacher Deckel');
+    await a.tap('[data-act=secret]');
+    await a.tap('[data-act=drawer][data-v="0"]');
+    await a.page.waitForSelector('.view.task');
+    await solve(a, 1);
+    assert.equal(await a.page.locator('[data-act=secret]').count(), 0);
+    await a.page.evaluate(() => T.go('rules'));
+    assert.equal(await a.page.locator('.rule').count(), 7);
+    assert.equal(await a.page.locator('img[src*=chest-], img[src*=drawer]').count(), 0);
+    await a.close();
+  });
+
+  test('Alter Spielstand: Wer das Geheimfach kennt, wird nicht noch einmal gefragt', async () => {
+    const data = saved();
+    data.players[0].secret = true;
+    const a = await open({ data });
+    assert.deepEqual(await a.page.evaluate(() => [T.app.data.lid, T.app.data.drawer]), ['arch', true]);
+    await a.page.evaluate(() => T.go('rules'));
+    assert.ok(await a.page.locator('img[src*=drawer]').count());
     await a.close();
   });
 
@@ -367,6 +394,9 @@ describe('Darstellung', { concurrency: 4 }, () => {
           }
           await go('island', { lv: 1 });
           await look('island');
+          await go('secret', { i: 0, lv: 0 });
+          await look('secret ask');
+          await a.page.evaluate(() => (T.app.data.drawer = true));
           await go('secret', { i: 0, lv: 0 });
           await look('secret');
           await go('islanddone', { lv: 0 });

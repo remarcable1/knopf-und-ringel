@@ -14,13 +14,13 @@ export function preparePrint(what, std) {
   document.getElementById('print')?.remove();
   document.getElementById('printpage')?.remove();
   const el = document.createElement('div'),
-    keep = app.data.colors;
+    { colors, lid, drawer } = app.data;
   el.id = 'print';
-  if (std) app.data.colors = DEF_COLORS.slice();
+  if (std) Object.assign(app.data, { colors: DEF_COLORS.slice(), lid: 'arch', drawer: null });
   try {
     el.innerHTML = what === 'cards' ? cardPages() : bookPages();
   } finally {
-    app.data.colors = keep;
+    Object.assign(app.data, { colors, lid, drawer });
   }
   if (what === 'A5') {
     const size = document.createElement('style');

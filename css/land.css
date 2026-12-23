@@ -1,0 +1,204 @@
+/* Jede Insel hat ihre eigene Landschaft, wie auf den gedruckten Karten. Bilder: js/art/scenes.js */
+.at0 {
+  --sky1: #a1e1f4;
+  --sky2: #e3f7f5;
+}
+.at1 {
+  --sky1: #a0e4cb;
+  --sky2: #e6fae4;
+  --sea1: #3fb5bd;
+  --sea2: #1f8f8d;
+  --bg: #eef8e6;
+}
+.at2 {
+  --sky1: #afcae5;
+  --sky2: #e2edf7;
+  --sea1: #7fa9cf;
+  --sea2: #4c7fae;
+  --bg: #eaf1f8;
+}
+.at3 {
+  --sky1: #ffb18b;
+  --sky2: #ffe5c3;
+  --sea1: #e58a6b;
+  --sea2: #a94f5c;
+  --bg: #ffeede;
+  --onsea: #4a1a0c;
+}
+.at4 {
+  --sky1: #b7a3ef;
+  --sky2: #e2d8ff;
+  --sea1: #7d6bb8;
+  --sea2: #53428c;
+  --bg: #f1ebff;
+  --onsea: #2a1560;
+}
+html.dark .at0 {
+  --sky1: #12355a;
+  --sky2: #1c5570;
+}
+html.dark .at1 {
+  --sky1: #0c3a35;
+  --sky2: #1b5a48;
+  --sea1: #1b6f74;
+  --sea2: #0f4b50;
+  --bg: #0c211d;
+}
+html.dark .at2 {
+  --sky1: #1a2f47;
+  --sky2: #34506c;
+  --sea1: #3b5f82;
+  --sea2: #27435f;
+  --bg: #111f2d;
+}
+html.dark .at3 {
+  --sky1: #45180f;
+  --sky2: #7c3a20;
+  --sea1: #8a4a48;
+  --sea2: #5c2c3a;
+  --bg: #24120d;
+  --onsea: #ffe6d8;
+}
+html.dark .at4 {
+  --sky1: #1d1440;
+  --sky2: #43337a;
+  --sea1: #46378a;
+  --sea2: #2b2060;
+  --bg: #161029;
+  --onsea: #efe8ff;
+}
+.isl {
+  background: var(--bg);
+}
+
+/* --m: Höhe des großen Motivs. Boden und Motiv sind im selben Maßstab gezeichnet. */
+.land {
+  --m: min(300px, 100%);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.land svg {
+  position: absolute;
+  overflow: visible;
+}
+html.dark .land svg {
+  filter: brightness(0.62) saturate(0.95);
+}
+html.dark .land .l-sky {
+  filter: brightness(0.85);
+}
+.l-sky {
+  top: 0;
+  left: 50%;
+  width: min(100%, 460px);
+  translate: -50% 0;
+}
+.l-ground {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(var(--m) * 0.72);
+}
+.l-right,
+.l-left {
+  bottom: 0;
+  height: var(--m);
+  aspect-ratio: 200 / 430;
+}
+.l-right {
+  right: 0;
+}
+.l-left {
+  left: 0;
+}
+
+/* Übersicht einer Insel: Das Motiv steht links, rechts erzählt eine Figur */
+.ihead,
+.idone,
+.view.task {
+  isolation: isolate;
+  position: relative;
+}
+.ihead .land {
+  --m: 172px;
+}
+.ihead .l-ground,
+.ihead .l-right,
+.ihead .l-left {
+  scale: -1 1;
+}
+.ihead .l-right {
+  right: auto;
+  left: max(0px, 50% - 470px);
+}
+.ihead .l-left {
+  left: auto;
+  right: 0;
+}
+
+/* Beim Schatz: Der Himmel füllt alles, der Boden endet über der Karte mit dem nächsten Schritt */
+.view.task {
+  background: linear-gradient(var(--sky1), var(--sky2) 70%);
+}
+.bbox {
+  position: relative;
+}
+.bbox .land {
+  --m: min(310px, 92%);
+  z-index: -1;
+}
+.bbox .l-sky {
+  display: none;
+}
+
+/* Insel geschafft */
+.idone .land {
+  --m: min(330px, 78%);
+}
+@media (min-width: 700px) {
+  .ihead .land {
+    --m: 215px;
+  }
+}
+@media (min-width: 700px) and (orientation: landscape), (orientation: landscape) and (max-height: 520px) {
+  .view.task .bbox {
+    position: static;
+  }
+  /* Rechts liegt die Karte, deshalb steht das Motiv hier links */
+  .idone .scenec {
+    position: static;
+  }
+  .idone .scenec .waves {
+    right: 0;
+  }
+  .idone .boat {
+    left: 28%;
+  }
+  .bbox .land {
+    --m: min(46%, 400px);
+  }
+  .bbox .l-sky {
+    display: block;
+  }
+  .bbox .l-ground,
+  .idone .l-ground,
+  .bbox .l-right,
+  .idone .l-right,
+  .bbox .l-left,
+  .idone .l-left {
+    scale: -1 1;
+  }
+  .bbox .l-right,
+  .idone .l-right {
+    right: auto;
+    left: 0;
+  }
+  .bbox .l-left,
+  .idone .l-left {
+    left: auto;
+    right: 0;
+  }
+}

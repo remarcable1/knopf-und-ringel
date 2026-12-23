@@ -1,6 +1,8 @@
 import { boat, captain, compass, octopus, waves } from '../art/figures.js';
 import { cardScene } from '../art/scenes.js';
 import { barPicture } from '../chest/bar.js';
+import { chestPicture } from '../chest/pictures.js';
+import { app } from '../core/state.js';
 import { LEVEL_TASKS, TASKS } from '../core/tasks.js';
 import { t } from '../i18n/index.js';
 import { gameName } from '../ui/chrome.js';
@@ -51,8 +53,9 @@ export function cardPages() {
     octopus('host', 'happy'),
     boat('host', 'worry', 'worry'),
     octopus('host', 'worry'),
-    box(t('secretH'), `<p>${t('secretP')} ${t('secretSteps')[1]}</p>`) +
-      '<img class="host" src="./assets/img/chest-drawer.webp" alt="">',
+    app.data.drawer === false
+      ? chestPicture('closed', 'host')
+      : box(t('secretH'), `<p>${t('secretPrint')}</p>`) + chestPicture('drawer', 'host'),
   ];
 
   const sides = [

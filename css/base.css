@@ -76,6 +76,9 @@ html.dark {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
+img {
+  height: auto;
+}
 html,
 body {
   margin: 0;
