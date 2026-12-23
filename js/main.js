@@ -96,13 +96,6 @@ if (window.matchMedia)
   );
 }
 
-/* Deckel in der schrägen Ansicht bewegen */
-document.addEventListener('input', e => {
-  if (e.target.id !== 'lidangle') return;
-  app.ui.angle = +e.target.value;
-  document.querySelector('#chest .fold').style.setProperty('--a', app.ui.angle);
-});
-
 applyTheme();
 
 /* Schriftgröße und Fensterhöhe anpassen, zum Beispiel beim Drehen des Geräts */

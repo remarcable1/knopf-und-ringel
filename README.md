@@ -1,3 +1,5 @@
+<img src="./icon-512.png" width="160" alt="Logo: Käpt’n Knopf und Krake Ringel in der Schatztruhe" />
+
 # Knopf & Ringel
 
 Die Begleit-App zur Schatztruhe aus dem 3D-Drucker. Gespielt wird mit den echten Riegeln auf dem Tisch. Die App erzählt die Geschichte, zeigt den Aufbau Schritt für Schritt, gibt Tipps und sammelt Münzen.
@@ -21,7 +23,7 @@ Die App ist eine Web-App ohne Framework und ohne Build-Schritt. Was hier liegt, 
 | `js/views/`        | was auf den Seiten und in den Fenstern steht                     |
 | `js/actions/`      | was die Knöpfe tun                                               |
 | `js/chest/`        | Zeichnung der Riegel und der Truhe                               |
-| `js/art/`          | Figuren, Inseln, Münzen                                          |
+| `js/art/`          | Logo, Figuren, Inseln, Münzen                                    |
 | `js/features/`     | Teilen, Farben, Sichern                                          |
 | `js/print/`        | Heft und Karten zum Ausdrucken, wird erst bei Bedarf geladen     |
 | `js/i18n/`         | Texte in Deutsch, Englisch, Französisch und Spanisch             |
@@ -45,6 +47,8 @@ Die App ist eine Web-App ohne Framework und ohne Build-Schritt. Was hier liegt, 
 - Knopf = 1, Ring = 0. Die Muster in `RODS` passen zu den 3D-Druckdateien und zu allen 105 Schätzen. Nicht ändern.
 - `KEY` in `js/config.js` und `PREFIX` in `sw.js` nie ändern, sonst gehen Spielstände verloren.
 - Die Zeichnung der offenen Truhe rechnet in Millimetern (`js/chest/chest.js`, `css/chest.css`). `inside.webp`, `roof.webp` und `front.webp` sind genau darauf zugeschnitten.
+- Die Truhe ist eine räumliche Zeichnung mit CSS. Ob Safari sie richtig zeigt, sieht man nur im Browser selbst, die Tests laufen in Chromium.
+- Das Logo steht in `js/art/logo.js`. Die `icon-*.png` sind daraus erzeugt.
 - `MW_URL` in `js/config.js` ist der Link zu MakerWorld. Solange er leer ist, zeigt die App ihn nirgends.
 
 Schriften: Fredoka und Lexend, beide unter der SIL Open Font License. Die Lizenztexte liegen in `assets/fonts/`.

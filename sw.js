@@ -1,6 +1,6 @@
 /* Service Worker: speichert die komplette App auf dem Gerät, damit sie ohne Internet läuft.
    VERSION und FILES schreibt "npm run release" (tools/release.mjs). Nicht von Hand ändern. */
-const VERSION = '1.1';
+const VERSION = '1.2';
 const FILES = [
   './',
   './assets/fonts/fredoka-latin-wght-normal.woff2',
@@ -12,6 +12,7 @@ const FILES = [
   './assets/img/chest-open.webp',
   './assets/img/front.webp',
   './assets/img/inside.webp',
+  './assets/img/lidfront.webp',
   './assets/img/parchment.webp',
   './assets/img/roof.webp',
   './css/base.css',
@@ -25,6 +26,7 @@ const FILES = [
   './icon-180.png',
   './icon-192.png',
   './icon-512.png',
+  './icon-maskable-512.png',
   './index.html',
   './js/actions/backup.js',
   './js/actions/colors.js',
@@ -36,6 +38,7 @@ const FILES = [
   './js/actions/share.js',
   './js/actions/task.js',
   './js/art/figures.js',
+  './js/art/logo.js',
   './js/chest/bar.js',
   './js/chest/chest.js',
   './js/config.js',

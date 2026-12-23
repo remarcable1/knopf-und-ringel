@@ -47,7 +47,7 @@ export const sureList = x => x.sol.filter(s => !openSlots(x).includes(s));
 
 /* ---------- Die Truhe ---------- */
 
-export function taskChest(x, anim) {
+export function taskChest(x) {
   const phase = taskPhase(x),
     st = taskState(x),
     { ui } = app,
@@ -59,7 +59,7 @@ export function taskChest(x, anim) {
   } else if (phase === 'setup') {
     const n = st.setup | 0;
     if (!needsClearing(x))
-      o.bars = x.clues.slice(0, n + 1).map((s, i) => ({ s, cls: i === n ? 'now in' : anim ? '' : '' }));
+      o.bars = x.clues.slice(0, n + 1).map((s, i) => ({ s, cls: i === n ? 'now in' : '' }));
     o.ask = false;
   } else if (phase === 'duo') {
     if (st.duo < 5) o.half = st.duo === 2 ? 'box' : 'lid';
@@ -67,7 +67,9 @@ export function taskChest(x, anim) {
     o.bars = x.clues.map(s => ({ s }));
   } else {
     o.tap = true;
-    o.bars = x.clues.map((s, i) => ({ s, cls: anim ? 'in' : '', delay: anim ? 200 + i * 70 : 0 }));
+    /* „Alle zeigen“: Die restlichen Riegel kommen einer nach dem anderen */
+    const from = ui.anim && ui.anim.from !== undefined ? ui.anim.from : 99;
+    o.bars = x.clues.map((s, i) => ({ s, cls: i >= from ? 'in' : '', delay: (i - from) * 170 }));
     for (const s of openSlots(x))
       if ((st.help || {})[s.k] && !(ui.entry && (st.lay || {})[s.k])) o.bars.push({ s, kind: 'help1' });
     for (const s of x.open)
@@ -81,23 +83,23 @@ export function taskChest(x, anim) {
         }),
       );
   }
-  if (ui.tilt) o.state = 'tilt';
-  return `<div class="fold${ui.tilt ? ' tilted' : ''}" style="--a:${ui.angle}">${chestHTML(o)}</div>`;
+  return `<div class="fold">${chestHTML(o)}</div>`;
 }
 
-/** Unter der Truhe: schräg ansehen, Partner erklären. */
+/** Unter der Truhe: Einlegen noch einmal zeigen, Partner erklären, Regel nachschauen. */
 function underChest(x) {
   const phase = taskPhase(x),
     { ui } = app;
   if (phase === 'win' || phase === 'duo') return '';
   if (phase === 'done')
     return `<button class="pill" data-act="peek">${ic('eye')}${t(ui.opened ? 'peekShut' : 'peekOpen')}</button>`;
-  if (phase === 'setup' && needsClearing(x)) return '';
+  if (phase === 'setup')
+    return needsClearing(x)
+      ? ''
+      : `<button class="pill" data-act="replayBar">${ic('redo')}${t('showAgain')}</button>`;
   if (ui.pair)
     return `<p class="pairp" role="status"><b>${t('pairP')}</b><button class="ib" data-act="pairOff" aria-label="${esc(t('close'))}">${ic('close')}</button></p>`;
-  if (ui.tilt)
-    return `<label class="angle"><span>${t('tiltP')}</span><input type="range" id="lidangle" min="70" max="172" value="${ui.angle}" aria-label="${esc(t('tiltP'))}"></label><button class="pill" data-act="tilt">${ic('close')}${t('tiltOff')}</button>`;
-  return `<button class="pill" data-act="tilt">${ic('tilt')}${t('tiltOn')}</button>${phase === 'solve' ? `<button class="pill" data-act="fits">${ic('ring')}${t('fitsQ')}</button>` : ''}`;
+  return `<button class="pill" data-act="fits">${ic('ring')}${t('fitsQ')}</button>`;
 }
 
 /* ---------- Was ist zu tun? ---------- */
@@ -105,7 +107,7 @@ function underChest(x) {
 /** Woran man erkennt, dass der Riegel richtig liegt: welches Zeichen man sieht und wo die Zahl steht. */
 const facts = s =>
   `<div class="facts"><span class="fpic ${s.ax}">${barPicture(s.rod, s.side, turnOf(s))}</span><ul><li><i class="sym">${symChar(s.side)}</i><span data-say>${t(s.side === 0 ? 'seeCircle' : 'seeTriangle')}</span></li>
-    <li><i class="ar d${turnOf(s)}">${ic('arrow')}</i><span data-say>${t(s.ax === 'H' ? (s.flip ? 'nRight' : 'nLeft') : s.flip ? 'nTop' : 'nBottom')}</span></li></ul></div>`;
+    <li><i class="ar d${(turnOf(s) + 180) % 360}">${ic('arrow')}</i><span data-say>${t(s.ax === 'H' ? (s.flip ? 'nLeft' : 'nRight') : s.flip ? 'nBottom' : 'nTop')}</span></li></ul></div>`;
 
 /* ---------- Wer spricht gerade? ---------- */
 
@@ -199,7 +201,7 @@ function duoDock(x) {
   if (duo === 5)
     return `${head(t('duoCheckH'), t('duoCheckP'))}
       <div class="cta col"><button class="btn pri wide" data-act="duoEnd" data-ok="1">${ic('check')}${t('duoOk')}</button><button class="btn ton wide" data-act="duoEnd">${t('duoFix')}</button></div>`;
-  const numberAt = s => t(ax === 'H' ? (s.flip ? 'sRight' : 'sLeft') : s.flip ? 'sTop' : 'sBottom'),
+  const numberAt = s => t(ax === 'H' ? (s.flip ? 'sLeft' : 'sRight') : s.flip ? 'sBottom' : 'sTop'),
     list = x.clues.filter(s => s.ax === ax);
   const rows = list
     .map(
@@ -263,10 +265,10 @@ function coinLeft(x) {
 
 const cover = x => taskPhase(x) === 'duo' && [1, 3].includes(taskState(x).duo);
 
-const stage = (x, anim) =>
-  cover(x) ? `<div class="cover">${duoScene(taskState(x).duo === 3 ? 1 : 0)}</div>` : taskChest(x, anim);
+const stage = x =>
+  cover(x) ? `<div class="cover">${duoScene(taskState(x).duo === 3 ? 1 : 0)}</div>` : taskChest(x);
 
-export function viewTask(anim) {
+export function viewTask() {
   const x = TASKS[app.route.i];
   return `<main class="view task"><div class="thd"><header class="tbar">
       <button class="ib" data-act="overview" aria-label="${esc(t('back'))}">${ic('back')}</button>
@@ -274,7 +276,7 @@ export function viewTask(anim) {
       <span id="left">${coinLeft(x)}</span>
       <button class="ib" data-act="more" aria-label="${esc(t('more'))}">${ic('more')}</button></header>
     <div class="steps" id="steps">${stepsHTML(stepIndex(x))}</div></div>
-    <div class="bbox"><div id="chest">${stage(x, anim)}</div><div class="under" id="under">${underChest(x)}</div></div>
+    <div class="bbox"><div id="chest">${stage(x)}</div><div class="under" id="under">${underChest(x)}</div></div>
     <div class="side"><div class="guide" id="guide" aria-hidden="true">${guide(x)}</div><section class="dock" id="dock">${taskDock(x)}</section></div></main>`;
 }
 
@@ -282,9 +284,15 @@ export function redrawTask() {
   const x = TASKS[app.route.i],
     el = id => document.getElementById(id);
   if (!el('chest')) return render(false);
-  /* Safari baut die räumliche Ansicht nur richtig auf, wenn sie neu eingesetzt wird */
-  if (app.ui.tilt || el('chest').querySelector('.tilt')) el('chest').innerHTML = stage(x, false);
-  else patch(el('chest'), stage(x, false));
+  /* Bewegte Riegel immer neu einsetzen, sonst startet ihre Bewegung nicht */
+  el('chest')
+    .querySelectorAll('.pieces')
+    .forEach(p => p.replaceChildren());
+  const focus = el('chest').contains(document.activeElement) ? document.activeElement : null,
+    place = focus && focus.dataset.k;
+  patch(el('chest'), stage(x));
+  /* Aus einem Platz kann ein anderer geworden sein, dann darf er nicht markiert bleiben */
+  if (focus && focus.dataset.k !== place) focus.blur();
   patch(el('under'), underChest(x));
   const dock = document.createElement('div');
   dock.innerHTML = taskDock(x);
@@ -298,5 +306,20 @@ export function redrawTask() {
   patch(el('steps'), stepsHTML(stepIndex(x)));
   patch(el('left'), coinLeft(x));
   keepRhythm();
+  settle(x);
+}
+
+/** Ist ein Riegel angekommen, liegt er fest und lässt sich antippen. Beim Aufbauen ist das nicht nötig. */
+let settling = 0;
+function settle(x) {
+  const { anim } = app.ui,
+    { route } = app;
+  clearTimeout(settling);
   app.ui.anim = null;
+  if (!anim || anim === 'close') return;
+  const wait = anim.from === undefined ? 0 : (x.clues.length - 1 - anim.from) * 170;
+  settling = setTimeout(() => {
+    const chest = document.getElementById('chest');
+    if (app.route === route && chest) patch(chest, stage(x));
+  }, wait + 1250);
 }

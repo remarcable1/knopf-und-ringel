@@ -1,19 +1,32 @@
-/* Die aufgeklappte Truhe. Alle Maße kommen aus der Breite: 164 mm = 100cqw.
-   Der Deckel hängt am Scharnier und lässt sich wirklich zuklappen. */
+/* Die aufgeklappte Truhe, schräg von vorn wie am Tisch. Alle Maße in Millimetern: 182 mm = 100cqw.
+   Der Deckel hängt am Scharnier (145.7 mm von oben) und lässt sich wirklich zuklappen. */
 .fold {
-  --mm: calc(100cqw / 164);
+  --mm: calc(100cqw / 182);
   container-type: inline-size;
   position: relative;
-  aspect-ratio: 164 / 296;
+  aspect-ratio: 182 / 276;
   margin: 0 auto;
-  perspective: 1400px;
   touch-action: manipulation;
+}
+.scene {
+  position: absolute;
+  left: calc(9 * var(--mm));
+  top: calc(-26 * var(--mm));
+  width: calc(164 * var(--mm));
+  height: calc(296 * var(--mm));
+  perspective: calc(900 * var(--mm));
+  perspective-origin: 50% calc(145.7 * var(--mm));
 }
 .chest {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transition: transform 0.7s var(--ease);
+  transform-origin: 50% calc(145.7 * var(--mm));
+  transform: translateY(0) rotateX(38deg);
+  transition: transform 0.8s var(--ease);
+}
+.chest.shut {
+  transform: translateY(calc(-52 * var(--mm))) rotateX(38deg);
 }
 .half {
   position: absolute;
@@ -25,158 +38,187 @@
   top: 0;
   height: calc(145.7 * var(--mm));
   transform-origin: 50% 100%;
+  transform: rotateX(-84deg);
   transition: transform 0.8s cubic-bezier(0.5, 0, 0.6, 1);
-  z-index: 1;
 }
 .half.box {
   top: calc(145.7 * var(--mm));
   height: calc(150.3 * var(--mm));
 }
-.half > .ch {
+.half svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.ch image {
+.half > .ch {
+  overflow: hidden;
+}
+/* Nur Riegel und Plätze reagieren auf Tippen, sonst fängt im Räumlichen eine andere Ebene den Finger ab */
+.scene,
+.scene * {
   pointer-events: none;
 }
-.half.off {
-  visibility: hidden;
+.scene [data-act],
+.scene [data-act] * {
+  pointer-events: auto;
 }
-/* Funkspiel: Es ist nur eine Hälfte da, dafür größer */
-.just-box,
-.just-lid {
-  position: relative;
-  inset: auto;
+.reliefs,
+.pieces,
+.piece {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
 }
-.fold:has(.just-box),
-.fold:has(.just-lid) {
-  aspect-ratio: 164 / 150;
+.lay {
+  overflow: visible;
+  transform: translateZ(calc(var(--z) * var(--mm)));
 }
-.just-box .half.box {
-  top: 0;
+.marks {
+  overflow: visible;
+  transform: translateZ(calc(4.6 * var(--mm)));
 }
 
-/* Dach und Vorderwand sind Bilder vom echten 3D-Modell */
-.roof {
+/* Dach, Deckelrand und Vorderwand sind Bilder vom 3D-Modell */
+.roof,
+.lidfront,
+.front {
   position: absolute;
-  left: 0;
-  width: 100%;
-  height: calc(164 * var(--mm));
-  top: calc((145.7 - 13.7) * var(--mm));
-  background: url('../assets/img/roof.webp') 0 0 / 100% 100%;
-  transform-origin: 50% calc(13.7 * var(--mm));
-  transform: rotateX(180deg) translateZ(1px);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
+.roof {
+  left: calc(11 * var(--mm));
+  width: calc(142 * var(--mm));
+  top: calc(var(--y) * var(--mm));
+  height: calc(var(--l) * var(--mm));
+  background: url('../assets/img/roof.webp') calc(-11 * var(--mm)) calc(var(--o) * var(--mm)) /
+    calc(164 * var(--mm)) calc(var(--s) * var(--mm)) no-repeat;
+  transform-origin: 50% 0;
+  transform: translateZ(calc(var(--z) * var(--mm))) rotateX(var(--r));
+}
+.lidfront {
+  left: calc(11 * var(--mm));
+  width: calc(142 * var(--mm));
+  top: calc(6.4 * var(--mm));
+  height: calc(9.4 * var(--mm));
+  background: url('../assets/img/lidfront.webp') 0 0 / 100% 100%;
+  transform-origin: 50% 0;
+  transform: translateZ(calc(-9.3 * var(--mm))) rotateX(90deg);
+}
 .front {
-  display: none;
+  left: 0;
+  top: calc((68.3 + 71) * var(--mm));
+  width: 100%;
+  height: calc(68 * var(--mm));
+  background:
+    url('../assets/img/front.webp') 0 0 / 100% 100%,
+    linear-gradient(#5d3016, #5d3016) 50% calc(2 * var(--mm)) / calc(140 * var(--mm)) calc(63 * var(--mm))
+      no-repeat;
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg) translateY(calc(-1 * var(--mm)));
 }
-.shut .lbls {
-  display: none;
+
+/* Zu zweit: Es ist nur eine Hälfte da, dafür größer */
+.just-lid .half.box,
+.just-box .half.lid {
+  visibility: hidden;
 }
-.wall {
-  display: none;
+.fold:has(.just-lid) {
+  aspect-ratio: 182 / 124;
 }
-.chest.shut {
-  transform: translateY(-24%);
+.fold:has(.just-box) {
+  aspect-ratio: 182 / 164;
+}
+.scene:has(.just-box) {
+  top: calc(-138 * var(--mm));
+}
+
+/* Deckel zu */
+.shut .lbls,
+.shut .marks {
+  display: none;
 }
 .shut .half.lid {
   transform: rotateX(-180deg);
 }
+/* Erst klappt der Deckel, dann rückt die Truhe in die Mitte */
+.shut.closing {
+  transition-delay: 0.45s;
+}
 .shut.closing .half.lid {
-  animation: shut 0.75s cubic-bezier(0.5, 0, 0.7, 0.6) both;
+  animation: shut 0.95s cubic-bezier(0.5, 0, 0.7, 0.6) both;
 }
 @keyframes shut {
   from {
-    transform: none;
+    transform: rotateX(-84deg);
   }
-  85% {
+  84% {
     transform: rotateX(-180deg);
   }
   92% {
-    transform: rotateX(-174deg);
+    transform: rotateX(-175deg);
   }
   to {
     transform: rotateX(-180deg);
   }
 }
 
-/* Schräg, wie am Tisch */
-.lay {
-  display: none;
+/* Riegel einlegen: in die Truhe von oben, in den Deckel hineinschieben */
+.piece {
+  transform: translateZ(calc(0.15 * var(--mm)));
 }
-.tilt {
-  transform: translateY(-3%) rotateX(46deg) scale(0.86);
-}
-/* Der Deckel hat eine Dicke: drei Wände, das Dach liegt dahinter */
-.tilt .roof {
-  transform: rotateX(180deg) translateZ(calc(24 * var(--mm)));
-}
-.tilt .wall {
-  --t: calc(24 * var(--mm));
-  display: block;
+.piece > i {
   position: absolute;
-  background:
-    linear-gradient(90deg, #0000 19%, #d9a932 19% 25%, #0000 25% 75%, #d9a932 75% 81%, #0000 81%),
-    linear-gradient(#0000 47%, rgba(50, 22, 6, 0.6) 47% 50%, #0000 50%), linear-gradient(#a9663c, #8f5230);
-}
-.tilt .wall.top {
-  left: calc(11 * var(--mm));
-  right: calc(11 * var(--mm));
-  top: calc(6.2 * var(--mm));
-  height: var(--t);
+  left: calc(var(--x) * var(--mm));
+  top: calc(var(--y) * var(--mm));
+  width: calc(var(--w) * var(--mm));
+  height: calc(13 * var(--mm));
   transform-origin: 50% 0;
   transform: rotateX(-90deg);
 }
-.tilt .wall.left,
-.tilt .wall.right {
-  top: calc(6.2 * var(--mm));
-  bottom: 0;
-  width: var(--t);
-  background: linear-gradient(90deg, #a9663c, #8f5230);
+.piece.H {
+  animation: lay-in 0.95s both;
+  animation-delay: calc(var(--d) + 0.12s);
 }
-.tilt .wall.left {
-  left: calc(11 * var(--mm));
-  transform-origin: 0 50%;
-  transform: rotateY(90deg);
+.piece.V {
+  animation: slide-in 1.05s both;
+  animation-delay: calc(var(--d) + 0.12s);
 }
-.tilt .wall.right {
-  right: calc(11 * var(--mm));
-  transform-origin: 100% 50%;
-  transform: rotateY(-90deg);
+@keyframes lay-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(14 * var(--mm))) translateZ(calc(62 * var(--mm))) rotateY(-9deg);
+    animation-timing-function: ease-out;
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(calc(6 * var(--mm))) translateZ(calc(50 * var(--mm))) rotateY(-8deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  78% {
+    transform: translateZ(calc(3 * var(--mm))) rotateY(-2.4deg);
+  }
+  to {
+    transform: translateZ(calc(0.15 * var(--mm)));
+  }
 }
-.tilt .half.lid {
-  transform: rotateX(calc(var(--a, 85) * -1deg));
-  transition: none;
-}
-.tilt .lay {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  transform: translateZ(calc(var(--z) * var(--mm)));
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.tilt .front {
-  display: block;
-  position: absolute;
-  left: 0;
-  top: calc((68.3 + 71) * var(--mm));
-  width: 100%;
-  height: calc(68 * var(--mm));
-  background: url('../assets/img/front.webp') 0 0 / 100% 100%;
-  transform-origin: 50% 0;
-  transform: rotateX(-90deg) translateY(calc(-1 * var(--mm)));
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-104 * var(--mm))) translateZ(calc(7 * var(--mm)));
+    animation-timing-function: ease-out;
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(calc(-92 * var(--mm))) translateZ(calc(1 * var(--mm)));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1);
+  }
+  to {
+    transform: translateZ(calc(0.15 * var(--mm)));
+  }
 }
 
 /* Plätze, Riegel und Markierungen */
@@ -248,15 +290,6 @@
   stroke: var(--sun);
   stroke-width: 2.4;
 }
-.in .drop {
-  animation: drop 0.42s var(--spring) var(--d, 0ms) both;
-}
-@keyframes drop {
-  from {
-    opacity: 0;
-    transform: scale(1.35);
-  }
-}
 .pair circle {
   fill: rgba(255, 255, 255, 0.12);
   stroke: #fff;
@@ -269,9 +302,8 @@
     stroke: var(--sun);
   }
 }
-.pair,
-.clash {
-  pointer-events: none;
+.hit {
+  fill: transparent;
 }
 .clash circle {
   fill: rgba(214, 40, 20, 0.78);

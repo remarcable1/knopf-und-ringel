@@ -68,14 +68,13 @@
   place-items: center;
 }
 #chest .fold {
-  width: min(100cqw, 100cqh * 164 / 296, 420px);
+  width: min(100cqw, 100cqh * 182 / 284, 470px);
 }
-#chest .fold:has(.just-box),
 #chest .fold:has(.just-lid) {
-  width: min(100cqw, 100cqh * 164 / 150, 460px);
+  width: min(100cqw, 100cqh * 182 / 124, 470px);
 }
-#chest .fold.tilted {
-  width: min(82cqw, 100cqh * 164 / 306, 440px);
+#chest .fold:has(.just-box) {
+  width: min(100cqw, 100cqh * 182 / 164, 470px);
 }
 .under {
   min-height: 48px;
@@ -115,21 +114,6 @@
 }
 .pairp .ib svg {
   width: 19px;
-}
-.angle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 1;
-  max-width: 260px;
-  font: 600 14px/1.1 var(--display);
-}
-.angle input {
-  flex: 1;
-  min-width: 80px;
-  height: 40px;
-  accent-color: #d18d00;
-  touch-action: pan-y;
 }
 /* Käpt'n Knopf oder Krake Ringel steht auf der Karte und spricht */
 .side {
@@ -410,7 +394,7 @@
     padding: 22px 26px calc(var(--safe-b) + 20px);
   }
   #chest .fold {
-    width: min(100cqw, 100cqh * 164 / 296, 520px);
+    width: min(100cqw, 100cqh * 182 / 286, 640px);
   }
 }
 /* Quer: Truhe links, Schritt rechts */

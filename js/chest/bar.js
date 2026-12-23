@@ -27,16 +27,24 @@ export const knob = (x, y, c, t = tones(c)) =>
 export const ring = (x, y, c, t = tones(c)) =>
   `<circle cx="${x + 0.8}" cy="${y + 1.2}" r="7.9" fill="#000" fill-opacity=".22"/><circle cx="${x}" cy="${y}" r="7.7" fill="${t.edge}"/><circle cx="${x - 0.2}" cy="${y - 0.3}" r="7" fill="${t.light}"/><circle cx="${x}" cy="${y}" r="5.4" fill="${t.hole}"/><path d="M${x - 4.4} ${y + 1.6}A4.7 4.7 0 0 0 ${x + 4} ${y + 2.4}" fill="none" stroke="${c}" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>`;
 
-/** Zeichen und Zahl sitzen am selben Ende. */
+/**
+ * Das Zeichen der Seite sitzt am einen Ende (dort beginnt das Muster), die Zahl am anderen.
+ * 6 und 9 haben einen Strich darunter, damit man sie nicht verwechselt.
+ */
 function mark(rod, side, t) {
   const sign =
-    side === 0
-      ? `<circle cx="-57.8" cy="-4.4" r="2.5" fill="none" stroke="${t.ink}" stroke-width="1.5"/>`
-      : `<path d="M-57.8 -7.8L-54.2 -1.6H-61.4Z" fill="${t.ink}"/>`;
-  return `${sign}<text x="-57.8" y="7.4" font-size="8.6" fill="${t.ink}">${rod}</text>`;
+      side === 0
+        ? `<circle cx="-59.8" r="3.1" fill="none" stroke="${t.ink}" stroke-width="2"/>`
+        : `<path d="M-63.8 0L-56.2 -4.2V4.2Z" fill="${t.ink}"/>`,
+    line =
+      rod === 6 || rod === 9
+        ? `<path d="M56.4 6.6H62.8" stroke="${t.ink}" stroke-width="1.5" stroke-linecap="round"/>`
+        : '',
+    y = line ? 3.2 : 4.1;
+  return `${sign}<text x="59.6" y="${y}" font-size="${rod > 9 ? 8.6 : 11.2}" fill="${t.ink}">${rod}</text>${line}`;
 }
 
-/** Ein Riegel, liegend, Mitte bei 0/0, Zahl und Zeichen links. */
+/** Ein Riegel, liegend, Mitte bei 0/0, Zeichen links, Zahl rechts. */
 export function bar(rod, side, extra = '', flat = false) {
   const c = colorOf(rod),
     t = tones(c),
@@ -69,7 +77,7 @@ export function studs(rod, side, level) {
     .join('');
 }
 
-/** Einzelner Riegel als Bild. turn: Drehung in Grad (0 = Zahl links, 90 = Zahl oben). */
+/** Einzelner Riegel als Bild. turn: Drehung in Grad (0 = Zeichen links, 90 = Zeichen oben). */
 export function barPicture(rod, side, turn = 0) {
   const flat = turn % 180 === 0,
     box = flat ? '-67 -12 134 24' : '-12 -67 24 134';

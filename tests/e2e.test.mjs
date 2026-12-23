@@ -58,7 +58,16 @@ async function open({
     ]);
     window.T = { ...router, ...state, ...tasks };
   });
-  const tap = sel => page.locator(sel).first().click({ timeout: 4000 });
+  /* In der räumlichen Truhe zählt die Mitte des gezeichneten Platzes */
+  const tapChest = async sel => {
+    const [x, y] = await page.evaluate(q => {
+      const r = document.querySelector(q).getBoundingClientRect();
+      return [r.x + r.width / 2, r.y + r.height / 2];
+    }, `${sel} rect`);
+    await page.mouse.click(x, y);
+  };
+  const tap = sel =>
+    sel.startsWith('#chest ') ? tapChest(sel) : page.locator(sel).first().click({ timeout: 4000 });
   const close = async () => {
     assert.deepEqual(errors, []);
     await context.close();
@@ -243,13 +252,13 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     const a = await open({ data: saved() });
     await a.tap('[data-act=duoNext]');
     await a.tap('[data-act=duoNextStep]');
-    assert.equal(await a.page.locator('.half.lid').isVisible(), false);
-    assert.equal(await a.page.locator('.half.box').isVisible(), true);
+    assert.equal(await a.page.locator('.half.lid .laid').count(), 0);
+    assert.ok(await a.page.locator('.half.box .laid').count());
     await a.tap('[data-act=duoNextStep]');
     assert.equal(await a.page.locator('.half').count(), 0);
     await a.tap('[data-act=duoNextStep]');
-    assert.equal(await a.page.locator('.half.lid').isVisible(), true);
-    assert.equal(await a.page.locator('.half.box').isVisible(), false);
+    assert.ok(await a.page.locator('.half.lid .laid').count());
+    assert.equal(await a.page.locator('.half.box .laid').count(), 0);
     await a.tap('[data-act=duoNextStep]');
     /* Zum Schluss vergleichen beide: Jetzt ist die ganze Truhe zu sehen */
     for (const half of ['box', 'lid']) await a.page.waitForSelector(`.half.${half}`, { state: 'visible' });

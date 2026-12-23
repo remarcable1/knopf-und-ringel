@@ -5,7 +5,8 @@ import { app, player } from '../core/state.js';
 import { t } from '../i18n/index.js';
 import { canSpeak } from '../lib/speech.js';
 import { esc } from '../lib/text.js';
-import { avatar, ic, logo } from './icons.js';
+import { avatar, ic } from './icons.js';
+import { logo } from '../art/logo.js';
 
 export const gameName = () => esc(NAME[app.data.lang]);
 

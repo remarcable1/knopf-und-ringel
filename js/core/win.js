@@ -29,7 +29,6 @@ export function win(coin) {
     clash: null,
     bad: null,
     entry: false,
-    tilt: false,
     anim: 'close',
   });
   closeSheet();

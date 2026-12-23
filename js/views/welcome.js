@@ -5,7 +5,8 @@ import { app } from '../core/state.js';
 import { t } from '../i18n/index.js';
 import { esc } from '../lib/text.js';
 import { avatarPick, gameName, sayButton } from '../ui/chrome.js';
-import { ic, logo } from '../ui/icons.js';
+import { ic } from '../ui/icons.js';
+import { logo } from '../art/logo.js';
 
 const dots = step =>
   `<div class="wdots" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}</div>`;

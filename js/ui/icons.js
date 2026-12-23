@@ -41,10 +41,6 @@ export const ICONS = {
 
 export const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 
-/** Das Zeichen des Spiels: ein Knopf in seinem Ring. */
-export const logo = (cls = '') =>
-  `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25.500" r="21" fill="#a8690a"/><circle cx="24" cy="23" r="21" fill="#ffc93c"/><path d="M9 17A16.500 16.500 0 0 1 20 7" fill="none" stroke="#fff2bf" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="23" r="14" fill="#12405a"/><circle cx="24" cy="24.500" r="9.500" fill="#a82a1b"/><circle cx="24" cy="22.500" r="9.500" fill="#ee4f38"/><circle cx="21" cy="19.500" r="3" fill="#ffab9c"/></svg>`;
-
 export const avatar = p => `<span class="av a${p.av % 6}">${pet(p.av)}</span>`;
 
 /** Beide Helden zusammen. */

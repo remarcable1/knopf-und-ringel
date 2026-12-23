@@ -6,8 +6,9 @@ import { LEVEL_TASKS, TASKS } from '../core/tasks.js';
 import { win } from '../core/win.js';
 import { slotName, symChar, t } from '../i18n/index.js';
 import { buzz, sfx } from '../lib/feedback.js';
+import { patch } from '../lib/dom.js';
 import { cap, esc } from '../lib/text.js';
-import { closeSheet, openSheet } from '../ui/sheet.js';
+import { closeSheet, openSheet, sheetOpen } from '../ui/sheet.js';
 import { confetti, toast } from '../ui/toast.js';
 import { demoChest } from '../views/rules.js';
 import {
@@ -81,12 +82,17 @@ Object.assign(ACTIONS, {
   },
 
   showAll() {
-    const x = task();
+    const x = task(),
+      { route } = app,
+      from = (taskState(x).setup | 0) + 1;
     taskState(x).setup = x.clues.length;
     save();
     sfx.step();
-    show();
-    firstFits();
+    show({ anim: { from } });
+    setTimeout(
+      () => app.route === route && !sheetOpen() && firstFits(),
+      (x.clues.length - from) * 170 + 1300,
+    );
   },
 
   /* die eine Regel, jederzeit zum Nachschauen */
@@ -111,7 +117,7 @@ Object.assign(ACTIONS, {
     setDuo(1);
     closeSheet();
     sfx.tap();
-    show({ tilt: false, entry: false, clash: null });
+    show({ entry: false, clash: null });
   },
 
   duoNextStep() {
@@ -163,9 +169,10 @@ Object.assign(ACTIONS, {
     show();
   },
 
-  tilt() {
-    sfx.turn();
-    show({ tilt: !app.ui.tilt, angle: 85 });
+  /* Einlegen noch einmal zeigen */
+  replayBar() {
+    sfx.tap();
+    show();
   },
 
   peek() {
@@ -180,14 +187,13 @@ Object.assign(ACTIONS, {
     chest.classList.toggle('shut', app.ui.demo.shut);
     if (app.ui.demo.shut) sfx.close();
     else sfx.turn();
-    setTimeout(redrawDemo, 1000);
+    setTimeout(redrawDemo, 850);
   },
 
   /* ---------- Knobeln und Tipps ---------- */
 
   slot(d) {
     sfx.tap();
-    if (app.ui.tilt) app.ui.tilt = false;
     show({ hl: d.k });
     if (app.ui.entry) layRodSheet(d.k);
     else slotSheet(d.k);
@@ -199,7 +205,7 @@ Object.assign(ACTIONS, {
       ACTIONS.check();
       return;
     }
-    show({ hl: b.s.k, tilt: false, entry: false });
+    show({ hl: b.s.k, entry: false });
     slotSheet(b.s.k, cap(t(b.k >= 2 ? 'tipBest' : 'tipAny', { slot: slotName(b.s.k), k: b.k })));
   },
 
@@ -250,7 +256,7 @@ Object.assign(ACTIONS, {
 
   check() {
     sfx.tap();
-    show({ tilt: false });
+    show();
     shutSheet();
   },
 
@@ -271,7 +277,7 @@ Object.assign(ACTIONS, {
       toast(t('entrySure'));
       return;
     }
-    show({ entry: true, tilt: false, clash: null, bad: null });
+    show({ entry: true, clash: null, bad: null });
   },
 
   entryOff() {
@@ -439,18 +445,17 @@ Object.assign(ACTIONS, {
 function redrawDemo() {
   const box = document.getElementById('demo');
   if (!box) return;
-  box.nextElementSibling.remove();
-  box.outerHTML = demoChest();
+  const next = document.createElement('div');
+  next.innerHTML = demoChest();
+  patch(box, next.firstElementChild.innerHTML);
+  patch(box.nextElementSibling, next.lastElementChild.innerHTML);
 }
 
 /** Welches der fünf Felder eines Riegels wurde getroffen? Ergibt [Reihe, Platz]. */
 function fieldAt(el, e) {
-  const bar = el.querySelector('.bar rect:nth-child(2)').getBoundingClientRect(),
-    k = el.dataset.k,
-    v = k[0] === 'V',
-    /* 0 bis 1 entlang des Riegels, bei Tastatur die Mitte */
-    f =
-      !e || !e.clientX ? 0.5 : v ? (bar.bottom - e.clientY) / bar.height : (e.clientX - bar.left) / bar.width,
-    i = Math.max(0, Math.min(4, Math.round((f * 130 - 65) / 22 + 2)));
-  return v ? [i, +k[1]] : [+k[1], i];
+  const { k } = el.dataset,
+    f = e && e.target.dataset ? e.target.dataset.f : undefined,
+    /* mit der Tastatur die Mitte */
+    i = f === undefined ? 2 : +f;
+  return k[0] === 'V' ? [i, +k[1]] : [+k[1], i];
 }

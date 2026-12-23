@@ -9,7 +9,8 @@ import { esc } from '../lib/text.js';
 import { text } from '../print/parts.js';
 import { qrSVG } from '../print/qr.js';
 import { gameName } from '../ui/chrome.js';
-import { ic, logo } from '../ui/icons.js';
+import { ic } from '../ui/icons.js';
+import { logo } from '../art/logo.js';
 import { openSheet } from '../ui/sheet.js';
 import { colorOf } from '../ui/theme.js';
 

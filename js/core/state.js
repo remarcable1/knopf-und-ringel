@@ -47,8 +47,6 @@ export const taskState = t => (player().task[t.id] = player().task[t.id] || {});
 export const freshUi = () => ({
   hl: null,
   pair: null,
-  tilt: false,
-  angle: 85,
   entry: false,
   clash: null,
   bad: null,

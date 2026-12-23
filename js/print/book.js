@@ -74,7 +74,7 @@ export function bookPages() {
     free = demo.open.find(s => s.ax === 'H') || demo.open[0];
   const marks = [
     [1, 0, -199],
-    [2, (lid.pos - 2) * 22 + 13, lid.flip ? -190 : -84],
+    [2, (lid.pos - 2) * 22 - 13, lid.flip ? -84 : -190],
     [3, box.flip ? 72 : -60, (box.pos - 2) * 22 - 11],
     [4, 11, (box.pos - 2) * 22 + 10],
     [5, 30, (free.pos - 2) * 22],

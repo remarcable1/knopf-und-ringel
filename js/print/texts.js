@@ -16,7 +16,7 @@ export const PRINT_TEXTS = {
     readH: 'So liest du ein Bild',
     read: [
       'Oben ist der offene Deckel, unten die Truhe. Das Schloss zeigt zu dir.',
-      'Zahl und Zeichen stehen immer am selben Ende. So siehst du, wie herum der Riegel liegt.',
+      'Die Zahl steht am einen Ende, das Zeichen am anderen. So siehst du, wie herum der Riegel liegt.',
       'Kreis oder Dreieck zeigt, welche Seite du sehen musst.',
       'Ein kleiner Punkt ist ein Knopf, ein großer Kreis ist ein Ring.',
       'Gestrichelte Plätze sind frei. Dort kommen die übrigen Riegel hin.',
@@ -49,7 +49,7 @@ export const PRINT_TEXTS = {
     readH: 'How to read a picture',
     read: [
       'The open lid is at the top, the chest is at the bottom. The lock faces you.',
-      'The number and the symbol are always at the same end. They show which way round the bar lies.',
+      'The number is at one end, the symbol at the other. They show which way round the bar lies.',
       'The circle or triangle tells you which side you should see.',
       'A small dot is a button, a big circle is a ring.',
       'Dashed places are empty. That’s where the other bars go.',
@@ -82,7 +82,7 @@ export const PRINT_TEXTS = {
     readH: 'Comment lire une image',
     read: [
       'En haut, le couvercle ouvert ; en bas, le coffre. Le cadenas est de ton côté.',
-      'Le chiffre et le signe sont toujours du même bout. Ils montrent dans quel sens poser la barre.',
+      'Le chiffre est à un bout, le signe à l’autre. Ils montrent dans quel sens poser la barre.',
       'Le rond ou le triangle montre quel côté tu dois voir.',
       'Un petit point est un bouton, un grand cercle est un anneau.',
       'Les places en pointillés sont libres. C’est là que vont les autres barres.',
@@ -115,7 +115,7 @@ export const PRINT_TEXTS = {
     readH: 'Cómo leer un dibujo',
     read: [
       'Arriba está la tapa abierta, abajo el cofre. El candado mira hacia ti.',
-      'El número y el signo están siempre en el mismo extremo. Así ves cómo se pone la barra.',
+      'El número está en un extremo y el signo en el otro. Así ves cómo se pone la barra.',
       'El círculo o el triángulo muestra qué lado tienes que ver.',
       'Un punto pequeño es un botón, un círculo grande es un anillo.',
       'Los huecos con rayitas están libres. Ahí van las otras barras.',

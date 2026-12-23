@@ -1,6 +1,6 @@
 import { pat } from '../core/progress.js';
 import { t } from '../i18n/index.js';
-import { ink } from '../lib/color.js';
+import { ink, shade } from '../lib/color.js';
 import { esc } from '../lib/text.js';
 import { colorOf } from '../ui/theme.js';
 import { BAR, PITCH, bar, studs } from './bar.js';
@@ -70,58 +70,141 @@ const spots = (half, list, cls, inner = '') =>
     .map(([x, y]) => `<g class="${cls}" transform="translate(${x} ${y})">${inner || '<circle r="10"/>'}</g>`)
     .join('');
 
+const marks = (half, pair, clash) =>
+  spots(half, pair ? [pair] : [], 'pair') +
+  spots(half, clash, 'clash', '<circle r="10.5"/><path d="M-4 -4L4 4M4 -4L-4 4"/>');
+
+/** Unsichtbare Felder zum Antippen. data-f zählt wie die Reihen im Deckel und die Plätze in der Truhe. */
+const fields = s =>
+  [0, 1, 2, 3, 4]
+    .map(
+      i =>
+        `<rect class="hit" data-f="${s.flip ? 4 - i : i}" x="${(i - 2.5) * PITCH}" y="-11" width="${PITCH}" height="22"/>`,
+    )
+    .join('');
+
 /**
  * Zeichnet eine Hälfte ('box', 'lid') oder die ganze Truhe ('all').
- * bars: [{s, kind, cls, delay}], tap: leere Plätze und Felder antippbar, hl: hervorgehobener Platz,
+ * bars: [{s, kind, cls}], tap: leere Plätze und Felder antippbar, hl: hervorgehobener Platz,
  * plain: schlichte Zeichnung für den Druck, href: anderes Bild der offenen Truhe,
  * pair: [Reihe, Platz], die beim Zuklappen aufeinandertreffen, clash: Felder, an denen es klemmt.
  */
 export function chestSVG(half, o = {}) {
-  const { bars = [], tap, hl, pair, clash, ask = true, slots = true, href = INSIDE, plain, flat } = o,
+  const {
+      bars = [],
+      tap,
+      hl,
+      pair,
+      clash,
+      ask = true,
+      slots = true,
+      href = INSIDE,
+      plain,
+      flat,
+      bare,
+      names = true,
+      coming = [],
+      target,
+    } = o,
     [x, y, w, h] = VIEW[half],
     keys = ['H', 'V'].flatMap(a => [0, 1, 2, 3, 4].map(i => a + i)),
     laid = new Set(bars.map(b => b.s.k));
-  const empty = slots
-    ? keys
-        .filter(k => !laid.has(k) && inHalf(half, k[0]))
-        .map(k => emptySlot(k, { tap, hl, ask }))
-        .join('')
-    : '';
+  const empty =
+    slots && !bare
+      ? keys
+          .filter(k => !laid.has(k) && inHalf(half, k[0]))
+          .map(k => emptySlot(k, coming.includes(k) ? { hl: target } : { tap, hl, ask }))
+          .join('')
+      : '';
   const drawn = bars
     .filter(b => inHalf(half, b.s.ax))
-    .map(({ s, kind = 'given', cls = '', delay = 0 }) => {
+    .map(({ s, kind = 'given', cls = '' }) => {
       if (kind === 'help1') return knownRod(s, tap, hl);
       const act = tap
         ? ` data-act="${kind === 'mine' ? 'slot' : 'pair'}" data-k="${s.k}" role="button" tabindex="0" aria-label="${esc(t('stick', { n: s.rod }))}"`
         : '';
-      return `<g class="laid ${kind} ${cls}${hl === s.k ? ' hl' : ''}" transform="${place(s)}"${act}><g class="drop" style="--d:${delay}ms">${bar(s.rod, s.side, '', flat)}<rect class="mk" x="-66" y="-10.7" width="132" height="21.4" rx="3.4"/></g></g>`;
+      return `<g class="laid ${kind} ${cls}${hl === s.k ? ' hl' : ''}" transform="${place(s)}"${act}>${bar(s.rod, s.side, '', flat)}<rect class="mk" x="-66" y="-10.7" width="132" height="21.4" rx="3.4"/>${tap ? fields(s) : ''}</g>`;
     })
     .join('');
-  return `<svg class="ch ch-${half}" viewBox="${x} ${y} ${w} ${h}">${plain ? PLAIN : `<image href="${href}" x="-82" y="-210" width="164" height="292"/>`}${labels(half) && `<g class="lbls">${labels(half)}</g>`}${empty}${drawn}${spots(half, pair ? [pair] : [], 'pair')}${spots(half, clash, 'clash', '<circle r="10.5"/><path d="M-4 -4L4 4M4 -4L-4 4"/>')}</svg>`;
+  if (bare) return `<svg class="ch" viewBox="${x} ${y} ${w} ${h}">${drawn}</svg>`;
+  const inside = plain ? PLAIN : `<image href="${href}" x="-82" y="-210" width="164" height="292"/>`;
+  return `<svg class="ch ch-${half}" viewBox="${x} ${y} ${w} ${h}">${inside}${names ? `<g class="lbls">${labels(half)}</g>` : ''}${empty}${drawn}${marks(half, pair, clash)}</svg>`;
 }
 
-/** Erhabene Knöpfe und Ringe für die schräge Ansicht: mehrere dünne Schichten übereinander. */
-function relief(half, bars) {
-  const [x, y, w, h] = VIEW[half],
-    ax = half === 'box' ? 'H' : 'V';
-  return [0, 1, 2, 3, 4, 5, 6]
-    .map(
-      i =>
-        `<svg class="lay" style="--z:${((i + 1) * 0.68).toFixed(2)}" viewBox="${x} ${y} ${w} ${h}">${bars
-          .filter(b => b.s.ax === ax && b.kind !== 'help1')
-          .map(b => `<g transform="${place(b.s)}">${studs(b.s.rod, b.s.side, i / 6)}</g>`)
-          .join('')}</svg>`,
+const frame = (half, cls, inner, style = '') =>
+  `<svg class="${cls}"${style && ` style="${style}"`} viewBox="${VIEW[half].join(' ')}">${inner}</svg>`;
+
+/** Erhabene Knöpfe und Ringe: mehrere dünne Schichten übereinander. */
+const relief = (half, bars) =>
+  [0, 1, 2, 3, 4, 5, 6]
+    .map(i =>
+      frame(
+        half,
+        'lay',
+        bars.map(b => `<g transform="${place(b.s)}">${studs(b.s.rod, b.s.side, i / 6)}</g>`).join(''),
+        `--z:${((i + 1) * 0.56).toFixed(2)}`,
+      ),
     )
     .join('');
+
+/** Ein Riegel, der gerade eingelegt wird: in die Truhe von oben, in den Deckel hineingeschoben. */
+function piece(half, b, o) {
+  const [x, y] = VIEW[half],
+    [cx, cy] = b.s.ax === 'H' ? [0, rowY(b.s.pos)] : [colX(b.s.pos), LID_MID],
+    { l, w } = BAR,
+    edge =
+      b.s.ax === 'H'
+        ? { x: cx - l / 2 - x, y: cy + w / 2 - y, w: l }
+        : { x: cx - w / 2 - x, y: cy - l / 2 - y, w };
+  return `<div class="piece ${b.s.ax}" style="--d:${b.delay || 0}ms">${chestSVG(half, { ...o, tap: false, bars: [b], bare: true, flat: true })}${relief(half, [b])}<i style="--x:${edge.x};--y:${edge.y};--w:${edge.w};background:${shade(colorOf(b.s.rod), 0.3)}"></i></div>`;
 }
 
-/** Die Truhe in der App: zwei Hälften, die sich wirklich zuklappen lassen (css/chest.css). */
+/* Das Dach besteht wie am echten Deckel aus sieben Planken auf einem Bogen. */
+const ROOF = (() => {
+  const R = 127,
+    half = 71,
+    wall = 9.1,
+    n = 7,
+    step = (2 * half) / n,
+    height = u => Math.sqrt(R * R - (u - half) ** 2) - Math.sqrt(R * R - half * half);
+  return Array.from({ length: n }, (_, i) => {
+    const near = i * step,
+      far = near + step,
+      rise = height(near) - height(far),
+      len = Math.hypot(step, rise),
+      s = len / step,
+      turn = 180 + (Math.asin(rise / len) * 180) / Math.PI;
+    return `<i class="roof" style="--y:${(6.4 + far).toFixed(2)};--z:${(-wall - height(far)).toFixed(2)};--l:${(len + 0.25).toFixed(2)};--r:${turn.toFixed(2)}deg;--s:${(164 * s).toFixed(2)};--o:${((far - 153) * s).toFixed(2)}"></i>`;
+  }).join('');
+})();
+
+/**
+ * Die Truhe in der App, schräg von vorn wie am Tisch. Der Deckel lässt sich wirklich zuklappen (css/chest.css).
+ * half: nur diese Hälfte zeigt Plätze und Riegel. Riegel mit der Klasse in werden sichtbar eingelegt.
+ */
 export function chestHTML(o = {}) {
-  const { bars = [], state = '', half } = o,
-    tilt = state.includes('tilt');
-  const part = (name, extra) =>
-    `<div class="half ${name}${half && half !== name ? ' off' : ''}">${chestSVG(name, { ...o, flat: tilt })}${tilt ? relief(name, bars) : ''}${extra}</div>`;
-  return `<div class="chest ${state}${half ? ` just-${half}` : ''}">${part('lid', '<i class="roof"></i><i class="wall top"></i><i class="wall left"></i><i class="wall right"></i>')}${part('box', '<i class="front"></i>')}</div>`;
+  const { bars = [], state = '', half, pair, clash } = o;
+  const part = (name, extra) => {
+    const shown = !half || half === name,
+      mine = shown ? bars.filter(b => inHalf(name, b.s.ax)) : [],
+      moving = mine.filter(b => /\bin\b/.test(b.cls || '')),
+      still = mine.filter(b => !moving.includes(b));
+    return `<div class="half ${name}">${chestSVG(name, {
+      ...o,
+      bars: still,
+      pair: null,
+      clash: null,
+      slots: shown,
+      names: shown,
+      target: moving.filter(b => /\bnow\b/.test(b.cls)).map(b => b.s.k)[0],
+      coming: moving.map(b => b.s.k),
+      flat: true,
+    })}<div class="reliefs">${relief(
+      name,
+      still.filter(b => b.kind !== 'help1'),
+    )}</div><div class="pieces">${moving.map(b => piece(name, b, o)).join('')}</div>${frame(name, 'marks', marks(name, pair, clash))}${extra}</div>`;
+  };
+  return `<div class="scene"><div class="chest ${state}${half ? ` just-${half}` : ''}">${part('lid', `${ROOF}<i class="lidfront"></i>`)}${part('box', '<i class="front"></i>')}</div></div>`;
 }
 
 /** An welchen Feldern treffen zwei Knöpfe oder zwei Ringe aufeinander? */

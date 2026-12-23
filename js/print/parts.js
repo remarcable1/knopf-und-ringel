@@ -4,7 +4,7 @@ import { app } from '../core/state.js';
 import { t } from '../i18n/index.js';
 import { ink } from '../lib/color.js';
 import { gameName } from '../ui/chrome.js';
-import { logo } from '../ui/icons.js';
+import { logo } from '../art/logo.js';
 import { colorOf } from '../ui/theme.js';
 import { PRINT_TEXTS } from './texts.js';
 

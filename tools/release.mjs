@@ -19,7 +19,7 @@ export const appFiles = () =>
     './index.html',
     './manifest.webmanifest',
     ...readdirSync(root)
-      .filter(f => /^icon-\d+\.png$/.test(f))
+      .filter(f => /^icon-[\w-]+\.png$/.test(f))
       .map(f => `./${f}`),
     ...['assets', 'css', 'js']
       .flatMap(walk)
