@@ -118,12 +118,13 @@ export const de = {
 
   /* Zuklappen */
   shutH: 'Ist der Deckel ganz zu?',
-  shutP: 'Alle zehn Riegel müssen drin sein. Klapp den Deckel sanft zu, ohne zu drücken.',
-  shutP2: 'Klapp den Deckel sanft zu und zieh vorne am Schloss. Geht das Geheimfach auf, stimmt alles.',
+  shutP: 'Alle zehn Riegel müssen drin sein. Klapp den Deckel zu und drück vorne sanft, bis es klickt.',
+  shutP2:
+    'Klapp den Deckel zu, bis es klickt. Dann zieh vorne am Schloss. Geht das Geheimfach auf, stimmt alles.',
   shutYes: 'Ja, zu!',
   shutNo: 'Er klemmt',
   jamH: 'Der Deckel klemmt? Kein Problem!',
-  jamP: 'Dann treffen sich irgendwo zwei Knöpfe oder zwei Ringe. Was möchtest du tun?',
+  jamP: 'Nicht fest drücken! Irgendwo treffen sich zwei Knöpfe oder zwei Ringe. Was möchtest du tun?',
   jamWhere: 'Zeig mir, wo es klemmt',
   jamWhereP: 'Du zeigst der App, wie du gelegt hast. Kostet nichts.',
   jamTip: 'Gib mir einen Tipp',

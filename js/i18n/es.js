@@ -118,13 +118,14 @@ export const es = {
 
   /* Zuklappen */
   shutH: '¿La tapa está bien cerrada?',
-  shutP: 'Las diez barras tienen que estar dentro. Cierra la tapa con cuidado, sin apretar.',
+  shutP:
+    'Las diez barras tienen que estar dentro. Cierra la tapa y aprieta suavemente por delante hasta que haga clic.',
   shutP2:
-    'Cierra la tapa con cuidado y tira del candado de delante. Si se abre el cajón secreto, todo está bien.',
+    'Cierra la tapa hasta que haga clic. Luego tira del candado de delante. Si se abre el cajón secreto, todo está bien.',
   shutYes: '¡Sí, cerrada!',
   shutNo: 'Se atasca',
   jamH: '¿La tapa se atasca? ¡No pasa nada!',
-  jamP: 'En algún sitio se tocan dos botones o dos anillos. ¿Qué quieres hacer?',
+  jamP: '¡No aprietes fuerte! En algún sitio se tocan dos botones o dos anillos. ¿Qué quieres hacer?',
   jamWhere: 'Enséñame dónde se atasca',
   jamWhereP: 'Le enseñas a la app cómo has puesto las barras. Es gratis.',
   jamTip: 'Dame una pista',

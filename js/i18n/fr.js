@@ -118,13 +118,13 @@ export const fr = {
 
   /* Zuklappen */
   shutH: 'Le couvercle est-il bien fermé ?',
-  shutP: 'Les dix barres doivent être dedans. Ferme doucement le couvercle, sans appuyer.',
+  shutP: 'Les dix barres doivent être dedans. Ferme le couvercle et appuie doucement devant jusqu’au clic.',
   shutP2:
-    'Ferme doucement le couvercle et tire le cadenas devant. Si le tiroir secret s’ouvre, tout est juste.',
+    'Ferme le couvercle jusqu’au clic. Puis tire le cadenas devant. Si le tiroir secret s’ouvre, tout est juste.',
   shutYes: 'Oui, fermé !',
   shutNo: 'Il coince',
   jamH: 'Le couvercle coince ? Pas grave !',
-  jamP: 'Quelque part, deux boutons ou deux anneaux se touchent. Que veux-tu faire ?',
+  jamP: 'N’appuie pas fort ! Quelque part, deux boutons ou deux anneaux se touchent. Que veux-tu faire ?',
   jamWhere: 'Montre-moi où ça coince',
   jamWhereP: 'Tu montres à l’appli comment tu as posé. C’est gratuit.',
   jamTip: 'Donne-moi un indice',

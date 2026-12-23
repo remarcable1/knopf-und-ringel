@@ -118,13 +118,13 @@ export const en = {
 
   /* Zuklappen */
   shutH: 'Is the lid fully closed?',
-  shutP: 'All ten bars must be inside. Close the lid gently, without pushing.',
+  shutP: 'All ten bars must be inside. Close the lid and press gently at the front until it clicks.',
   shutP2:
-    'Close the lid gently and pull the lock at the front. If the secret drawer opens, everything is right.',
+    'Close the lid until it clicks. Then pull the lock at the front. If the secret drawer opens, everything is right.',
   shutYes: 'Yes, closed!',
   shutNo: 'It’s stuck',
   jamH: 'Is the lid stuck? No problem!',
-  jamP: 'Then two buttons or two rings are meeting somewhere. What would you like to do?',
+  jamP: 'Don’t push hard! Two buttons or two rings are meeting somewhere. What would you like to do?',
   jamWhere: 'Show me where it’s stuck',
   jamWhereP: 'You show the app how you laid the bars. It’s free.',
   jamTip: 'Give me a hint',
