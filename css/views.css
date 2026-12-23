@@ -296,7 +296,27 @@
 
 /* Startseite */
 .hero {
-  padding: calc(var(--safe-t) + 8px) 16px 56px;
+  padding: calc(var(--safe-t) + 8px) 16px 0;
+}
+/* Das Boot schwimmt: Die hintere Welle liegt hinter dem Rumpf, die vordere davor. Darunter geht das Meer weiter. */
+.shore,
+.deep {
+  position: relative;
+  margin: 0 -16px;
+  padding: 0 16px;
+}
+.shore {
+  isolation: isolate;
+}
+.shore .waves svg + svg {
+  z-index: 2;
+}
+.shore .say2 {
+  z-index: 3;
+}
+.deep {
+  background: var(--sea2);
+  padding-block: 8px 24px;
 }
 .hero > .top,
 .scene,
@@ -324,9 +344,11 @@
   flex: 0 1 44%;
   width: 170px;
   min-width: 0;
-  margin-bottom: -14px;
+  position: relative;
+  z-index: 1;
 }
 .say2 {
+  position: relative;
   flex: 1;
   min-width: 0;
   max-width: 470px;
@@ -337,7 +359,7 @@
   color: #14283a;
   border-radius: 20px;
   padding: 13px 15px;
-  margin-bottom: 26px;
+  margin-bottom: 40px;
   min-height: 84px;
   display: flow-root;
 }
@@ -694,6 +716,7 @@ html.dark .fit.yes b {
   }
   .scene .boat {
     flex: 0 0 300px;
+    margin-bottom: -8px;
   }
   .scene {
     justify-content: center;

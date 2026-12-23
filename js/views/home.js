@@ -27,10 +27,9 @@ export function viewHome() {
     all = TASKS.every(y => player().done[y.id]),
     line = !x || all ? t('homeAll') : t(x.n === 1 ? 'homeFirst' : 'homeNext', { n: x.n });
   return `<main class="view home"><section class="hero sea">${topBar()}
-    <div class="scene">${gull('g1')}<div class="say2"><div class="bubble"><b data-say>${esc(t('hello', { name: player().name }))}</b><p data-say>${line}</p>${sayButton()}</div></div>
-      ${boat('', 'hello', x ? 'hello' : 'happy')}</div>
-    ${x ? `<div class="herob"><button class="btn pri big1" data-act="open" data-i="${x.n - 1}">${coin(3, x.n)}<span>${t(started ? 'goOnTask' : 'goTask', { n: x.n })}</span></button><button class="btn sea2" data-act="duoNext">${ic('duo')}<span>${t('duoGo')}</span></button></div>` : ''}
-    ${waves()}</section>
+    <div class="shore"><div class="scene">${gull('g1')}<div class="say2"><div class="bubble"><b data-say>${esc(t('hello', { name: player().name }))}</b><p data-say>${line}</p>${sayButton()}</div></div>
+      ${boat('', 'hello', x ? 'hello' : 'happy')}</div>${waves()}</div>
+    <div class="deep">${x ? `<div class="herob"><button class="btn pri big1" data-act="open" data-i="${x.n - 1}">${coin(3, x.n)}<span>${t(started ? 'goOnTask' : 'goTask', { n: x.n })}</span></button><button class="btn sea2" data-act="duoNext">${ic('duo')}<span>${t('duoGo')}</span></button></div>` : ''}</div></section>
     <div class="body"><div class="secth"><h2>${t('mapH')}</h2>${myPurse()}</div>
     ${worldMap(x)}${ranking()}</div>${navBar()}</main>`;
 }

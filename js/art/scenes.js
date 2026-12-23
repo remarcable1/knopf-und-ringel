@@ -2,7 +2,8 @@
    Gezeichnet ist alles auf einer Karte von 630 x 910, die Truhe liegt in der Mitte darüber.
    Jede Landschaft besteht aus Teilen, damit die App sie an jede Bildschirmform anpassen kann:
    sky = oben, land = Boden über die ganze Breite, right = großes Motiv unten rechts, left = Kleines unten links,
-   card = nur auf der Karte. */
+   card = nur auf der Karte, live/shore = nur in der App.
+   Die Klassen a-... bewegen Teile in der App (css/land.css). Auf Papier steht alles still. */
 
 const cloud = (x, y, s, fill, o = 1) =>
   `<path transform="translate(${x} ${y}) scale(${s})" d="M0 40h150a21 21 0 0 0-6-40c-8-30-50-34-64-8C58-18 32-6 32 12 8 6-14 26 0 40z" fill="${fill}" opacity="${o}"/>`;
@@ -34,10 +35,13 @@ const fronds = (x, y, s) =>
 const bat = (x, y, s) =>
   `<path transform="translate(${x} ${y}) scale(${s})" d="M0 0l5-9 4 6 4-6 5 9c10-12 26-12 38-4-10 0-14 6-15 14-6-5-12-4-15 2-4-5-9-4-17 6-8-10-13-11-17-6-3-6-9-7-15-2-1-8-5-14-15-14C-26-12-10-12 0 0z" fill="#4b3a86"/>`;
 
+/** Beweglicher Teil. */
+const move = (cls, html) => `<g class="${cls}">${html}</g>`;
+
 const SCENES = [
   /* Übungsstrand: Meer, Sand, Sonnenschirm und Eimer */
   {
-    sky: `<circle cx="330" cy="40" r="86" fill="#ffd34d"/><circle cx="330" cy="40" r="122" fill="#ffd34d" opacity=".35"/>`,
+    sky: `<circle cx="330" cy="40" r="86" fill="#ffd34d"/><circle class="a-pulse" cx="330" cy="40" r="122" fill="#ffd34d" opacity=".35"/>`,
     card: cloud(430, 520, 0.9, '#fff') + cloud(-70, 300, 0.7, '#fff'),
     land: sea(610, '#5cc6dc', '#2fa9c6') + ground(690, '#fff3cf', '#f8dc9a'),
     right: `<path d="M552 890V610" stroke="#8c5626" stroke-width="12" stroke-linecap="round"/><path d="M446 672c10-66 58-94 106-94s96 28 106 94c-22-20-38-20-54 0-18-22-34-22-52 0-18-22-34-22-52 0-16-20-32-20-54 0z" fill="#e8402f"/><path d="M500 672c0-54 22-86 52-94 30 8 52 40 52 94-18-22-34-22-52 0-18-22-34-22-52 0z" fill="#fff"/>
@@ -47,27 +51,43 @@ const SCENES = [
   },
   /* Palmeninsel: Dschungelblätter und hohe Palme */
   {
-    sky: cloud(250, 40, 0.8, '#fff', 0.8),
+    sky: move('a-drift', cloud(250, 40, 0.8, '#fff', 0.8)),
     card: leaf(-14, 250, -66, 0.7, '#5cbc78') + leaf(-20, 262, -20, 0.5, '#7fd09a'),
     land: `${sea(640, '#6fd0cf', '#3fb5bd')}<path d="M0 760C60 660 170 700 230 700h180c70-90 160-90 220-40v250H0z" fill="#64bf6b"/>${ground(780, '#4aa857', '#7fd07f')}`,
-    right: `<path d="M548 900c-14-110-6-200 26-290" fill="none" stroke="#8a5528" stroke-width="28" stroke-linecap="round"/><path d="M536 850l28-6M534 800l28-4M537 750l28-2M544 700l27 2M556 655l26 6" stroke="#6d3f1a" stroke-width="5" stroke-linecap="round"/>${fronds(574, 612, 0.86)}<circle cx="562" cy="622" r="12" fill="#7a4a1f"/><circle cx="586" cy="626" r="12" fill="#8c5626"/>${leaf(640, 910, -140, 0.7, '#2f9e58')}${leaf(650, 915, -165, 0.8, '#26854a')}`,
-    left: leaf(-20, 910, -78, 1.1, '#26854a') + leaf(-26, 900, -48, 0.9, '#2f9e58'),
+    right: `<g class="a-trunk"><path d="M548 900c-14-110-6-200 26-290" fill="none" stroke="#8a5528" stroke-width="28" stroke-linecap="round"/><path d="M536 850l28-6M534 800l28-4M537 750l28-2M544 700l27 2M556 655l26 6" stroke="#6d3f1a" stroke-width="5" stroke-linecap="round"/>${move('a-fronds', fronds(574, 612, 0.86))}<circle cx="562" cy="622" r="12" fill="#7a4a1f"/><circle cx="586" cy="626" r="12" fill="#8c5626"/></g>${leaf(640, 910, -140, 0.7, '#2f9e58')}${leaf(650, 915, -165, 0.8, '#26854a')}`,
+    left: move('a-leaf', leaf(-20, 910, -78, 1.1, '#26854a') + leaf(-26, 900, -48, 0.9, '#2f9e58')),
   },
   /* Nebelbucht: Leuchtturm im Nebel */
   {
-    sky: cloud(240, 34, 0.9, '#fff', 0.7),
+    sky: move('a-drift', cloud(240, 34, 0.9, '#fff', 0.7)),
     card: cloud(-60, 200, 0.8, '#fff', 0.8) + cloud(180, 878, 1.3, '#fff', 0.85),
     land: sea(730, '#7fa9cf', '#5f8fbb'),
-    right: `<path d="M556 560L300 470v170z" fill="#fff3b8" opacity=".9"/><path d="M430 910c10-70 60-100 120-100s90 30 100 100z" fill="#73879a"/><path d="M516 842l16-250h50l16 250z" fill="#fff"/><path d="M528 655h58l4 56h-66zM520 770h74l4 58h-82z" fill="#e8402f"/><path d="M530 594h54v-52h-54z" fill="#ffd257" stroke="#5a3329" stroke-width="5"/><path d="M518 544l39-42 39 42z" fill="#b93420"/><path d="M520 594h74" stroke="#5a3329" stroke-width="9" stroke-linecap="round"/><path d="M546 842v-30a11 11 0 0 1 22 0v30z" fill="#5a3329"/>${cloud(440, 850, 1.1, '#fff', 0.92)}${cloud(540, 690, 0.7, '#fff', 0.7)}`,
-    left: cloud(-60, 690, 0.8, '#fff', 0.85) + cloud(-80, 850, 1.3, '#fff', 0.92),
+    right: `<path class="a-beam" d="M556 560L300 470v170z" fill="#fff3b8" opacity=".9"/><path d="M430 910c10-70 60-100 120-100s90 30 100 100z" fill="#73879a"/><path d="M516 842l16-250h50l16 250z" fill="#fff"/><path d="M528 655h58l4 56h-66zM520 770h74l4 58h-82z" fill="#e8402f"/><path d="M530 594h54v-52h-54z" fill="#ffd257" stroke="#5a3329" stroke-width="5"/><path d="M518 544l39-42 39 42z" fill="#b93420"/><path d="M520 594h74" stroke="#5a3329" stroke-width="9" stroke-linecap="round"/><path d="M546 842v-30a11 11 0 0 1 22 0v30z" fill="#5a3329"/>${move('a-fog', cloud(440, 850, 1.1, '#fff', 0.92))}${move('a-fog2', cloud(540, 690, 0.7, '#fff', 0.7))}`,
+    left:
+      move('a-fog2', cloud(-60, 690, 0.8, '#fff', 0.85)) + move('a-fog', cloud(-80, 850, 1.3, '#fff', 0.92)),
+    /* Felsiges Ufer, damit am Rand niemand auf dem Wasser steht */
+    shore: ground(800, '#5f7489', '#8395a8'),
   },
   /* Vulkaninsel: Vulkan mit Lava und Funken */
   {
     sky: `<g fill="#fff" opacity=".6"><circle cx="340" cy="30" r="60"/><circle cx="270" cy="20" r="46"/></g>`,
     card: `<g fill="#ff7a2f"><circle cx="22" cy="560" r="8"/><circle cx="12" cy="430" r="6"/><circle cx="28" cy="310" r="5"/></g>`,
     land: ground(790, '#5a3329', '#6e4234'),
-    back: `<g fill="#fff" opacity=".6"><circle cx="556" cy="560" r="34"/><circle cx="586" cy="520" r="44"/><circle cx="540" cy="490" r="36"/></g><path d="M390 910V762L520 600h78l110 150v160z" fill="#8a5040"/><path d="M520 600h78l24 34c-14 22-24-6-34 14s4 70-16 70-8-54-24-50-8 40-26 34 0-46-30-64z" fill="#ff7a2f"/><path d="M526 600h66l14 20c-26 12-66 12-94 0z" fill="#ffd257"/>
-  <path d="M560 590c-6-40 10-60 2-100M540 590c-10-26-30-30-34-54M582 590c6-28 26-32 32-58" fill="none" stroke="#ff5a26" stroke-width="10" stroke-linecap="round"/><g fill="#ff7a2f"><circle cx="500" cy="500" r="7"/><circle cx="612" cy="480" r="9"/><circle cx="600" cy="440" r="5"/></g>`,
+    back: `<g class="a-smoke" fill="#fff" opacity=".6"><circle cx="556" cy="560" r="34"/><circle cx="586" cy="520" r="44"/><circle cx="540" cy="490" r="36"/></g><path d="M390 910V762L520 600h78l110 150v160z" fill="#8a5040"/><path d="M520 600h78l24 34c-14 22-24-6-34 14s4 70-16 70-8-54-24-50-8 40-26 34 0-46-30-64z" fill="#ff7a2f"/><path d="M526 600h66l14 20c-26 12-66 12-94 0z" fill="#ffd257"/>
+  <path d="M560 590c-6-40 10-60 2-100M540 590c-10-26-30-30-34-54M582 590c6-28 26-32 32-58" class="a-spout" fill="none" stroke="#ff5a26" stroke-width="10" stroke-linecap="round"/><g class="a-sparks" fill="#ff7a2f"><circle cx="500" cy="500" r="7"/><circle cx="612" cy="480" r="9"/><circle cx="600" cy="440" r="5"/></g>`,
+    /* Lava läuft herunter, Brocken fliegen heraus */
+    live: `<g class="a-lava" fill="none" stroke="#ffd257" stroke-width="7" stroke-linecap="round"><path d="M532 618c-2 20-14 40-30 58"/><path d="M556 620c2 30 12 50 14 76"/><path d="M592 616c10 8 16 10 22 20"/></g>${[
+      [-74, 0],
+      [58, 0.7],
+      [-34, 1.4],
+      [86, 2.1],
+      [22, 2.8],
+    ]
+      .map(
+        ([x, s], i) =>
+          `<g class="a-throw" style="--x:${x}px;--s:-${s}s"><circle cx="560" cy="596" r="${i % 2 ? 7 : 9}" fill="${i % 2 ? '#ffd257' : '#ff5a26'}" opacity="0"/></g>`,
+      )
+      .join('')}`,
     hill: '<path d="M0 740l70-60 90 90v140H0z" fill="#8a5040"/>',
     right:
       '<path d="M470 910c10-40 50-30 60-62s40-20 60-40 24-8 40-14v116z" fill="#ff7a2f"/><path d="M516 910c10-24 40-20 50-44s40-16 64-30v74z" fill="#ffd257"/>',
@@ -86,7 +106,7 @@ const SCENES = [
       .map(s => star(...s, '#fff6cf'))
       .join(''),
     land: `<path d="M0 760c60-50 120-30 170-20h270c60-60 130-50 190-20v200H0z" fill="#7d6bb8"/>${ground(800, '#5b4a94', '#6b59a6')}`,
-    right: `${bat(560, 540, 1)}<path d="M492 880c-16-150 6-236 66-236s82 86 66 236c-16-26-30-26-44 0-14-26-30-26-44 0-14-26-28-26-44 0z" fill="#fff"/><path d="M600 700c10 50 12 110 8 160" stroke="#d9d0f5" stroke-width="12" fill="none" stroke-linecap="round"/><ellipse cx="538" cy="724" rx="10" ry="15" fill="#2a2240"/><ellipse cx="580" cy="724" rx="10" ry="15" fill="#2a2240"/><ellipse cx="559" cy="764" rx="10" ry="14" fill="#2a2240"/><circle cx="520" cy="750" r="9" fill="#ffb3c8"/><circle cx="598" cy="750" r="9" fill="#ffb3c8"/>`,
+    right: `${move('a-bat', move('a-flap', bat(560, 540, 1)))}<g class="a-ghost"><path d="M492 880c-16-150 6-236 66-236s82 86 66 236c-16-26-30-26-44 0-14-26-30-26-44 0-14-26-28-26-44 0z" fill="#fff"/><path d="M600 700c10 50 12 110 8 160" stroke="#d9d0f5" stroke-width="12" fill="none" stroke-linecap="round"/><ellipse cx="538" cy="724" rx="10" ry="15" fill="#2a2240"/><ellipse cx="580" cy="724" rx="10" ry="15" fill="#2a2240"/><ellipse cx="559" cy="764" rx="10" ry="14" fill="#2a2240"/><circle cx="520" cy="750" r="9" fill="#ffb3c8"/><circle cx="598" cy="750" r="9" fill="#ffb3c8"/></g>`,
     left: '<path d="M18 900V640m0 90l-40-44m40 100l44-52" stroke="#3d2f66" stroke-width="16" fill="none" stroke-linecap="round"/>',
   },
 ];
@@ -106,6 +126,6 @@ export const landscape = (level, cls = '') => {
     part = (name, box, html, fit) =>
       `<svg class="${name}" viewBox="${box}" preserveAspectRatio="${fit}">${html}</svg>`;
   return `<div class="land ${cls}" aria-hidden="true">${part('l-sky', '100 0 460 170', s.sky, 'xMidYMin meet')}${
-    s.back ? part('l-right', '430 480 200 430', s.back, 'xMaxYMax meet') : ''
-  }${s.hill ? part('l-left', '0 480 200 430', s.hill, 'xMinYMax meet') : ''}${part('l-ground', '0 600 630 310', s.land, 'none')}${part('l-left', '0 480 200 430', s.left, 'xMinYMax meet')}${part('l-right', '430 480 200 430', s.right, 'xMaxYMax meet')}</div>`;
+    s.back ? part('l-right', '430 480 200 430', s.back + (s.live || ''), 'xMaxYMax meet') : ''
+  }${s.hill ? part('l-left', '0 480 200 430', s.hill, 'xMinYMax meet') : ''}${part('l-ground', '0 600 630 310', s.land + (s.shore || ''), 'none')}${part('l-left', '0 480 200 430', s.left, 'xMinYMax meet')}${part('l-right', '430 480 200 430', s.right, 'xMaxYMax meet')}</div>`;
 };
