@@ -1,0 +1,62 @@
+#print {
+  display: none;
+}
+#pov {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.povc {
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+.povc .povl {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 18px;
+}
+.povc h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.povc p {
+  color: var(--ink2);
+  margin-top: 10px;
+}
+.povc .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 26px;
+}
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    height: auto !important;
+  }
+  body.printing > *:not(#print) {
+    display: none !important;
+  }
+  body.printing > #print {
+    display: block !important;
+  }
+}
+/* Druck: keine Animationen, sonst druckt z. B. Android das Logo im unsichtbaren Startzustand */
+#print *,
+#print *::before,
+#print *::after {
+  animation: none !important;
+  transition: none !important;
+}

@@ -1,0 +1,21 @@
+{
+  "name": "schatztruhe",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Begleit-App zur Schatztruhe",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "release": "node tools/release.mjs",
+    "test": "node --test tests/unit.test.mjs",
+    "test:e2e": "node --test tests/e2e.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 110,
+    "arrowParens": "avoid"
+  }
+}

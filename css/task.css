@@ -1,0 +1,491 @@
+/* Ein Schatz: oben die Truhe, unten der nächste Schritt. Am Tablet quer liegt beides nebeneinander. */
+.view.task {
+  height: var(--vh);
+  min-height: 480px;
+  background: linear-gradient(var(--sky1), var(--sky2) 60%, var(--bg));
+  color: var(--onsea);
+}
+.thd {
+  padding: calc(var(--safe-t) + 6px) 10px 0;
+}
+.left {
+  display: grid;
+  place-items: center;
+}
+.left .coin {
+  width: 38px;
+  height: 38px;
+}
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 4px;
+}
+.steps span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 5px;
+  border-radius: 99px;
+  font: 600 14px/1 var(--display);
+  opacity: 0.66;
+}
+.steps i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.5);
+  color: #06384a;
+}
+.steps i svg {
+  width: 15px;
+}
+.steps .on {
+  background: #fffdf7;
+  color: #14283a;
+  opacity: 1;
+}
+.steps .on i {
+  background: var(--sun);
+  color: var(--onsun);
+}
+.bbox {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  padding: 6px 12px 0;
+}
+#chest {
+  height: 100%;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+#chest .fold {
+  width: min(100cqw, 100cqh * 164 / 296, 420px);
+}
+#chest .fold:has(.just-box),
+#chest .fold:has(.just-lid) {
+  width: min(100cqw, 100cqh * 164 / 150, 460px);
+}
+#chest .fold.tilted {
+  width: min(82cqw, 100cqh * 164 / 306, 440px);
+}
+.under {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 3px 0 3px 74px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 15px 0 11px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #06384a;
+  font: 600 15.5px/1 var(--display);
+}
+.pill svg {
+  width: 21px;
+}
+.pairp {
+  display: flex;
+  align-items: center;
+  background: #fffdf7;
+  color: #14283a;
+  border-radius: 16px;
+  padding: 0 2px 0 14px;
+  font-size: 14.5px;
+  line-height: 1.25;
+}
+.pairp b {
+  font-weight: 500;
+}
+.pairp .ib svg {
+  width: 19px;
+}
+.angle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 260px;
+  font: 600 14px/1.1 var(--display);
+}
+.angle input {
+  flex: 1;
+  min-width: 80px;
+  height: 40px;
+  accent-color: #d18d00;
+  touch-action: pan-y;
+}
+/* Käpt'n Knopf oder Krake Ringel steht auf der Karte und spricht */
+.side {
+  flex: none;
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.guide {
+  position: absolute;
+  left: 12px;
+  bottom: calc(100% - 7px);
+  pointer-events: none;
+}
+.guide .f {
+  width: 70px;
+  transform-origin: 50% 100%;
+  animation: bob 3.4s ease-in-out infinite alternate;
+}
+.guide:has(.two) {
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 7%;
+}
+.guide .two {
+  animation-direction: alternate-reverse;
+}
+.guide:has(.two) .f {
+  width: 92px;
+}
+.flee {
+  position: absolute;
+  width: 74px;
+  right: 60%;
+  bottom: 220px;
+  animation: flee 2.6s ease-in 0.9s both;
+}
+@keyframes flee {
+  from {
+    transform: translate(-60px, 90px) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  55% {
+    transform: translate(60px, 0) rotate(-6deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate(280px, -190px) rotate(-16deg) scale(0.8);
+    opacity: 0;
+  }
+}
+.dock {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 26px 26px 0 0;
+  padding: 15px 18px calc(var(--safe-b) + 13px);
+  box-shadow: 0 -5px 0 rgba(6, 56, 74, 0.1);
+}
+.dock.swap .hrow > div,
+.dock.swap .facts,
+.dock.swap .radio {
+  animation: vt-in 0.3s var(--ease) both;
+}
+.hrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hrow > div {
+  flex: 1;
+  min-width: 0;
+}
+.hrow h2 {
+  font-size: 22px;
+}
+.hrow p {
+  margin-top: 2px;
+  color: var(--ink2);
+  line-height: 1.35;
+}
+.facts {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 11px;
+}
+.facts .fpic {
+  flex: 1 1 46%;
+  background: #7d4b2d;
+  border-radius: 14px;
+  padding: 7px;
+}
+.facts .fpic svg {
+  width: 100%;
+  height: auto;
+}
+.facts .fpic.V {
+  flex: 0 0 60px;
+  padding: 5px 0;
+}
+.facts .fpic.V svg {
+  height: 124px;
+}
+.facts ul {
+  flex: 1 1 50%;
+  display: grid;
+  gap: 8px;
+}
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.facts li i {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  background: var(--pric);
+  color: var(--onpric);
+}
+.facts .sym {
+  font-size: 18px;
+}
+.facts .ar svg {
+  width: 21px;
+}
+.ar.d0 {
+  rotate: -90deg;
+}
+.ar.d180 {
+  rotate: 90deg;
+}
+.ar.d270 {
+  rotate: 180deg;
+}
+.lrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  margin-top: 5px;
+}
+.lrow .lnk {
+  min-height: 40px;
+}
+.count {
+  display: flex;
+  gap: 6px;
+}
+.count i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.count .past {
+  background: var(--pri);
+}
+.count .on {
+  background: var(--sun);
+  box-shadow: 0 0 0 2.5px var(--sune);
+}
+.dock .cta {
+  margin-top: 11px;
+}
+.lrow + .cta {
+  margin-top: 4px !important;
+}
+.rest {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 9px;
+}
+.rest .lbl {
+  flex: 1 1 90px;
+}
+.dock .fits {
+  margin-top: 9px;
+}
+.dock .cross {
+  max-height: 58px;
+}
+.dock .lbl {
+  margin-top: 0;
+}
+.dock .chip {
+  min-width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  font-size: 22px;
+}
+.dock .tray {
+  gap: 7px;
+}
+.radio {
+  display: grid;
+  gap: 5px;
+  margin-top: 9px;
+}
+.radio li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card2);
+  border-radius: 13px;
+  padding: 4px 12px 4px 4px;
+  font-weight: 500;
+  min-height: 42px;
+}
+.radio .chip {
+  min-width: 38px;
+  height: 34px;
+  font-size: 18px;
+  border-radius: 10px;
+}
+.radio b {
+  margin-left: auto;
+  font-size: 20px;
+}
+.win {
+  text-align: center;
+}
+.win .coin.big {
+  width: 104px;
+  height: 104px;
+  margin: -66px auto 4px;
+  position: relative;
+  animation: flipin 0.8s var(--spring) 0.75s both;
+}
+.win.still .coin.big {
+  width: 72px;
+  height: 72px;
+  margin-top: 0;
+  animation: none;
+}
+@keyframes flipin {
+  from {
+    transform: translateY(60px) scale(0) rotateY(540deg);
+  }
+}
+.win h2 {
+  font-size: 27px;
+}
+.win p {
+  color: var(--ink2);
+  margin-top: 3px;
+}
+
+@media (max-height: 700px) and (orientation: portrait) {
+  .view.task {
+    height: auto;
+    min-height: var(--vh);
+  }
+  #chest {
+    height: max(300px, calc(var(--vh) * 0.52));
+  }
+}
+/* Tablet hochkant: Es ist Platz, also alles etwas luftiger */
+@media (min-width: 700px) and (orientation: portrait) {
+  .dock {
+    padding: 22px 26px calc(var(--safe-b) + 20px);
+  }
+  #chest .fold {
+    width: min(100cqw, 100cqh * 164 / 296, 520px);
+  }
+}
+/* Quer: Truhe links, Schritt rechts */
+@media (min-width: 700px) and (orientation: landscape), (orientation: landscape) and (max-height: 520px) {
+  .view.task {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr) minmax(300px, 42%);
+    min-height: 0;
+  }
+  .thd {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-inline: 16px;
+  }
+  .thd .steps {
+    order: -1;
+    flex: none;
+    margin: 0;
+    display: none;
+  }
+  .bbox {
+    min-height: 0;
+    padding-bottom: 6px;
+  }
+  .under {
+    padding-left: 0;
+  }
+  .side {
+    align-self: center;
+    margin: 76px 0 8px;
+    width: calc(100% - 20px);
+  }
+  .guide .f {
+    width: 96px;
+  }
+  .guide:has(.two) .f {
+    width: 104px;
+  }
+  .dock {
+    border-radius: 28px;
+    max-height: calc(var(--vh) - 160px);
+    overflow: auto;
+    padding: 20px;
+    box-shadow: 0 6px 0 rgba(6, 56, 74, 0.12);
+  }
+  .win .coin.big {
+    margin-top: 0;
+  }
+}
+@media (min-width: 860px) and (orientation: landscape) {
+  .thd .tbar {
+    flex: 1;
+  }
+  .thd .steps {
+    display: flex;
+    order: 0;
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .under {
+    min-height: 42px;
+  }
+  /* Handy quer: Für die Figur ist kein Platz über der Karte */
+  .guide {
+    display: none;
+  }
+  .side {
+    margin: 0;
+  }
+  .dock {
+    max-height: calc(var(--vh) - 70px);
+  }
+}

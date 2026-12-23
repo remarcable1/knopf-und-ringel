@@ -1,0 +1,532 @@
+/* Schatzkarte: Pergament mit gerissenem Rand. Das Bild wird an den Rändern nicht verzerrt (border-image). */
+.parch {
+  --inkm: #6b4315;
+  position: relative;
+  border: 26px solid transparent;
+  border-image: url('../assets/img/parchment.webp') 64 fill / 26px stretch;
+  margin: 14px -8px 0;
+  color: #43280c;
+  filter: drop-shadow(0 5px 5px rgba(60, 35, 5, 0.25));
+}
+html.dark .parch {
+  filter: brightness(0.86);
+}
+
+/* ---------- Übersicht ---------- */
+.world {
+  container-type: inline-size;
+}
+.route {
+  position: relative;
+  display: grid;
+  gap: 2px;
+}
+.way {
+  display: none;
+}
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 45% minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  min-height: 132px;
+}
+.stop:nth-of-type(even) {
+  grid-template-columns: minmax(0, 1fr) 45%;
+}
+.stop:nth-of-type(even) .pic {
+  order: 2;
+}
+.leg,
+.way {
+  pointer-events: none;
+}
+.leg {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.stop:nth-of-type(even) .leg {
+  transform: scaleX(-1);
+}
+.leg path,
+.way path,
+.trail > path {
+  fill: none;
+  stroke: #b9502f;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 9 10;
+  vector-effect: non-scaling-stroke;
+}
+.stop .pic {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.12s;
+}
+.stop:active .pic {
+  transform: scale(0.95);
+}
+.stop .isle {
+  width: 100%;
+}
+.stop .t {
+  position: relative;
+  z-index: 1;
+  /* Damit der Weg nicht durch die Schrift läuft */
+  background: radial-gradient(closest-side, rgba(246, 222, 170, 0.95) 70%, rgba(246, 222, 170, 0));
+}
+.stop .t b {
+  display: block;
+  font: 600 21px/1.1 var(--display);
+}
+.stop .t small {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: #6a4717;
+  overflow-wrap: anywhere;
+}
+.stop .t .n {
+  font-weight: 600;
+  color: #43280c;
+}
+.stop .n svg {
+  width: 17px;
+  height: 17px;
+  display: inline-block;
+  vertical-align: -3px;
+  margin-right: 3px;
+  color: #1c7a45;
+}
+.stop.lock .isle {
+  filter: grayscale(0.35) opacity(0.85);
+}
+.stop .lk {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.stop .lk svg {
+  box-sizing: content-box;
+  width: 26px;
+  height: 26px;
+  padding: 9px;
+  border-radius: 50%;
+  background: #fff6de;
+  color: #6b4315;
+  box-shadow: 0 0 0 2.5px #a87432;
+}
+.dots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 13px);
+  gap: 4px;
+  margin-top: 6px;
+  max-width: 170px;
+}
+.dots i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: rgba(107, 67, 21, 0.2);
+}
+/* wartet: eine winzige Schatzkiste */
+.dots i.open {
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(#a4622c 42%, #ffc93c 42% 58%, #8a4d20 58%);
+  box-shadow: 0 0 0 1px #5a2f0e;
+}
+.dots .c0 {
+  background: #f3b9a4;
+  box-shadow: inset 0 0 0 2px #c77f68;
+}
+.dots .c1 {
+  background: #dc9259;
+  box-shadow: inset 0 0 0 2px #8f4f22;
+}
+.dots .c2 {
+  background: #eef3f7;
+  box-shadow: inset 0 0 0 2px #75879a;
+}
+.dots .c3 {
+  background: #ffcf33;
+  box-shadow: inset 0 0 0 2px #b97c00;
+}
+.rose,
+.snake {
+  display: none;
+}
+
+/* Das Tier des Kindes steht als Spielfigur dort, wo es weitergeht */
+.pin {
+  position: absolute;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 50% 50% 50% 6px;
+  rotate: -45deg;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px var(--sun),
+    0 3px 6px 2px rgba(60, 35, 5, 0.35);
+  display: grid;
+  place-items: center;
+}
+.pin svg {
+  width: 29px;
+  height: 29px;
+  rotate: 45deg;
+}
+.stop .pin {
+  left: 50%;
+  top: -8px;
+  margin-left: -19px;
+}
+
+/* Breiter Bildschirm: die ganze Karte auf einmal */
+@container (min-width: 600px) {
+  .route {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px 8px;
+    padding: 6px 8px 10px;
+  }
+  .way {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .leg {
+    display: none;
+  }
+  .stop,
+  .stop:nth-of-type(even) {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 2px;
+    text-align: center;
+    grid-column: span 2;
+    min-height: 0;
+  }
+  .stop .pic,
+  .stop:nth-of-type(even) .pic {
+    order: 0;
+    width: 86%;
+  }
+  .stop.s4 {
+    grid-area: 2 / 2 / auto / span 2;
+  }
+  .stop.s3 {
+    grid-area: 2 / 4 / auto / span 2;
+  }
+  .stop .t {
+    padding: 0 14px;
+  }
+  .dots {
+    margin-inline: auto;
+    justify-content: center;
+  }
+  .rose {
+    display: block;
+    position: absolute;
+    width: 14%;
+    left: 1%;
+    bottom: 3%;
+  }
+  .snake {
+    display: block;
+    position: absolute;
+    width: 15%;
+    right: 0;
+    bottom: 5%;
+  }
+}
+
+/* ---------- Eine Insel ---------- */
+.ihead {
+  padding: calc(var(--safe-t) + 8px) 12px 30px;
+}
+.ihead .tbar,
+.iscene {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.iscene {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  position: relative;
+}
+.iscene > .isle {
+  flex: 0 1 290px;
+  width: 40%;
+  min-width: 0;
+}
+.talk {
+  flex: 0 1 430px;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+}
+.talk > .fig {
+  flex: none;
+  width: 84px;
+  margin-bottom: -6px;
+  transform-origin: 50% 100%;
+  animation: bob 3.4s ease-in-out infinite alternate;
+}
+.bubble2 {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: #fffdf7;
+  color: #14283a;
+  border-radius: 18px;
+  padding: 9px 13px 11px;
+  margin: 0 9px 26px 0;
+  font-size: 15px;
+  line-height: 1.32;
+}
+.bubble2::after {
+  content: '';
+  position: absolute;
+  right: -9px;
+  bottom: 14px;
+  border: 8px solid transparent;
+  border-left-color: #fffdf7;
+  border-bottom-color: #fffdf7;
+}
+.bubble2 small,
+.who {
+  display: block;
+  font: 600 14px/1.25 var(--display);
+  color: #a2571b;
+}
+.w1 .bubble2 small {
+  color: #6a42bb;
+}
+html.dark .who {
+  color: #ffc98f;
+}
+.isl .parch {
+  max-width: 640px;
+  margin-inline: auto;
+  margin-top: 12px;
+}
+.spots {
+  position: relative;
+}
+.trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.trail > path {
+  stroke-width: 4.5;
+}
+.trail .ink {
+  fill: none;
+  stroke: #b08444;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.spot {
+  position: absolute;
+  width: 16%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: 600 clamp(15px, 4.6cqw, 23px) / 1 var(--display);
+  color: #5a3a10;
+}
+.isl .parch {
+  container-type: inline-size;
+}
+.spot b {
+  font-weight: 600;
+}
+.spot > .coin {
+  width: 98%;
+  height: 98%;
+  filter: drop-shadow(0 2px 2px rgba(70, 40, 5, 0.35));
+}
+/* Noch nicht dran: ein flacher Hügel im Sand */
+.spot.lock b {
+  width: 70%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e6c88e;
+  box-shadow:
+    0 0 0 2px #c8a05c,
+    0 0 0 6px #f3dcaa;
+  color: #6b4a1a;
+}
+/* Wartet auf dich: eine kleine geschlossene Schatzkiste mit Nummer */
+.spot.open .mchest {
+  width: 104%;
+  height: auto;
+}
+.spot.open b {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  translate: -50% -50%;
+  min-width: 1.75em;
+  padding: 0.24em 0.3em;
+  border-radius: 0.55em;
+  background: #fff6de;
+  box-shadow: 0 0 0 2px #5a2f0e;
+  text-align: center;
+  font-size: 0.94em;
+}
+.spot.here .mchest {
+  transform-origin: 50% 90%;
+  animation: hopc 2.2s ease-in-out infinite;
+}
+@keyframes hopc {
+  0%,
+  70%,
+  100% {
+    transform: none;
+  }
+  80% {
+    transform: translateY(-7%) rotate(-3deg);
+  }
+  90% {
+    transform: rotate(3deg);
+  }
+}
+.spot .pin {
+  width: 48%;
+  height: 48%;
+  right: -9%;
+  top: -27%;
+}
+.spot .pin svg {
+  width: 76%;
+  height: 76%;
+}
+.spot:active {
+  scale: 0.93;
+}
+.spot.just {
+  animation: hop 0.9s var(--spring) 0.3s both;
+}
+@keyframes hop {
+  from {
+    transform: scale(0) rotate(-180deg);
+  }
+}
+.mid {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 16px;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  margin: 16px 0 18px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.key svg {
+  width: 28px;
+  height: 28px;
+}
+@media (min-width: 700px) {
+  .talk > .fig {
+    width: 138px;
+  }
+  .bubble2 {
+    font-size: 18px;
+    padding: 13px 17px 15px;
+    margin-bottom: 44px;
+  }
+}
+@media (max-width: 480px) {
+  .iscene > .isle {
+    flex-basis: 108px;
+    flex-shrink: 0;
+  }
+  .talk > .fig {
+    width: 72px;
+  }
+}
+
+/* ---------- Käpt'n und Matrose ---------- */
+.duos {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+.role {
+  flex: 0 1 190px;
+  min-width: 0;
+  text-align: center;
+}
+.role > span {
+  position: relative;
+  display: block;
+  padding-bottom: 12%;
+}
+.role .fig {
+  width: 82%;
+  margin: 0 auto;
+}
+.role img {
+  position: absolute;
+  width: 62%;
+  height: auto;
+  right: -4%;
+  bottom: 0;
+}
+.role .plan {
+  position: absolute;
+  width: 27%;
+  right: 4%;
+  bottom: 9%;
+  rotate: 8deg;
+}
+.role b {
+  display: block;
+  font: 600 20px/1.2 var(--display);
+}
+.role small {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.25;
+}
+.waveslr {
+  flex: none;
+  width: 34px;
+  align-self: center;
+  color: var(--sune);
+}
+.cover {
+  width: min(100cqw, 460px);
+}

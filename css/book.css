@@ -1,0 +1,738 @@
+/* Heft und Karten zum Drucken. Gebaut in js/print/. */
+#print {
+  color: #14283a;
+  font: 400 11.5pt/1.42 var(--font);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+#print svg {
+  display: block;
+}
+#print .page {
+  width: 210mm;
+  height: 297mm;
+  position: relative;
+  overflow: hidden;
+  break-after: page;
+  padding: 14mm 14mm 17mm;
+  background: #fff;
+}
+#print.a5 .page {
+  zoom: 0.70711;
+}
+#print footer {
+  position: absolute;
+  left: 14mm;
+  right: 14mm;
+  bottom: 7mm;
+  display: flex;
+  justify-content: space-between;
+  font: 500 9pt/1 var(--font);
+  color: #54636f;
+}
+#print h1 {
+  font: 600 30pt/1.08 var(--display);
+}
+#print h2 {
+  font: 600 16pt/1.15 var(--display);
+}
+#print p {
+  margin: 1.5mm 0 0;
+}
+#print .lead {
+  font-size: 14pt;
+  max-width: 165mm;
+}
+#print ol {
+  display: grid;
+  gap: 3.5mm;
+}
+#print li {
+  display: flex;
+  gap: 3mm;
+}
+#print li i {
+  flex: none;
+  width: 7.4mm;
+  height: 7.4mm;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffc533;
+  color: #2f1f00;
+  font: 600 11pt/1 var(--display);
+}
+#print li b {
+  display: block;
+  font: 600 13pt/1.2 var(--display);
+}
+
+/* Truhe */
+#print .ch {
+  width: 100%;
+  height: auto;
+}
+#print .slot rect {
+  fill: rgba(255, 255, 255, 0.75);
+  stroke: #8a5a34;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+#print .lbls circle {
+  fill: #fff;
+  stroke: #8a5a34;
+}
+#print .drop,
+#print .fig,
+#print .boat,
+#print .waves svg {
+  animation: none;
+}
+#print .solved .given {
+  opacity: 0.32;
+}
+#print .call circle {
+  fill: #ffc533;
+  stroke: #14283a;
+  stroke-width: 1.4;
+}
+#print .call text {
+  fill: #2f1f00;
+}
+
+/* Titel und Rückseite */
+#print .cover,
+#print .back,
+#print .ccover .in {
+  background: linear-gradient(#8edbea, #d6f5f4);
+  color: #06384a;
+}
+#print .cover {
+  text-align: center;
+  padding-top: 26mm;
+}
+#print .cover h1 {
+  font-size: 58pt;
+}
+#print .cover h2 {
+  font-size: 24pt;
+  margin-top: 4mm;
+}
+#print .cover p {
+  font-size: 14pt;
+}
+#print .cover img {
+  position: absolute;
+  width: 128mm;
+  left: 41mm;
+  top: 84mm;
+}
+#print .cover .cap {
+  position: absolute;
+  width: 52mm;
+  left: 14mm;
+  bottom: 14mm;
+}
+#print .cover .oct {
+  position: absolute;
+  width: 58mm;
+  right: 12mm;
+  bottom: 12mm;
+}
+#print .g1,
+#print .g2 {
+  position: absolute;
+  width: 32mm;
+  left: 16mm;
+  top: 78mm;
+}
+#print .g2 {
+  width: 22mm;
+  left: auto;
+  right: 18mm;
+  top: 90mm;
+}
+#print .waves {
+  height: 24mm;
+}
+#print .waves svg {
+  width: 160%;
+  height: 100%;
+}
+#print .waves svg + svg {
+  top: 8mm;
+}
+#print .back {
+  padding: 34mm 24mm;
+}
+#print .brand {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+}
+#print .brand svg {
+  width: 18mm;
+}
+#print .brand b {
+  font: 600 26pt/1 var(--display);
+}
+#print .back h1 {
+  margin-top: 40mm;
+}
+#print .back p {
+  font-size: 15pt;
+  max-width: 140mm;
+}
+#print .back .oct {
+  position: absolute;
+  width: 60mm;
+  right: 20mm;
+  bottom: 14mm;
+}
+#print .qrs {
+  display: flex;
+  gap: 12mm;
+  margin-top: 12mm;
+}
+#print .qrc {
+  text-align: center;
+}
+#print .qrc svg {
+  width: 34mm;
+  height: 34mm;
+  background: #fff;
+  border-radius: 2mm;
+  margin-bottom: 1.5mm;
+}
+
+/* Geschichte, Regeln, Riegel */
+#print .crewp {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8mm;
+  margin: 9mm 0 12mm;
+  padding: 7mm;
+  border-radius: 8mm;
+  background: linear-gradient(#8edbea, #d6f5f4);
+}
+#print .crewp svg {
+  width: 46mm;
+}
+#print .crewp svg:nth-child(3) {
+  width: 32mm;
+  align-self: flex-start;
+}
+#print .story .isles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5mm;
+  margin-top: 4mm;
+}
+#print .isles > div {
+  background: var(--lc);
+  color: var(--lci);
+  border-radius: 5mm;
+  padding: 3mm 4mm;
+}
+#print .story .isles span,
+#print .story .isles b {
+  display: block;
+}
+#print .isles b {
+  font: 600 13pt/1.2 var(--display);
+}
+#print .isles svg {
+  width: 100%;
+  height: auto;
+}
+#print .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8mm 10mm;
+  margin-top: 7mm;
+}
+#print .rulep img {
+  width: 56mm;
+  display: block;
+  margin: 1mm auto 0;
+}
+#print .sides {
+  display: grid;
+  gap: 2mm;
+  margin-top: 3mm;
+}
+#print .fits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2mm;
+  margin-top: 3mm;
+}
+#print .fits div {
+  background: #f8ecd0;
+  border-radius: 3mm;
+  padding: 1mm 1mm 2mm;
+  text-align: center;
+  color: #b7301b;
+}
+#print .fits .ok {
+  color: #147a48;
+}
+#print .fits svg {
+  width: 100%;
+  height: auto;
+}
+#print .fits b {
+  font: 600 9pt/1.15 var(--display);
+  display: block;
+}
+#print .safe {
+  position: absolute;
+  left: 14mm;
+  right: 14mm;
+  bottom: 18mm;
+  background: #f8ecd0;
+  border-radius: 4mm;
+  padding: 4mm 5mm;
+  font-size: 10pt;
+}
+#print .safe p {
+  margin-top: 0.5mm;
+}
+#print .read {
+  display: grid;
+  grid-template-columns: 82mm 1fr;
+  gap: 12mm;
+  align-items: center;
+  margin-top: 6mm;
+}
+#print .band {
+  background: #d3eef3;
+  border-radius: 6mm;
+  padding: 7mm 8mm;
+  margin-top: 8mm;
+}
+#print .band ol {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6mm;
+  margin: 4mm 0;
+  font-size: 10.5pt;
+}
+#print .allbars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11mm 10mm;
+  margin-top: 10mm;
+}
+#print .allbars > div {
+  display: grid;
+  gap: 2mm;
+}
+
+/* Schätze */
+#print .grid6 {
+  display: grid;
+  grid-template: repeat(2, 1fr) / repeat(3, 1fr);
+  gap: 8mm 7mm;
+  height: 264mm;
+}
+#print .cell header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#print .cell header b {
+  font: 600 22pt/1 var(--display);
+}
+#print .cell header i {
+  width: 9mm;
+  height: 9mm;
+  border-radius: 50%;
+  border: 0.6mm dashed var(--ls);
+}
+#print .row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5mm;
+  margin-top: 2mm;
+}
+#print .row .ch {
+  flex: 1;
+  min-width: 0;
+}
+#print .rest {
+  flex: none;
+  width: 9.5mm;
+  display: grid;
+  justify-items: center;
+  gap: 1.3mm;
+  margin: 0;
+}
+#print .rest span {
+  font: 600 7.5pt/1.1 var(--display);
+}
+#print .rest b {
+  width: 7.6mm;
+  height: 7.6mm;
+  border-radius: 2mm;
+  display: grid;
+  place-items: center;
+  font: 600 11pt/1 var(--display);
+  box-shadow: inset 0 0 0 0.25mm rgba(0, 0, 0, 0.35);
+}
+#print .cell .ch {
+  margin-top: 1mm;
+}
+#print .cell .rest {
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8mm;
+  margin-top: 1mm;
+}
+#print .cell .rest span {
+  margin-right: 0.6mm;
+}
+#print .cell .rest b {
+  width: 6.1mm;
+  height: 6.1mm;
+  border-radius: 1.7mm;
+  font-size: 9.5pt;
+}
+#print .cell .rest:has(b:nth-of-type(7)) span {
+  display: none;
+}
+#print .tile {
+  background: var(--lc);
+  color: var(--lci);
+  border-radius: 6mm;
+  padding: 6mm 5mm;
+  align-self: stretch;
+}
+#print .tile svg {
+  width: 100%;
+  height: auto;
+  margin-bottom: 5mm;
+}
+#print .tile h2 {
+  font-size: 20pt;
+}
+
+/* Lösungen */
+#print .solhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#print .solhead h1 {
+  font-size: 24pt;
+}
+#print .solhead p {
+  text-align: right;
+  font-size: 10pt;
+  margin: 0;
+}
+#print .grid12 {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(4, 1fr);
+  gap: 4mm 9mm;
+  height: 250mm;
+  margin-top: 4mm;
+}
+#print .grid12 > div > b,
+#print .four b {
+  display: flex;
+  align-items: center;
+  gap: 1.5mm;
+  font: 600 12pt/1.2 var(--display);
+}
+#print .grid12 > div > b::before,
+#print .four b::before {
+  content: '';
+  width: 3mm;
+  height: 3mm;
+  border-radius: 50%;
+  background: var(--ls);
+}
+#print .psst {
+  grid-column: span 3;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 6mm;
+  background: #d3eef3;
+  border-radius: 6mm;
+  padding: 5mm;
+}
+#print .psst img {
+  width: 48mm;
+}
+
+/* Karten: acht Stück, 67 x 95 mm, liegen quer auf einem A4-Blatt. Die Linien zeigen, wo geschnitten wird. */
+#print .cards {
+  padding: 0;
+}
+#print .sheet {
+  position: absolute;
+  left: 10mm;
+  top: 14.5mm;
+  width: 268mm;
+  height: 190mm;
+  display: grid;
+  grid-template: repeat(2, 95mm) / repeat(4, 67mm);
+  transform-origin: 0 0;
+  transform: translateY(268mm) rotate(-90deg);
+}
+/* Rückseite: andersherum gedreht, dann steht sie nach dem Umblättern der Karte richtig */
+#print .rear .sheet {
+  transform: translateX(190mm) rotate(90deg);
+}
+#print .card {
+  padding: 2mm;
+  outline: 0.15mm solid #9aa7b0;
+}
+#print .card .in {
+  position: relative;
+  overflow: hidden;
+  width: 63mm;
+  height: 91mm;
+  border-radius: 3.5mm;
+  padding: 3mm;
+}
+#print .ctask .in {
+  background: var(--lc);
+  color: var(--lci);
+  padding: 2.5mm 2mm 1mm;
+}
+#print .card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 6.5mm;
+  padding: 0 1.5mm;
+}
+#print .card header b {
+  font: 600 14pt/1 var(--display);
+}
+#print .card header span {
+  font: 600 8pt/1 var(--display);
+}
+#print .ctask header span {
+  background: var(--ls);
+  color: var(--lsi);
+  border-radius: 9mm;
+  padding: 1.3mm 2.4mm;
+}
+#print .ctask .row {
+  gap: 2mm;
+  margin-top: 0.5mm;
+  justify-content: center;
+}
+#print .ctask .ch {
+  flex: none;
+  width: 44.5mm;
+}
+#print .ctask .rest {
+  width: 10mm;
+  gap: 1mm;
+  margin-top: 2mm;
+}
+#print .ctask .rest b {
+  width: 8.2mm;
+  height: 8.2mm;
+  font-size: 13.5pt;
+}
+#print .ctask .rest span {
+  font-size: 8pt;
+}
+#print .csol .in {
+  background: #f8ecd0;
+  padding: 2mm 2mm 1mm;
+}
+#print .four {
+  display: grid;
+  grid-template: repeat(2, 1fr) / repeat(2, 1fr);
+  gap: 0.5mm 2mm;
+  height: 80mm;
+}
+#print .four > div {
+  position: relative;
+}
+#print .four > div > b {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+#print .four .solved {
+  width: 21.8mm;
+  margin: 0 0 0 auto;
+}
+#print .ctext .in {
+  background: #e4f5f7;
+}
+#print .ctext {
+  font-size: 10.4pt;
+  line-height: 1.36;
+}
+#print .ctext h2 {
+  font-size: 14pt;
+  margin-bottom: 2mm;
+}
+#print .ctext ol {
+  gap: 2mm;
+}
+#print .ctext li {
+  gap: 2mm;
+}
+#print .ctext li i {
+  width: 6mm;
+  height: 6mm;
+  font-size: 9pt;
+}
+#print .ctext li b {
+  font-size: 11pt;
+}
+#print .dense {
+  font-size: 9.4pt;
+  line-height: 1.3;
+}
+#print .dense ol {
+  gap: 1.4mm;
+}
+#print .ctext > .in > p + *,
+#print .ctext > .in > * + p {
+  margin-top: 3mm;
+}
+#print .ctext .boat {
+  width: 44mm;
+  margin: 3mm auto 0;
+}
+#print .ctext img {
+  width: 50mm;
+  margin: 4mm auto 0;
+}
+#print .ctext .low {
+  position: absolute;
+  width: 22mm;
+  right: 3mm;
+  bottom: 2mm;
+}
+#print .ctext .isles {
+  display: grid;
+  gap: 1.2mm;
+}
+#print .ctext .isles > div {
+  display: grid;
+  grid-template-columns: 19mm 1fr;
+  align-items: center;
+  gap: 0 2.5mm;
+  padding: 0.4mm 2mm;
+  font-size: 9pt;
+  line-height: 1.25;
+}
+#print .ctext .isles svg {
+  grid-row: span 2;
+}
+#print .ctext .isles b {
+  align-self: end;
+  font-size: 11pt;
+}
+#print .ctext .isles span {
+  align-self: start;
+}
+#print .ccover .in {
+  text-align: center;
+  padding-top: 9mm;
+}
+#print .ccover h1 {
+  font-size: 21pt;
+}
+#print .ccover h2 {
+  margin-top: 1.5mm;
+  font-size: 13pt;
+}
+#print .ccover p {
+  font-size: 9.5pt;
+}
+#print .ccover .boat {
+  position: absolute;
+  width: 48mm;
+  left: 7.5mm;
+  bottom: 3mm;
+}
+#print .ccover .g1 {
+  width: 13mm;
+  left: 5mm;
+  top: 37mm;
+}
+#print .card .waves {
+  height: 9mm;
+}
+#print .card .waves svg + svg {
+  top: 3mm;
+}
+#print .ctext .qrs {
+  margin-top: 4mm;
+  gap: 5mm;
+}
+#print .ctext .qrc svg {
+  width: 20mm;
+  height: 20mm;
+}
+#print .ctext .qrc b {
+  font: 600 8pt/1 var(--display);
+}
+#print .ctext .duos {
+  display: flex;
+  align-items: flex-end;
+  gap: 1mm;
+  font-size: 8.5pt;
+}
+#print .role > span {
+  position: relative;
+  display: block;
+  padding-bottom: 3mm;
+}
+#print .role {
+  flex: 1;
+  text-align: center;
+}
+#print .role .fig {
+  width: 82%;
+  margin: 0 auto;
+}
+#print .ctext .role img,
+#print .role .plan {
+  position: absolute;
+  margin: 0;
+  right: 0;
+  bottom: 0;
+}
+#print .ctext .role img {
+  width: 62%;
+}
+#print .role .plan {
+  width: 27%;
+}
+#print .role b,
+#print .role small {
+  display: block;
+}
+#print .waveslr {
+  width: 6mm;
+  align-self: center;
+  color: #d18d00;
+}
+#print .ctext .role small {
+  display: none;
+}
+#print .ctext .role b {
+  font-size: 9.5pt;
+}
+#print .four > div > b {
+  font-size: 10pt;
+}
+#print .four b::before {
+  display: none;
+}

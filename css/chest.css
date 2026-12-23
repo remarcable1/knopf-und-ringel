@@ -1,0 +1,319 @@
+/* Die aufgeklappte Truhe. Alle Maße kommen aus der Breite: 164 mm = 100cqw.
+   Der Deckel hängt am Scharnier und lässt sich wirklich zuklappen. */
+.fold {
+  --mm: calc(100cqw / 164);
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 164 / 296;
+  margin: 0 auto;
+  perspective: 1400px;
+  touch-action: manipulation;
+}
+.chest {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease);
+}
+.half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  transform-style: preserve-3d;
+}
+.half.lid {
+  top: 0;
+  height: calc(145.7 * var(--mm));
+  transform-origin: 50% 100%;
+  transition: transform 0.8s cubic-bezier(0.5, 0, 0.6, 1);
+  z-index: 1;
+}
+.half.box {
+  top: calc(145.7 * var(--mm));
+  height: calc(150.3 * var(--mm));
+}
+.half > .ch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.ch image {
+  pointer-events: none;
+}
+.half.off {
+  visibility: hidden;
+}
+/* Funkspiel: Es ist nur eine Hälfte da, dafür größer */
+.just-box,
+.just-lid {
+  position: relative;
+  inset: auto;
+}
+.fold:has(.just-box),
+.fold:has(.just-lid) {
+  aspect-ratio: 164 / 150;
+}
+.just-box .half.box {
+  top: 0;
+}
+
+/* Dach und Vorderwand sind Bilder vom echten 3D-Modell */
+.roof {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(164 * var(--mm));
+  top: calc((145.7 - 13.7) * var(--mm));
+  background: url('../assets/img/roof.webp') 0 0 / 100% 100%;
+  transform-origin: 50% calc(13.7 * var(--mm));
+  transform: rotateX(180deg) translateZ(1px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.front {
+  display: none;
+}
+.shut .lbls {
+  display: none;
+}
+.wall {
+  display: none;
+}
+.chest.shut {
+  transform: translateY(-24%);
+}
+.shut .half.lid {
+  transform: rotateX(-180deg);
+}
+.shut.closing .half.lid {
+  animation: shut 0.75s cubic-bezier(0.5, 0, 0.7, 0.6) both;
+}
+@keyframes shut {
+  from {
+    transform: none;
+  }
+  85% {
+    transform: rotateX(-180deg);
+  }
+  92% {
+    transform: rotateX(-174deg);
+  }
+  to {
+    transform: rotateX(-180deg);
+  }
+}
+
+/* Schräg, wie am Tisch */
+.lay {
+  display: none;
+}
+.tilt {
+  transform: translateY(-3%) rotateX(46deg) scale(0.86);
+}
+/* Der Deckel hat eine Dicke: drei Wände, das Dach liegt dahinter */
+.tilt .roof {
+  transform: rotateX(180deg) translateZ(calc(24 * var(--mm)));
+}
+.tilt .wall {
+  --t: calc(24 * var(--mm));
+  display: block;
+  position: absolute;
+  background:
+    linear-gradient(90deg, #0000 19%, #d9a932 19% 25%, #0000 25% 75%, #d9a932 75% 81%, #0000 81%),
+    linear-gradient(#0000 47%, rgba(50, 22, 6, 0.6) 47% 50%, #0000 50%), linear-gradient(#a9663c, #8f5230);
+}
+.tilt .wall.top {
+  left: calc(11 * var(--mm));
+  right: calc(11 * var(--mm));
+  top: calc(6.2 * var(--mm));
+  height: var(--t);
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+}
+.tilt .wall.left,
+.tilt .wall.right {
+  top: calc(6.2 * var(--mm));
+  bottom: 0;
+  width: var(--t);
+  background: linear-gradient(90deg, #a9663c, #8f5230);
+}
+.tilt .wall.left {
+  left: calc(11 * var(--mm));
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+.tilt .wall.right {
+  right: calc(11 * var(--mm));
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+}
+.tilt .half.lid {
+  transform: rotateX(calc(var(--a, 85) * -1deg));
+  transition: none;
+}
+.tilt .lay {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transform: translateZ(calc(var(--z) * var(--mm)));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.tilt .front {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: calc((68.3 + 71) * var(--mm));
+  width: 100%;
+  height: calc(68 * var(--mm));
+  background: url('../assets/img/front.webp') 0 0 / 100% 100%;
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg) translateY(calc(-1 * var(--mm)));
+}
+
+/* Plätze, Riegel und Markierungen */
+.ch text {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lbls circle {
+  fill: #fffdf7;
+  stroke: #7a4a26;
+  stroke-width: 0.8;
+}
+.lbls text {
+  fill: #4a2a10;
+}
+.slot rect {
+  fill: rgba(30, 14, 4, 0.34);
+  stroke: rgba(255, 233, 191, 0.75);
+  stroke-width: 0.9;
+  stroke-dasharray: 4 3;
+}
+.slot text {
+  fill: #ffe9bf;
+}
+.slot[data-act],
+.laid[data-act] {
+  cursor: pointer;
+}
+.slot.hl rect {
+  fill: rgba(255, 197, 51, 0.4);
+  stroke: var(--sun);
+  stroke-width: 2;
+  stroke-dasharray: none;
+  animation: glow 1.1s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  to {
+    fill: rgba(255, 197, 51, 0.12);
+  }
+}
+.mk {
+  fill: none;
+  stroke: none;
+  stroke-width: 2.2;
+}
+.now .mk,
+.laid.hl .mk {
+  stroke: #fff;
+}
+.help2 .mk {
+  stroke: var(--sun);
+}
+.mine .mk {
+  stroke: rgba(255, 255, 255, 0.75);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+.bad .mk {
+  stroke: #ff3b1f;
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+.slot:focus-visible,
+.laid:focus-visible {
+  outline: none;
+}
+.slot:focus-visible rect,
+.laid:focus-visible .mk {
+  stroke: var(--sun);
+  stroke-width: 2.4;
+}
+.in .drop {
+  animation: drop 0.42s var(--spring) var(--d, 0ms) both;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+.pair circle {
+  fill: rgba(255, 255, 255, 0.12);
+  stroke: #fff;
+  stroke-width: 2.6;
+  animation: beat 0.8s ease-in-out infinite alternate;
+}
+@keyframes beat {
+  to {
+    r: 11.6px;
+    stroke: var(--sun);
+  }
+}
+.pair,
+.clash {
+  pointer-events: none;
+}
+.clash circle {
+  fill: rgba(214, 40, 20, 0.78);
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+.clash path {
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.barpic {
+  display: block;
+  overflow: visible;
+}
+
+/* Riegel zum Umdrehen */
+.turnbar {
+  display: block;
+  width: 100%;
+  perspective: 700px;
+}
+.tb {
+  display: block;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease);
+}
+.tb.back {
+  transform: rotateX(180deg);
+}
+.tb svg {
+  width: 100%;
+  height: auto;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.tb svg + svg {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(180deg);
+}
+.sc .turnbar {
+  margin-top: 16px;
+}

@@ -1,0 +1,190 @@
+@font-face {
+  font-family: 'Fredoka';
+  src: url('../assets/fonts/fredoka-latin-wght-normal.woff2') format('woff2');
+  /* bis 900 angemeldet, damit der Browser die Schrift nicht künstlich verdickt */
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lexend';
+  src: url('../assets/fonts/lexend-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #fdf3dc;
+  --card: #fffdf7;
+  --card2: #f8ecd0;
+  --ink: #14283a;
+  --ink2: #54636f;
+  --line: #ecdcb6;
+  --pri: #0b6b86;
+  --onpri: #fff;
+  --pric: #d3eef3;
+  --onpric: #0a4356;
+  --prie: #a5d6e0;
+  --sun: #ffc533;
+  --sune: #d18d00;
+  --onsun: #2f1f00;
+  --bad: #b7301b;
+  --badc: #ffe1d9;
+  --bade: #f2bbae;
+  --edge: #e2cf9f;
+  /* Himmel und Meer hinter der Truhe */
+  --sky1: #8edbea;
+  --sky2: #c9f1f2;
+  --sea1: #29a9c4;
+  --sea2: #0f7f9c;
+  --onsea: #06384a;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.3, 1.35, 0.45, 1);
+  --font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Fredoka', 'Lexend', system-ui, sans-serif;
+  /* Fenstergröße ohne Schriftvergrößerung, gesetzt in js/ui/theme.js. Safari und Chrome rechnen dvh bei zoom verschieden. */
+  --vh: 100dvh;
+  --vw: 100vw;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+html.dark {
+  color-scheme: dark;
+  --bg: #0b1b28;
+  --card: #132838;
+  --card2: #1c3548;
+  --ink: #eaf3f7;
+  --ink2: #a9bdca;
+  --line: #28455a;
+  --pri: #7fd8ec;
+  --onpri: #04222d;
+  --pric: #174458;
+  --onpric: #d0f2fa;
+  --prie: #0c2c3b;
+  --bad: #ff9c88;
+  --badc: #4b1f16;
+  --bade: #30120b;
+  --edge: #081520;
+  --sky1: #0f2b47;
+  --sky2: #1a4a68;
+  --sea1: #135a78;
+  --sea2: #0b3d56;
+  --onsea: #e6f6fb;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  touch-action: pan-x pan-y;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.45 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+ol,
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+svg,
+img {
+  display: block;
+}
+
+/* Schriftgröße aus den Einstellungen: --uiz vergrößert alles */
+#app,
+#sheet,
+#toast,
+#pov {
+  zoom: var(--uiz, 1);
+}
+#app {
+  min-height: var(--vh);
+  display: flex;
+  flex-direction: column;
+}
+svg text {
+  font-family: var(--display);
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+/* Seitenwechsel: Die neue Seite blendet über der alten ein. Die alte bleibt solange ganz stehen,
+   sonst blitzt der Hintergrund dazwischen durch. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  animation: vt-stay 0.24s linear both;
+}
+::view-transition-new(root) {
+  animation: vt-new 0.24s ease-out both;
+}
+@keyframes vt-stay {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+@keyframes vt-new {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

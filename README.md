@@ -1,0 +1,50 @@
+# Knopf & Ringel
+
+Die Begleit-App zur Schatztruhe aus dem 3D-Drucker. Gespielt wird mit den echten Riegeln auf dem Tisch. Die App erzählt die Geschichte, zeigt den Aufbau Schritt für Schritt, gibt Tipps und sammelt Münzen.
+
+Die App ist eine Web-App ohne Framework und ohne Build-Schritt. Was hier liegt, läuft genau so im Browser. Nach dem ersten Öffnen funktioniert sie ohne Internet.
+
+## Veröffentlichen
+
+1. Diese App hat ihr eigenes Repository.
+2. Das Repository öffentlich stellen (_Settings, General, Danger Zone, Change visibility_). Mit einem kostenlosen GitHub-Konto geht GitHub Pages nur so.
+3. Unter _Settings, Pages_ bei _Branch_ `main` und `/ (root)` wählen und speichern. Nach ein bis zwei Minuten ist die App online.
+4. Heft und Karten erst aus der veröffentlichten App drucken. Dann steht automatisch der richtige QR-Code darauf.
+
+## Aufbau
+
+| Ordner             | Inhalt                                                           |
+| ------------------ | ---------------------------------------------------------------- |
+| `index.html`       | Startseite, lädt Stile und `js/main.js`                          |
+| `js/config.js`     | Name, Version, Muster der Riegel, Farben                         |
+| `js/core/`         | Spielstand, Schätze, Fortschritt, Seitenwechsel, Offline-Betrieb |
+| `js/views/`        | was auf den Seiten und in den Fenstern steht                     |
+| `js/actions/`      | was die Knöpfe tun                                               |
+| `js/chest/`        | Zeichnung der Riegel und der Truhe                               |
+| `js/art/`          | Figuren, Inseln, Münzen                                          |
+| `js/features/`     | Teilen, Farben, Sichern                                          |
+| `js/print/`        | Heft und Karten zum Ausdrucken, wird erst bei Bedarf geladen     |
+| `js/i18n/`         | Texte in Deutsch, Englisch, Französisch und Spanisch             |
+| `css/`             | Stile, nach Bereichen getrennt                                   |
+| `assets/`          | Schriften und Bilder der Truhe                                   |
+| `sw.js`            | speichert die App auf dem Gerät                                  |
+| `tools/`, `tests/` | Werkzeuge und Tests, werden von der App nicht geladen            |
+
+## Etwas ändern
+
+1. Datei ändern. Neue Texte immer in allen vier Sprachen ergänzen.
+2. In `js/config.js` die `APP_VERSION` erhöhen. Ohne neue Version bekommen installierte Apps die Änderung nicht.
+3. `npm run release` trägt Version, Dateiliste und Namen in `sw.js`, `index.html` und `manifest.webmanifest` ein.
+4. `npm test` prüft Schätze, Texte und Dateiliste. `npm run test:e2e` spielt alle Schätze im Browser durch.
+
+`npm start` startet die App zum Ausprobieren auf dem eigenen Computer. Ein Doppelklick auf `index.html` reicht nicht, weil Browser Module nur über eine Adresse laden.
+
+## Gut zu wissen
+
+- Der Name des Spiels steht nur in `js/config.js` unter `NAME`, für jede Sprache einzeln.
+- Knopf = 1, Ring = 0. Die Muster in `RODS` passen zu den 3D-Druckdateien und zu allen 105 Schätzen. Nicht ändern.
+- `KEY` in `js/config.js` und `PREFIX` in `sw.js` nie ändern, sonst gehen Spielstände verloren.
+- Die Zeichnung der offenen Truhe rechnet in Millimetern (`js/chest/chest.js`, `css/chest.css`). `inside.webp`, `roof.webp` und `front.webp` sind genau darauf zugeschnitten.
+- `MW_URL` in `js/config.js` ist der Link zu MakerWorld. Solange er leer ist, zeigt die App ihn nirgends.
+
+Schriften: Fredoka und Lexend, beide unter der SIL Open Font License. Die Lizenztexte liegen in `assets/fonts/`.
