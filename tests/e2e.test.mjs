@@ -39,6 +39,18 @@ async function open({
     colorScheme: scheme,
     serviceWorkers: 'block',
   });
+  /* Ohne bewegte Bilder laufen die Tests schneller */
+  if (motion === 'reduce')
+    data = {
+      v: 1,
+      lang: null,
+      theme: 'auto',
+      sound: true,
+      haptic: true,
+      players: [],
+      ...data,
+      motion: false,
+    };
   if (data)
     await context.addInitScript(
       d => localStorage.getItem('schatztruhe1') || localStorage.setItem('schatztruhe1', d),
@@ -265,6 +277,27 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     await a.tap('[data-act=duoEnd]');
     await closeSheet(a.page);
     await a.page.waitForSelector('.dock [data-act=check]');
+    await a.close();
+  });
+
+  test('Animationen laufen auch am PC ohne Windows-Effekte ruhig, mit und ohne Maus', async () => {
+    const a = await open({ motion: 'no-preference', width: 1440, height: 900 });
+    await a.page.emulateMedia({ reducedMotion: 'reduce' });
+    const endless = () =>
+      a.page.evaluate(() =>
+        document
+          .getAnimations()
+          .map(x => x.effect.getTiming())
+          .filter(x => x.iterations === Infinity)
+          .map(x => x.duration),
+      );
+    const running = await endless();
+    assert.ok(running.length > 0 && running.every(ms => ms >= 500), String(running));
+    await a.page.evaluate(() => {
+      window.T.app.data.motion = false;
+      document.documentElement.classList.add('calm');
+    });
+    assert.deepEqual(await endless(), []);
     await a.close();
   });
 

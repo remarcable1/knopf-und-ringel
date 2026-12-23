@@ -55,7 +55,4 @@ export const LANGS = ['de', 'en', 'fr', 'es'];
 
 export const KEY = 'schatztruhe1';
 
-export const REDUCED_MOTION =
-  typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion:reduce)').matches;
-
 export const TABS = ['home', 'bars', 'rules'];

@@ -89,6 +89,14 @@ Object.assign(ACTIONS, {
     settingsSheet();
   },
 
+  motion(d) {
+    app.data.motion = !!+d.v;
+    save();
+    applyTheme();
+    sfx.tap();
+    settingsSheet();
+  },
+
   haptic(d) {
     app.data.haptic = !!+d.v;
     save();

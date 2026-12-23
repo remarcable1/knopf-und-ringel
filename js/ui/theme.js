@@ -1,5 +1,5 @@
 import { LEVEL_COLORS } from '../config.js';
-import { app } from '../core/state.js';
+import { app, calm } from '../core/state.js';
 
 export const colorOf = n => app.data.colors[n - 1] || '#888888';
 
@@ -24,6 +24,7 @@ export function applyTheme() {
     app.data.theme === 'dark' ||
     (app.data.theme === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches);
   document.documentElement.classList.toggle('dark', dark);
+  document.documentElement.classList.toggle('calm', calm());
   document.documentElement.lang = app.data.lang;
   const m = document.querySelector('meta[name=theme-color]');
   if (m) m.content = dark ? '#0b2a3c' : '#0f7f9c';

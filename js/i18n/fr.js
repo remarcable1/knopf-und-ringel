@@ -370,6 +370,7 @@ export const fr = {
   light: 'Clair',
   dark: 'Sombre',
   sound: 'Sons',
+  motion: 'Images animées',
   haptic: 'Vibration',
   on: 'Oui',
   off: 'Non',

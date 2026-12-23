@@ -368,6 +368,7 @@ export const de = {
   light: 'Hell',
   dark: 'Dunkel',
   sound: 'Töne',
+  motion: 'Bewegte Bilder',
   haptic: 'Vibration',
   on: 'An',
   off: 'Aus',

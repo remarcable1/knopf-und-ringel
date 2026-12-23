@@ -62,6 +62,7 @@ export function settingsSheet() {
       ]),
     )}
     ${onOff(t('sound'), d.sound, 'sound')}
+    ${onOff(t('motion'), d.motion, 'motion')}
     ${onOff(t('haptic'), d.haptic, 'haptic')}
     <details class="adults"${open}><summary><span>${t('adults')}<small>${t('adultsP')}</small></span>${ic('back')}</summary>
       <div class="safe"><b>${t('safeH')}</b><p>${t('safeP')}</p><b>${t('treatH')}</b><p>${t('treatP')}</p></div>

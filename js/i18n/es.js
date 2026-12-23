@@ -368,6 +368,7 @@ export const es = {
   light: 'Claro',
   dark: 'Oscuro',
   sound: 'Sonidos',
+  motion: 'Imágenes animadas',
   haptic: 'Vibración',
   on: 'Sí',
   off: 'No',

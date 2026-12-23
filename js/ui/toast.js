@@ -1,5 +1,4 @@
-import { REDUCED_MOTION } from '../config.js';
-import { app } from '../core/state.js';
+import { app, calm } from '../core/state.js';
 
 export let toastTimer = null;
 
@@ -12,7 +11,7 @@ export function toast(m) {
 }
 
 export function confetti() {
-  if (REDUCED_MOTION) return;
+  if (calm()) return;
   let f = document.getElementById('fx');
   if (f) f.remove();
   f = document.createElement('div');

@@ -1,6 +1,6 @@
 import { ACTIONS } from '../actions/registry.js';
-import { REDUCED_MOTION, TABS } from '../config.js';
-import { app, freshUi } from './state.js';
+import { TABS } from '../config.js';
+import { app, calm, freshUi } from './state.js';
 import { keepRhythm, patch } from '../lib/dom.js';
 import { stopSpeaking } from '../lib/speech.js';
 import { closeSheet, sheetOpen } from '../ui/sheet.js';
@@ -35,7 +35,7 @@ function draw(anim) {
 }
 
 export function render(anim) {
-  if (anim && document.startViewTransition && !REDUCED_MOTION) {
+  if (anim && document.startViewTransition && !calm()) {
     try {
       const vt = document.startViewTransition(() => {
         draw(true);

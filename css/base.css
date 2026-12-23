@@ -179,12 +179,16 @@ svg text {
     transform: translateY(8px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
-  }
+/* Bewegte Bilder aus (Einstellungen). Wichtig ist iteration-count: Eine endlose Animation mit winziger Dauer
+   springt sonst bei jedem Neuzeichnen, zum Beispiel bei jeder Mausbewegung, an eine zufällige Stelle.
+   Der Wunsch des Betriebssystems (prefers-reduced-motion) gilt hier absichtlich nicht: Windows-PCs mit
+   ausgeschalteten Effekten zeigten sonst weder das Einlegen der Riegel noch das Zuklappen. */
+.calm *,
+.calm *::before,
+.calm *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
 }

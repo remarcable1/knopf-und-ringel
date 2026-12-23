@@ -368,6 +368,7 @@ export const en = {
   light: 'Light',
   dark: 'Dark',
   sound: 'Sounds',
+  motion: 'Moving pictures',
   haptic: 'Vibration',
   on: 'On',
   off: 'Off',

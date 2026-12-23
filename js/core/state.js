@@ -22,6 +22,7 @@ export function normalize(s) {
     s.lang = LANGS.includes(l) ? l : 'en';
   }
   if (!['auto', 'light', 'dark'].includes(s.theme)) s.theme = 'auto';
+  s.motion = s.motion !== false;
   s.players = s.players.filter(p => p && p.id && typeof p.name === 'string');
   s.players.forEach(p => {
     p.done = p.done && typeof p.done === 'object' ? p.done : {};
@@ -37,6 +38,9 @@ export function save() {
     localStorage.setItem(KEY, JSON.stringify(app.data));
   } catch (e) {}
 }
+
+/** Bewegte Bilder sind ausgeschaltet (Einstellungen). */
+export const calm = () => !app.data.motion;
 
 export const player = () => app.data.players.find(p => p.id === app.data.active) || app.data.players[0];
 
