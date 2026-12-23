@@ -2,7 +2,7 @@
    Gezeichnet ist alles auf einer Karte von 630 x 910, die Truhe liegt in der Mitte darüber.
    Jede Landschaft besteht aus Teilen, damit die App sie an jede Bildschirmform anpassen kann:
    sky = oben, land = Boden über die ganze Breite, right = großes Motiv unten rechts, left = Kleines unten links,
-   card = nur auf der Karte, live/shore = nur in der App.
+   card = nur auf der Karte, live/shore/hillFoot = nur in der App.
    Die Klassen a-... bewegen Teile in der App (css/land.css). Auf Papier steht alles still. */
 
 const cloud = (x, y, s, fill, o = 1) =>
@@ -76,7 +76,7 @@ const SCENES = [
     back: `<g class="a-smoke" fill="#fff" opacity=".6"><circle cx="556" cy="560" r="34"/><circle cx="586" cy="520" r="44"/><circle cx="540" cy="490" r="36"/></g><path d="M390 910V762L520 600h78l110 150v160z" fill="#8a5040"/><path d="M520 600h78l24 34c-14 22-24-6-34 14s4 70-16 70-8-54-24-50-8 40-26 34 0-46-30-64z" fill="#ff7a2f"/><path d="M526 600h66l14 20c-26 12-66 12-94 0z" fill="#ffd257"/>
   <path d="M560 590c-6-40 10-60 2-100M540 590c-10-26-30-30-34-54M582 590c6-28 26-32 32-58" class="a-spout" fill="none" stroke="#ff5a26" stroke-width="10" stroke-linecap="round"/><g class="a-sparks" fill="#ff7a2f"><circle cx="500" cy="500" r="7"/><circle cx="612" cy="480" r="9"/><circle cx="600" cy="440" r="5"/></g>`,
     /* Lava läuft herunter, Brocken fliegen heraus */
-    live: `<g class="a-lava" fill="none" stroke="#ffd257" stroke-width="7" stroke-linecap="round"><path d="M532 618c-2 20-14 40-30 58"/><path d="M556 620c2 30 12 50 14 76"/><path d="M592 616c10 8 16 10 22 20"/></g>${[
+    live: `<path d="M390 762L271 910H390zM708 750L825 910H708z" fill="#8a5040"/><g class="a-lava" fill="none" stroke="#ffd257" stroke-width="7" stroke-linecap="round"><path d="M532 618c-2 20-14 40-30 58"/><path d="M556 620c2 30 12 50 14 76"/><path d="M592 616c10 8 16 10 22 20"/></g>${[
       [-74, 0],
       [58, 0.7],
       [-34, 1.4],
@@ -89,8 +89,10 @@ const SCENES = [
       )
       .join('')}`,
     hill: '<path d="M0 740l70-60 90 90v140H0z" fill="#8a5040"/>',
-    right:
-      '<path d="M470 910c10-40 50-30 60-62s40-20 60-40 24-8 40-14v116z" fill="#ff7a2f"/><path d="M516 910c10-24 40-20 50-44s40-16 64-30v74z" fill="#ffd257"/>',
+    hillFoot: '<path d="M160 770l140 140H160z" fill="#8a5040"/>',
+    /* Der Lavasee gehört an den Bildrand, auch wenn der Vulkan weiter innen steht */
+    right: '',
+    edge: '<path d="M470 910c10-40 50-30 60-62s40-20 60-40 24-8 40-14v116z" fill="#ff7a2f"/><path d="M516 910c10-24 40-20 50-44s40-16 64-30v74z" fill="#ffd257"/>',
     left: '<path d="M0 830c26 8 18 40 44 50v30H0z" fill="#ff7a2f"/>',
   },
   /* Geisterinsel: Mond, Geist, Fledermäuse und kahler Baum */
@@ -114,7 +116,7 @@ const SCENES = [
 /** Hintergrund einer gedruckten Schatzkarte. */
 export const cardScene = level => {
   const s = SCENES[level];
-  return `<svg class="scenebg" viewBox="0 0 630 910" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s.sky}${s.card}${s.back || ''}${s.hill || ''}${s.land}${s.left}${s.right}</svg>`;
+  return `<svg class="scenebg" viewBox="0 0 630 910" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s.sky}${s.card}${s.back || ''}${s.hill || ''}${s.land}${s.left}${s.right}${s.edge || ''}</svg>`;
 };
 
 /**
@@ -127,5 +129,5 @@ export const landscape = (level, cls = '') => {
       `<svg class="${name}" viewBox="${box}" preserveAspectRatio="${fit}">${html}</svg>`;
   return `<div class="land ${cls}" aria-hidden="true">${part('l-sky', '100 0 460 170', s.sky, 'xMidYMin meet')}${
     s.back ? part('l-right', '430 480 200 430', s.back + (s.live || ''), 'xMaxYMax meet') : ''
-  }${s.hill ? part('l-left', '0 480 200 430', s.hill, 'xMinYMax meet') : ''}${part('l-ground', '0 600 630 310', s.land + (s.shore || ''), 'none')}${part('l-left', '0 480 200 430', s.left, 'xMinYMax meet')}${part('l-right', '430 480 200 430', s.right, 'xMaxYMax meet')}</div>`;
+  }${s.hill ? part('l-left', '0 480 200 430', s.hill + (s.hillFoot || ''), 'xMinYMax meet') : ''}${part('l-ground', '0 600 630 310', s.land + (s.shore || ''), 'none')}${part('l-left', '0 480 200 430', s.left, 'xMinYMax meet')}${part('l-right', '430 480 200 430', s.right, 'xMaxYMax meet')}${s.edge ? part('l-right l-edge', '430 480 200 430', s.edge, 'xMaxYMax meet') : ''}</div>`;
 };

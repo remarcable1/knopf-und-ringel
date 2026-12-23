@@ -1,4 +1,4 @@
-export const APP_VERSION = '1.4';
+export const APP_VERSION = '1.4.1';
 
 /* Der Name des Spiels. Er steht nur hier. "npm run release" trägt ihn auch in index.html und das Manifest ein. */
 export const NAME = {

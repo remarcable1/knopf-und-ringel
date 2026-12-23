@@ -134,6 +134,9 @@ html.dark .land .l-sky {
   right: auto;
   left: max(0px, 50% - 470px);
 }
+.ihead .l-edge {
+  left: 0;
+}
 .ihead .l-left {
   left: auto;
   right: 0;

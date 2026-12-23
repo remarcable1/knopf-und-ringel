@@ -161,6 +161,11 @@
 .shut .half.lid {
   transform: rotateX(-180deg);
 }
+/* Der flache Deckel ist dünner als die Knöpfe hoch sind. Beim Zuklappen werden sie flacher, sonst stechen sie durch. */
+.flat.shut .reliefs,
+.flat.shut .pieces {
+  transform: scaleZ(0.4);
+}
 /* Erst klappt der Deckel, dann rückt die Truhe in die Mitte */
 .shut.closing {
   transition-delay: 0.45s;

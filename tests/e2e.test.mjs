@@ -266,6 +266,15 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     const a = await open({ data: { ...saved(), lid: 'flat' } });
     await solve(a, 0);
     assert.ok(await a.page.locator('.chest.flat.low').count(), 'flacher Deckel');
+    const [studs, lid] = await a.page.evaluate(() => {
+      const mm = document.querySelector('.fold').clientWidth / 182;
+      const z = q => new DOMMatrix(getComputedStyle(document.querySelector(q)).transform);
+      const top = [...document.querySelectorAll('.half.box .lay')].map(
+        e => new DOMMatrix(getComputedStyle(e).transform).m43,
+      );
+      return [(Math.max(...top) * z('.half.box .reliefs').m33) / mm, -z('.roof').m43 / mm];
+    });
+    assert.ok(studs < lid - 1, `Knöpfe (${studs}) bleiben unter dem flachen Deckel (${lid})`);
     await a.tap('[data-act=secret]');
     await a.tap('[data-act=drawer][data-v="0"]');
     await a.page.waitForSelector('.view.task');
