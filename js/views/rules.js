@@ -57,7 +57,7 @@ export function viewRules() {
       ? [
           'r8h',
           'r8p',
-          '<img class="pic" src="./assets/img/chest-drawer.webp" alt="" width="760" height="641">',
+          '<img class="pic" src="./assets/img/chest-drawer.webp" alt="" width="760" height="642">',
         ]
       : ['r8hNo', 'r8pNo', ''],
   ];

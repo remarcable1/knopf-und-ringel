@@ -239,7 +239,7 @@ export const es = {
   r7h: 'A dos: ¡a la orden, capitán!',
   r7p: 'Jugáis con un solo cofre. Uno es capitán, ve el plano y lo dicta. El otro es marinero y pone sin mirar. A la mitad cambiáis. Al final comparáis y pensáis juntos.',
   r8h: 'El cajón secreto',
-  r8p: 'Con la tapa cerrada y las diez barras bien puestas, tira del candado de delante. ¿Guardas ahí también tus tarjetas? Entonces saca la siguiente antes de abrir la tapa. El cajón siempre se puede volver a meter. El cofre tiene que estar recto.',
+  r8p: 'Con la tapa cerrada y las diez barras bien puestas, tira del candado de delante. ¿Guardas ahí también tus tarjetas? Abre el cajón hasta el tope y levántalas por el asa dorada antes de abrir la tapa. El cajón siempre se puede volver a meter. El cofre tiene que estar recto.',
   r8hNo: '¿Tiene el cofre un secreto?',
   r8pNo: '¡Quién sabe! Salva tu primer tesoro y lo descubrirás.',
   demoShut: 'Cerrar la tapa',
@@ -254,7 +254,7 @@ export const es = {
     'No apto para menores de 3 años, porque hay piezas pequeñas que se pueden soltar. El cofre necesita una mesa plana. Conviene revisar de vez en cuando los tornillos, el candado y las piezas doradas.',
   treatH: 'Idea: esconder una sorpresa',
   treatP:
-    'En la parte de abajo del cofre hay un cajón secreto que la app solo descubre después del primer tesoro. Se puede meter algo antes, dulces solo si van envueltos. Con el cofre abierto, el cajón queda encajado.',
+    'En la parte de abajo del cofre hay un cajón secreto que la app solo descubre después del primer tesoro. Delante caben las monedas de oro impresas y detrás van las tarjetas, sobre el elevador de tarjetas. Dulces solo si van envueltos. Con el cofre abierto, el cajón queda encajado.',
   fullP: 'Los 6 sitios están ocupados. Se puede borrar un jugador en los ajustes, en «Para adultos».',
   bkSetP: 'Idioma, aspecto y colores de las barras',
   bookP:

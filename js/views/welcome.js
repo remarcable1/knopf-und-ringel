@@ -29,7 +29,7 @@ const stepStory = () => ({
 /** Schritt 2: Ohne echte Truhe ergibt die App keinen Sinn. */
 const stepChest = () => ({
   top: back(0),
-  art: '<img class="pic" src="./assets/img/chest-open.webp" alt="" width="658" height="887">',
+  art: '<img class="pic" src="./assets/img/chest-open.webp" alt="" width="657" height="887">',
   card: `<div class="shead"><h1 data-say>${t('w2H')}</h1>${sayButton()}</div><p data-say>${t('w2P')}</p>
     <ul class="needs"><li>${ic('chest')}${t('needChest')}</li><li>${ic('bars')}${t('needBars')}</li></ul>
     <button class="btn pri wide" data-act="wStep" data-s="2">${ic('check')}${t('haveIt')}</button>

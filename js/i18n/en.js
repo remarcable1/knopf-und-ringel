@@ -239,7 +239,7 @@ export const en = {
   r7h: 'For two: Captain’s orders!',
   r7p: 'You play with one chest. One child is the captain, sees the plan and calls it out. The other is the sailor and lays without looking. Halfway through you swap. At the end you compare and solve it together.',
   r8h: 'The secret drawer',
-  r8p: 'When the lid is closed and all ten bars are in correctly, pull the lock at the front. Do your cards live in there too? Then take out the next one before you open the lid. You can always push the drawer back in. The chest must stand level.',
+  r8p: 'When the lid is closed and all ten bars are in correctly, pull the lock at the front. Do your cards live in there too? Pull the drawer all the way out and lift them by the golden handle before you open the lid. You can always push the drawer back in. The chest must stand level.',
   r8hNo: 'Does the chest have a secret?',
   r8pNo: 'Who knows! Save your first treasure and you’ll find out.',
   demoShut: 'Close the lid',
@@ -254,7 +254,7 @@ export const en = {
     'Not for children under 3, because there are small parts that can come off. The chest needs a level table. Check the screws, lock and gold parts from time to time.',
   treatH: 'Tip: hide a surprise',
   treatP:
-    'At the bottom of the chest is a secret drawer, which the app only reveals after the first treasure. You can put something inside beforehand, sweets only if wrapped. The drawer clicks in when the chest is open.',
+    'At the bottom of the chest is a secret drawer, which the app only reveals after the first treasure. The printed gold coins fit in the front, the cards lie on the card lifter at the back. Sweets only if wrapped. The drawer clicks in when the chest is open.',
   fullP: 'All 6 places are taken. You can delete players in the settings under “For grown-ups”.',
   bkSetP: 'Language, appearance and bar colours',
   bookP:

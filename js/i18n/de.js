@@ -238,7 +238,7 @@ export const de = {
   r7h: 'Zu zweit: Käpt’n, sag an!',
   r7p: 'Ihr spielt mit einer Truhe. Ein Kind ist Käpt’n, sieht den Plan und sagt ihn an. Das andere ist Matrose und legt, ohne zu gucken. In der Mitte tauscht ihr. Am Ende vergleicht ihr und knobelt zusammen.',
   r8h: 'Das Geheimfach',
-  r8p: 'Ist der Deckel zu und sind alle zehn Riegel richtig drin, zieh vorne am Schloss. Wohnen dort auch deine Karten? Dann nimm die nächste heraus, bevor du den Deckel aufklappst. Zuschieben kannst du das Fach immer. Die Truhe muss dabei gerade stehen.',
+  r8p: 'Ist der Deckel zu und sind alle zehn Riegel richtig drin, zieh vorne am Schloss. Wohnen dort auch deine Karten? Zieh das Fach ganz auf und heb sie am goldenen Griff heraus, bevor du den Deckel aufklappst. Zuschieben kannst du das Fach immer. Die Truhe muss dabei gerade stehen.',
   r8hNo: 'Hat die Truhe ein Geheimnis?',
   r8pNo: 'Wer weiß! Sichere deinen ersten Schatz, dann erfährst du es.',
   demoShut: 'Deckel zuklappen',
@@ -253,7 +253,7 @@ export const de = {
     'Nicht für Kinder unter 3 Jahren, denn es gibt lösbare Kleinteile. Die Truhe braucht einen ebenen Tisch. Schrauben, Schloss und Goldteile ab und zu nachsehen.',
   treatH: 'Tipp: Überraschung verstecken',
   treatP:
-    'Unten in der Truhe ist ein Geheimfach, das die App erst nach dem ersten Schatz verrät. Du kannst vorher etwas hineinlegen, Süßes nur verpackt. Bei offener Truhe rastet das Fach ein.',
+    'Unten in der Truhe ist ein Geheimfach, das die App erst nach dem ersten Schatz verrät. Vorn passen die gedruckten Goldmünzen hinein, hinten liegen die Karten auf dem Kartenheber. Süßes nur verpackt hineinlegen. Bei offener Truhe rastet das Fach ein.',
   fullP: 'Alle 6 Plätze sind belegt. Löschen geht in den Einstellungen unter „Für Erwachsene“.',
   bkSetP: 'Sprache, Aussehen und Riegelfarben',
   bookP:

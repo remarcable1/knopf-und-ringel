@@ -3,7 +3,7 @@ import { glow, luminance, shade } from '../lib/color.js';
 import { colorOf } from '../ui/theme.js';
 
 /* Alle Maße in Millimetern, wie in den Druckdateien: Raster 22, Riegel 130 x 19,4, Knopf 8, Ring 15 / 10,4.
-   Nur Zahl und Zeichen sind etwas größer als am echten Riegel, damit man sie auf dem Handy lesen kann. */
+   Nur Zahl und Zeichen sind etwas größer und sitzen etwas weiter außen als am echten Riegel (dort Mitte 54,8), damit man sie auf dem Handy lesen kann. */
 export const PITCH = 22;
 export const BAR = { l: 130, w: 19.4, knob: 4, ring: 7.5, hole: 5.2 };
 
@@ -34,14 +34,14 @@ export const ring = (x, y, c, t = tones(c)) =>
 function mark(rod, side, t) {
   const sign =
       side === 0
-        ? `<circle cx="-59.8" r="3.1" fill="none" stroke="${t.ink}" stroke-width="2"/>`
-        : `<path d="M-63.8 0L-56.2 -4.2V4.2Z" fill="${t.ink}"/>`,
+        ? `<circle cx="-58.2" r="2.9" fill="none" stroke="${t.ink}" stroke-width="2"/>`
+        : `<path d="M-61.9 0L-54.8 -3.9V3.9Z" fill="${t.ink}"/>`,
     line =
       rod === 6 || rod === 9
-        ? `<path d="M56.4 6.6H62.8" stroke="${t.ink}" stroke-width="1.5" stroke-linecap="round"/>`
+        ? `<path d="M55.3 6.4H61.3" stroke="${t.ink}" stroke-width="1.5" stroke-linecap="round"/>`
         : '',
-    y = line ? 3.2 : 4.1;
-  return `${sign}<text x="59.6" y="${y}" font-size="${rod > 9 ? 8.6 : 11.2}" fill="${t.ink}">${rod}</text>${line}`;
+    y = line ? 3 : rod > 9 ? 2.7 : 3.9;
+  return `${sign}<text x="58.3" y="${y}" font-size="${rod > 9 ? 7.4 : 10.6}" fill="${t.ink}">${rod}</text>${line}`;
 }
 
 /** Ein Riegel, liegend, Mitte bei 0/0, Zeichen links, Zahl rechts. */

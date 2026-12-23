@@ -239,7 +239,7 @@ export const fr = {
   r7h: 'À deux : à vos ordres, capitaine !',
   r7p: 'Vous jouez avec un seul coffre. Un enfant est capitaine, voit le plan et le décrit. L’autre est matelot et pose sans regarder. Au milieu, vous échangez. À la fin, vous comparez et cherchez ensemble.',
   r8h: 'Le tiroir secret',
-  r8p: 'Quand le couvercle est fermé et que les dix barres sont bien posées, tire le cadenas devant. Tes cartes y sont rangées aussi ? Alors prends la suivante avant d’ouvrir le couvercle. Tu peux toujours repousser le tiroir. Le coffre doit être bien droit.',
+  r8p: 'Quand le couvercle est fermé et que les dix barres sont bien posées, tire le cadenas devant. Tes cartes y sont rangées aussi ? Ouvre le tiroir jusqu’au bout et soulève-les par la poignée dorée avant d’ouvrir le couvercle. Tu peux toujours repousser le tiroir. Le coffre doit être bien droit.',
   r8hNo: 'Le coffre a-t-il un secret ?',
   r8pNo: 'Qui sait ! Sauve ton premier trésor et tu le sauras.',
   demoShut: 'Fermer le couvercle',
@@ -254,7 +254,7 @@ export const fr = {
     'Ne convient pas aux enfants de moins de 3 ans, car de petites pièces peuvent se détacher. Le coffre a besoin d’une table bien plane. Vérifiez de temps en temps les vis, le cadenas et les pièces dorées.',
   treatH: 'Astuce : cacher une surprise',
   treatP:
-    'En bas du coffre se trouve un tiroir secret, que l’appli ne révèle qu’après le premier trésor. Vous pouvez y mettre quelque chose avant, des bonbons seulement emballés. Le tiroir s’enclenche quand le coffre est ouvert.',
+    'En bas du coffre se trouve un tiroir secret, que l’appli ne révèle qu’après le premier trésor. Les pièces d’or imprimées vont devant, les cartes derrière, sur le lève-cartes. Des bonbons seulement emballés. Le tiroir s’enclenche quand le coffre est ouvert.',
   fullP:
     'Les 6 places sont prises. On peut supprimer un joueur dans les réglages, sous « Pour les adultes ».',
   bkSetP: 'Langue, apparence et couleurs des barres',

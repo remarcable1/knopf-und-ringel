@@ -597,9 +597,9 @@ html.dark .fit.yes b {
   bottom: 0;
 }
 .flipc .a {
-  width: 94%;
-  left: 1%;
-  bottom: 9%;
+  width: 79%;
+  left: 0;
+  bottom: 22%;
   animation:
     wiggle 0.5s ease-in-out 0.4s 2 both,
     gone 0.15s 1.5s both;
