@@ -1,4 +1,4 @@
-export const APP_VERSION = '1.4.1';
+export const APP_VERSION = '1.5';
 
 /* Der Name des Spiels. Er steht nur hier. "npm run release" trägt ihn auch in index.html und das Manifest ein. */
 export const NAME = {
@@ -41,6 +41,33 @@ export const DEF_COLORS = [
 ];
 
 export const PALETTE = DEF_COLORS.concat(['#111111', '#8d6e63', '#7cb342', '#90a4ae', '#c2185b', '#3949ab']);
+
+/*
+ * Druckkorrektur für die Schatzkarten, in Millimetern. Zuerst steht der Kartenblock genau in der Mitte des
+ * A4-Blatts, dann wird er um diese Werte verschoben. Es wird nichts vergrößert oder verkleinert.
+ *
+ * Die Werte gelten in der Ansicht der Seite, also so, wie man sie im PDF-Programm oder in der Druckvorschau
+ * hochkant vor sich sieht: x > 0 nach rechts, x < 0 nach links, y > 0 nach unten, y < 0 nach oben.
+ * Achtung: Es sind keine PDF-Koordinaten, dort zeigt y nach oben.
+ *
+ * front = Vorderseiten (Seite 1, 3, 5 ...), back = Rückseiten (Seite 2, 4, 6 ...).
+ * flip_edge = Kante, an der der Drucker das Blatt wendet: 'long' (lang) oder 'short' (kurz). Bei 'short' wird die
+ * fertig verschobene Rückseite um 180 Grad gedreht. Die Verschiebung dreht sich also mit: back_x_mm = -2 heißt
+ * auf dem Papier dieselbe Richtung wie bei 'long', in der Vorschau sieht man sie dann nach rechts.
+ *
+ * Hier steht die neutrale Einstellung für alle. Jedes Gerät merkt sich seine eigene (Zum Ausdrucken,
+ * „Druck verrutscht?“). Beispiel, an einem echten Drucker ausgemessen: front_x_mm -6, back_x_mm -2.
+ */
+export const CARD_PRINT = {
+  front_x_mm: 0,
+  front_y_mm: 0,
+  back_x_mm: 0,
+  back_y_mm: 0,
+  flip_edge: 'long',
+};
+
+/* Weiter geht es nicht, sonst wird der Rand abgeschnitten */
+export const CARD_PRINT_MAX = 10;
 
 /* Farben der fünf Inseln: kräftig, Schrift darauf, hell, Schrift darauf, dunkel, Schrift darauf */
 export const LEVEL_COLORS = [

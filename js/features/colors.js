@@ -13,9 +13,82 @@ import { turnBar } from '../views/bars.js';
 export function colorSheet(n) {
   const cur = colorOf(n).toLowerCase();
   openSheet(
-    `<h2>${t('colorH', { n })}</h2><div class="swatches">${PALETTE.map(c => `<button class="${cur === c ? 'on' : ''}" style="background:${c}" data-act="setColor" data-n="${n}" data-c="${c}" aria-label="${c}"></button>`).join('')}</div><div class="stack"><button class="btn ton wide" data-act="camera" data-n="${n}">${ic('cam')}${t('camBtn')}</button><button class="btn txt wide" data-act="adjFine" data-n="${n}">${t('adjFine')}</button></div>`,
+    `<h2>${t('colorH', { n })}</h2><div class="swatches">${PALETTE.map(c => `<button class="${cur === c ? 'on' : ''}" style="background:${c}" data-act="setColor" data-n="${n}" data-c="${c}" aria-label="${c}"></button>`).join('')}</div><div class="stack"><button class="btn pri wide" data-act="mix" data-n="${n}">${ic('palette')}${t('adjFine')}</button><button class="btn ton wide" data-act="camera" data-n="${n}">${ic('cam')}${t('camBtn')}</button></div>`,
   );
 }
+
+/* ---------- Eigene Farbe mischen: drei bunte Regler, auf Wunsch der Farbcode vom Filament ---------- */
+
+const mixHex = () => {
+  const { h, s, l } = app.mix;
+  return hslToHex(h, s / 100, l / 100);
+};
+
+export function mixSheet(n) {
+  app.mix = { n, hex: colorOf(n).toLowerCase() };
+  app.sides.s = 0;
+  const row = (k, label, max) =>
+    `<label class="mixrow"><span>${t(label)}</span><input type="range" id="mix${k}" data-k="${k}" min="0" max="${max}" step="1"></label>`;
+  openSheet(
+    `<h2>${t('adjFine')}</h2><p>${t('mixP')}</p><div id="mixpv"></div>${row('h', 'adjHu', 359)}${row('s', 'adjS', 100)}${row('l', 'adjL', 100)}<label class="mixrow code"><span>${t('mixCode')}</span><input id="mixcode" maxlength="7" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="stack"><button class="btn pri wide" data-act="mixTake">${ic('check')}${t('camTake')}</button></div>`,
+  );
+  mixFrom(app.mix.hex);
+}
+
+/** Stellt die Regler auf eine Farbe ein. */
+function mixFrom(hex) {
+  const [h, s, l] = hexToHsl(hex);
+  Object.assign(app.mix, {
+    hex,
+    /* Grau hat keinen Farbton, dann bleibt der Regler stehen */
+    h: s ? Math.round(h) % 360 : app.mix.h | 0,
+    s: Math.round(s * 100),
+    l: Math.round(l * 100),
+  });
+  for (const k of ['h', 's', 'l']) document.getElementById(`mix${k}`).value = app.mix[k];
+  mixPreview();
+}
+
+function mixPreview() {
+  const { n, h, s, l, hex } = app.mix,
+    keep = app.data.colors[n - 1],
+    at = (hh, ss, ll) => hslToHex(hh, ss / 100, ll / 100),
+    track = (k, list) =>
+      document
+        .getElementById(`mix${k}`)
+        .style.setProperty('--track', `linear-gradient(90deg, ${list.join(', ')})`);
+  app.data.colors[n - 1] = hex;
+  document.getElementById('mixpv').innerHTML = turnBar(n, 's');
+  app.data.colors[n - 1] = keep;
+  track(
+    'h',
+    [0, 60, 120, 180, 240, 300, 360].map(x => at(x, 100, 50)),
+  );
+  track('s', [at(h, 0, l), at(h, 100, l)]);
+  track('l', [at(h, s, 0), at(h, s, 50), at(h, s, 100)]);
+  const code = document.getElementById('mixcode');
+  if (document.activeElement !== code) code.value = hex;
+}
+
+document.addEventListener('input', e => {
+  if (!app.mix || !document.getElementById('mixpv')) return;
+  if (e.target.id === 'mixcode') {
+    const code = e.target.value.trim().replace(/^#?/, '#').toLowerCase();
+    if (!/^#[0-9a-f]{6}$/.test(code)) return;
+    mixFrom(code);
+  } else if (e.target.id.startsWith('mix')) {
+    const { k } = e.target.dataset;
+    app.mix[k] = +e.target.value;
+    /* Bei Schwarz, Weiß und Grau bewegt der Farbton nichts. Dann gleich kräftig und mittelhell, damit man ihn sieht. */
+    if (k === 'h') {
+      if (app.mix.s < 15) app.mix.s = 80;
+      if (app.mix.l < 12 || app.mix.l > 92) app.mix.l = 50;
+      for (const o of ['s', 'l']) document.getElementById(`mix${o}`).value = app.mix[o];
+    }
+    app.mix.hex = mixHex();
+    mixPreview();
+  }
+});
 
 export function setColorFor(n, hex) {
   app.data.colors[+n - 1] = hex;

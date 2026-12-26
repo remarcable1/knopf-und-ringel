@@ -5,13 +5,13 @@ import {
   adjSheet,
   camSheet,
   colorSheet,
+  mixSheet,
   pvZoom,
   setColorFor,
   snapCanvas,
 } from '../features/colors.js';
 import { sfx } from '../lib/feedback.js';
 import { closeSheet } from '../ui/sheet.js';
-import { colorOf } from '../ui/theme.js';
 import { ACTIONS } from './registry.js';
 
 Object.assign(ACTIONS, {
@@ -45,9 +45,17 @@ Object.assign(ACTIONS, {
     if (app.photo) pvZoom(+d.d > 0 ? 1.5 : 1 / 1.5);
   },
 
-  adjFine(d) {
-    const n = +d.n;
-    adjSheet(n, colorOf(n).toLowerCase());
+  mix(d) {
+    mixSheet(+d.n);
+  },
+
+  mixTake() {
+    if (!app.mix) return;
+    setColorFor(app.mix.n, app.mix.hex);
+    app.mix = null;
+    sfx.step();
+    closeSheet();
+    render(false);
   },
 
   adjTake() {

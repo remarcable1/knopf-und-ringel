@@ -7,7 +7,7 @@ const WOOD = '#b5652f',
   GOLD = '#ffc93f',
   EDGE = '#c98a0a';
 
-const inside = (svg, x, y, w) =>
+export const inside = (svg, x, y, w) =>
   svg.replace(/<svg class="[^"]*"/, `<svg x="${x}" y="${y}" width="${w}" height="${w}"`);
 
 const rays = Array.from({ length: 12 }, (_, i) => {

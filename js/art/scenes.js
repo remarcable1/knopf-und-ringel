@@ -113,10 +113,23 @@ const SCENES = [
   },
 ];
 
-/** Hintergrund einer gedruckten Schatzkarte. */
+/* Himmel auf den Karten: oben, unten, und bei wie viel Prozent der untere Ton erreicht ist */
+const CARD_SKY = [
+  ['#a9e4f5', '#e6f8f6', 60],
+  ['#a6e6cf', '#e8fbe6', 65],
+  ['#b4cde6', '#e4eef7', 60],
+  ['#ffb48f', '#ffe6c4', 60],
+  ['#b7a3ef', '#e2d8ff', 65],
+];
+
+/**
+ * Hintergrund einer gedruckten Schatzkarte. Der Himmel ist absichtlich kein CSS-Verlauf: Den legt Chrome im PDF
+ * als Kachel ab, und wer das PDF nachträglich verschiebt, sieht dann einen weißen Strich quer durch die Karten.
+ */
 export const cardScene = level => {
-  const s = SCENES[level];
-  return `<svg class="scenebg" viewBox="0 0 630 910" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s.sky}${s.card}${s.back || ''}${s.hill || ''}${s.land}${s.left}${s.right}${s.edge || ''}</svg>`;
+  const s = SCENES[level],
+    [top, low, end] = CARD_SKY[level];
+  return `<svg class="scenebg" viewBox="0 0 630 910" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><linearGradient id="csky${level}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${top}"/><stop offset="${end}%" stop-color="${low}"/></linearGradient><rect width="630" height="910" fill="url(#csky${level})"/>${s.sky}${s.card}${s.back || ''}${s.hill || ''}${s.land}${s.left}${s.right}${s.edge || ''}</svg>`;
 };
 
 /**

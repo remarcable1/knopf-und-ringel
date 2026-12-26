@@ -165,6 +165,78 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     await a.close();
   });
 
+  test('Eigene Riegelfarbe mischen und Farbcode eingeben', async () => {
+    const a = await open({ data: saved() });
+    const mixer = async n => {
+      await a.page.evaluate(() => T.go('bars'));
+      await a.tap(`[data-act=color][data-n="${n}"]`);
+      await a.tap('#sheet [data-act=mix]');
+    };
+    const color = n => a.page.evaluate(i => T.app.data.colors[i - 1], n);
+    /* Weiß: Der Farbton allein würde nichts ändern, die App stellt dann Kraft und Helligkeit mit */
+    await mixer(9);
+    await a.page.fill('#mixh', '120');
+    await a.tap('[data-act=mixTake]');
+    await a.page.waitForFunction(() => !document.getElementById('sheet').innerHTML);
+    assert.match(await color(9), /^#([0-9a-f]{2})([0-9a-f]{2})\1$/);
+    await mixer(4);
+    await a.page.fill('#mixcode', 'FF8800');
+    await a.tap('[data-act=mixTake]');
+    await a.page.waitForFunction(() => !document.getElementById('sheet').innerHTML);
+    assert.equal(await color(4), '#ff8800');
+    /* Schließen ohne Übernehmen ändert nichts */
+    await mixer(4);
+    await a.page.fill('#mixl', '5');
+    await closeSheet(a.page);
+    assert.equal(await color(4), '#ff8800');
+    await a.close();
+  });
+
+  test('Karten drucken: echte Größe, Mitte, Verschiebung und Rückseiten', async () => {
+    const a = await open({ data: saved() });
+    const sheets = (what, fix) =>
+      a.page.evaluate(
+        async ([w, f]) => {
+          Object.assign(T.app.data.cardPrint, f);
+          const { preparePrint } = await import('/js/print/output.js');
+          preparePrint(w, true);
+          return [...document.querySelectorAll('#print .page')].length;
+        },
+        [what, fix],
+      );
+    const boxes = async () => {
+      await a.page.emulateMedia({ media: 'print' });
+      const r = await a.page.evaluate(() => {
+        const mm = 96 / 25.4;
+        return [...document.querySelectorAll('#print .page')].map(page => {
+          const p = page.getBoundingClientRect(),
+            c = [...page.querySelectorAll('.card')].map(e => e.getBoundingClientRect()),
+            left = Math.min(...c.map(b => b.left)) - p.left,
+            top = Math.min(...c.map(b => b.top)) - p.top;
+          return [left / mm, top / mm, c[0].width / mm, c[0].height / mm].map(v => Math.round(v * 10) / 10);
+        });
+      });
+      await a.page.emulateMedia({ media: null });
+      return r;
+    };
+    const none = { front_x_mm: 0, front_y_mm: 0, back_x_mm: 0, back_y_mm: 0, flip_edge: 'long' };
+    assert.equal(await sheets('cards', none), 18);
+    for (const b of await boxes()) assert.deepEqual(b, [10, 14.5, 95, 67]);
+    assert.equal(await sheets('single', { front_x_mm: -6, back_x_mm: -2, back_y_mm: 3 }), 36);
+    (await boxes()).forEach((b, i) => assert.deepEqual(b.slice(0, 2), i % 2 ? [8, 17.5] : [4, 14.5]));
+    assert.equal(await a.page.locator('#print .rear .cback').count(), 144);
+    await sheets('cards', { flip_edge: 'short' });
+    assert.deepEqual((await boxes())[1].slice(0, 2), [12, 11.5]);
+    /* Einstellen in der App */
+    await a.page.evaluate(() => (T.app.data.cardPrint.front_x_mm = 0));
+    await a.page.evaluate(() => {
+      document.getElementById('print').remove();
+      document.body.classList.remove('printing');
+      T.go('settings');
+    });
+    await a.close();
+  });
+
   for (let part = 0; part < 4; part++)
     test(`alle Schätze lassen sich sichern, Teil ${part + 1} von 4`, async () => {
       const a = await open({ data: saved() });
@@ -266,6 +338,13 @@ describe('Durchspielen', { concurrency: 4 }, () => {
     const a = await open({ data: { ...saved(), lid: 'flat' } });
     await solve(a, 0);
     assert.ok(await a.page.locator('.chest.flat.low').count(), 'flacher Deckel');
+    /* Erst messen, wenn der Deckel fertig zugeklappt ist */
+    await a.page.waitForFunction(() =>
+      document
+        .querySelector('.chest')
+        .getAnimations({ subtree: true })
+        .every(x => x.playState === 'finished' || x.effect.getTiming().iterations === Infinity),
+    );
     const [studs, lid] = await a.page.evaluate(() => {
       const mm = document.querySelector('.fold').clientWidth / 182;
       const z = q => new DOMMatrix(getComputedStyle(document.querySelector(q)).transform);

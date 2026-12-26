@@ -102,9 +102,13 @@
 
 /* Titel und Rückseite */
 #print .cover,
-#print .back,
-#print .ccover .in {
+#print .back {
   background: linear-gradient(#8edbea, #d6f5f4);
+  color: #06384a;
+}
+/* Auf den Karten kein CSS-Verlauf, siehe cardScene in js/art/scenes.js */
+#print .ccover .in {
+  background: #a9e5ef;
   color: #06384a;
 }
 #print .cover {
@@ -469,24 +473,39 @@
   width: 48mm;
 }
 
-/* Karten: acht Stück, 67 x 95 mm, liegen quer auf einem A4-Blatt. Die Linien zeigen, wo geschnitten wird. */
+/* Karten: acht Stück, 67 x 95 mm, liegen quer auf einem A4-Blatt. Die Linien zeigen, wo geschnitten wird.
+   Der Block ist 190 x 268 mm groß und steht genau in der Mitte. --x und --y verschieben ihn für den Drucker
+   (CARD_PRINT in js/config.js). Nichts darf breiter als das Blatt sein, sonst verkleinert Chrome den Druck. */
 #print .cards {
   padding: 0;
+  /* Hält das Blatt beim Drucken zusammen. Sonst zählen die Karten so, wie sie vor dem Drehen liegen,
+     und die unterste Reihe rutscht über den Seitenrand. */
+  contain: strict;
 }
 #print .sheet {
   position: absolute;
-  left: 10mm;
-  top: 14.5mm;
-  width: 268mm;
-  height: 190mm;
+  left: calc(10mm + var(--x, 0mm));
+  top: calc(14.5mm + var(--y, 0mm));
+  width: 190mm;
+  height: 268mm;
   display: grid;
-  grid-template: repeat(2, 95mm) / repeat(4, 67mm);
-  transform-origin: 0 0;
-  transform: translateY(268mm) rotate(-90deg);
+  grid-template: repeat(4, 67mm) / repeat(2, 95mm);
+}
+#print .card {
+  position: relative;
+  left: 14mm;
+  top: -14mm;
+  width: 67mm;
+  height: 95mm;
+  transform: rotate(-90deg);
 }
 /* Rückseite: andersherum gedreht, dann steht sie nach dem Umblättern der Karte richtig */
-#print .rear .sheet {
-  transform: translateX(190mm) rotate(90deg);
+#print .rear .card {
+  transform: rotate(90deg);
+}
+/* Drucker, die an der kurzen Kante wenden: ganze Rückseite samt Verschiebung auf den Kopf */
+#print .turned {
+  transform: rotate(180deg);
 }
 #print .card {
   padding: 2mm;
@@ -747,21 +766,6 @@
 #print .card .in > :not(.scenebg, .low, .boat, .waves, .rose, .host) {
   position: relative;
 }
-#print .scene0 .in {
-  background: linear-gradient(#a9e4f5, #e6f8f6 60%);
-}
-#print .scene1 .in {
-  background: linear-gradient(#a6e6cf, #e8fbe6 65%);
-}
-#print .scene2 .in {
-  background: linear-gradient(#b4cde6, #e4eef7 60%);
-}
-#print .scene3 .in {
-  background: linear-gradient(#ffb48f, #ffe6c4 60%);
-}
-#print .scene4 .in {
-  background: linear-gradient(#b7a3ef, #e2d8ff 65%);
-}
 #print .ctask .in {
   padding-left: 1mm;
 }
@@ -860,7 +864,7 @@
   margin-top: 2mm;
 }
 #print .csol .in {
-  background: url('../assets/img/parchment.webp') center / 118% 112%;
+  background: url('../assets/img/parchment.webp') center / 118% 112% no-repeat;
 }
 #print .csol .rose {
   position: absolute;
@@ -868,4 +872,16 @@
   left: 14.5mm;
   top: 31mm;
   opacity: 0.25;
+}
+
+/* Gemeinsame Rückseite der einseitigen Karten */
+#print .cback .in {
+  background: #0f3f63;
+  padding: 0;
+}
+#print .cback .in > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }

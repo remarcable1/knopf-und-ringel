@@ -2,7 +2,7 @@
 export const de = {
   /* Geschichte und Start */
   tagline: 'Die App zu deiner Schatztruhe',
-  w1H: 'Die Flut kommt!',
+  w1H: 'Die Möwen kommen!',
   w1P: 'Käpt’n Knopf und Krake Ringel haben auf fünf Inseln Schätze gefunden. Aber freche Möwen klauen alles, was glitzert! Hilf den beiden, die Schätze in der Truhe zu sichern.',
   w1Go: 'Ich helfe mit!',
   w2H: 'Hol deine Schatztruhe!',
@@ -44,7 +44,7 @@ export const de = {
   toHome: 'Zur Schatzkarte',
   toMap: 'Zur Schatzkarte',
   mapH: 'Deine Schatzkarte',
-  homeFirst: 'Stell deine Truhe auf den Tisch. Der erste Schatz wartet!',
+  homeFirst: 'Stell deine Truhe auf den Tisch und sichere den ersten Schatz, bevor die Möwen ihn holen!',
   homeNext: 'Stell deine Truhe auf den Tisch. Schatz {n} ist dran.',
   homeAll: 'Alle 105 Schätze sind sicher. Die Möwen gucken dumm!',
   goTask: 'Schatz {n} sichern',
@@ -72,12 +72,11 @@ export const de = {
   lvReplayP: 'Dann warten alle Schätze dieser Insel wieder auf dich, und deine Münzen von hier sind weg.',
   isleDoneH: '{lv} geschafft!',
   isle0P: 'Du weißt jetzt, wie es geht. Alle anderen Inseln sind offen!',
-  isleDoneP: 'Alle {n} Schätze sind in Sicherheit. Für mehr Gold kannst du sie noch einmal spielen.',
+  isleDoneP: 'Alle {n} Schätze sind vor den Möwen sicher. Für mehr Gold kannst du sie noch einmal spielen.',
   islePerfect: 'Alle {n} Schätze mit Gold. Besser geht es nicht!',
   isleNext: 'Weiter: {lv}',
   allDoneH: 'Alle {n} Schätze gerettet!',
-  allDoneP:
-    'Die Flut kann kommen, und die Möwen gehen leer aus. Käpt’n Knopf und Krake Ringel sind stolz auf dich!',
+  allDoneP: 'Die Möwen gehen leer aus! Käpt’n Knopf und Krake Ringel sind stolz auf dich.',
 
   /* Ein Schatz */
   ph: ['Aufbauen', 'Knobeln', 'Zuklappen'],
@@ -172,7 +171,7 @@ export const de = {
   entryOkGo: 'Ich schaue nach',
 
   /* Geschafft */
-  winH: ['Schatz gesichert!', 'Klapp, zu, geschafft!', 'Alles passt!'],
+  winH: ['Schatz gesichert!', 'Klapp, zu, geschafft!', 'Den kriegen die Möwen nicht!'],
   win3: 'Ganz ohne Hilfe. Das gibt Gold!',
   win2: 'Mit einer kleinen Hilfe. Das gibt Silber!',
   win1: 'Mit etwas Hilfe. Das gibt Bronze!',
@@ -236,8 +235,8 @@ export const de = {
   /* So geht's */
   rulesH: 'So geht’s',
   rulesP: 'Alles, was du über deine Truhe wissen musst.',
-  r1h: 'Bring die Schätze in Sicherheit',
-  r1p: 'Die Flut steigt, und die Möwen lauern. Leg alle zehn Riegel richtig in deine Truhe. Geht der Deckel ganz zu, ist der Schatz gesichert. Käpt’n Knopf hilft dir bei der Truhe, Krake Ringel beim Deckel.',
+  r1h: 'Rette die Schätze vor den Möwen',
+  r1p: 'Freche Möwen klauen alles, was glitzert. Leg alle zehn Riegel richtig in deine Truhe. Geht der Deckel ganz zu, kommen die Möwen nicht mehr an den Schatz. Käpt’n Knopf hilft dir bei der Truhe, Krake Ringel beim Deckel.',
   r2h: 'Jeder Knopf braucht einen Ring',
   r2p: 'Beim Zuklappen trifft jedes Feld im Deckel auf ein Feld in der Truhe. Ein Knopf passt nur in einen Ring. Zwei Knöpfe oder zwei Ringe klemmen.',
   r3h: 'Wer trifft wen?',
@@ -271,8 +270,26 @@ export const de = {
   bkSetP: 'Sprache, Aussehen und Riegelfarben',
   bookP:
     'Geschichte, Anleitung, alle 105 Schätze und die Lösungen als Heft. A5 ist handlich, A4 am besten lesbar.',
-  cardsP:
-    'Karten in 67 x 95 mm, vorne und hinten bedruckt: Anleitung, alle 105 Schätze und die Lösungen. Der Stapel passt unten in die Truhe, wenn das Papier höchstens 0,3 mm dick ist.',
+  cardsP: 'Karten in 67 x 95 mm: Anleitung, alle 105 Schätze und die Lösungen.',
+  cardsTwo: 'Zwei Schätze pro Karte',
+  cardsOne: 'Mit schöner Rückseite',
+  cardsKind: 'Art der Karten',
+  cardsTwoP:
+    '72 Karten auf 9 Blatt, vorne und hinten ein Schatz. Der ganze Stapel passt in die Truhe, wenn das Papier höchstens 0,3 mm dick ist.',
+  cardsOneP:
+    '144 Karten auf 18 Blatt, hinten sehen alle gleich aus. Bei 0,3 mm dickem Papier passt die Hälfte in die Truhe, bei höchstens 0,15 mm der ganze Stapel.',
+  fixH: 'Druck verrutscht?',
+  fixP: 'Vorder- und Rückseite passen nicht aufeinander? Druck ein Blatt zur Probe, miss nach und verschiebe hier. Die Richtung gilt so, wie du die Seite in der Druckvorschau siehst.',
+  fixFront: 'Vorderseite',
+  fixBack: 'Rückseite',
+  fixDir: ['links', 'rechts', 'oben', 'unten'],
+  fixMid: 'Mitte',
+  fixEdge: 'Blatt wenden',
+  fixLong: 'lange Kante',
+  fixShort: 'kurze Kante',
+  edgeLong: 'an der langen Kante spiegeln',
+  edgeShort: 'an der kurzen Kante spiegeln',
+  fixZero: 'Alles auf Mitte',
   backupP: 'Sichert Spieler, Münzen und Einstellungen, zum Beispiel für ein neues Handy.',
   restoreBad: 'Das ist kein Spielstand aus dieser App.',
   printMine: 'In meinen Riegelfarben',
@@ -321,7 +338,7 @@ export const de = {
   printCards: 'Karten drucken',
   cardsReady: 'Deine Karten sind bereit',
   cardsReadyP:
-    '{n} Seiten für {s} Blatt A4, acht Karten pro Blatt. Beidseitig drucken, „an der langen Kante spiegeln“ und Größe 100 % wählen. Danach an den Linien schneiden.',
+    '{n} Seiten für {s} Blatt A4, acht Karten pro Blatt. Beidseitig drucken, „{e}“ und Größe 100 % wählen. Danach an den Linien schneiden.',
   wipe: 'Alle Spieler löschen',
   removeQ: '{name} löschen? Der ganze Fortschritt geht verloren. Das lässt sich nicht rückgängig machen.',
   removeLastQ:
@@ -345,7 +362,9 @@ export const de = {
   adjS: 'Farbkraft',
   adjHu: 'Farbton',
   adjAgain: 'Nochmal messen',
-  adjFine: 'Aktuelle Farbe fein anpassen',
+  adjFine: 'Eigene Farbe mischen',
+  mixP: 'Schieb die Regler, bis der Riegel aussieht wie deiner.',
+  mixCode: 'Farbcode vom Filament',
   printReady: 'Dein Heft ist bereit',
   printReadyP:
     '{n} Seiten im Format {f}. Im nächsten Schritt wählst du deinen Drucker oder „Als PDF speichern“.',
@@ -408,11 +427,11 @@ export const de = {
   /* Figuren, Schatzkarte, zu zweit */
   who: ['Käpt’n Knopf', 'Krake Ringel'],
   tale: [
-    'Hier üben wir. Fünf Schätze im Sand, und schon weißt du, wie es geht!',
+    'Hier üben wir. Fünf Schätze im Sand, schnell in die Truhe damit, bevor die Möwen sie sehen!',
     'Unter den Palmen ist es gemütlich. Leider finden das die Möwen auch!',
-    'Potzblitz, dieser Nebel! Schau ganz genau hin, sonst verwechselst du die Riegel.',
-    'Autsch, heißer Sand! Meine acht Arme tanzen schon. Schnell, sichern wir die Schätze!',
-    'Huuu, hier spukt es! Das sind die schwersten Schätze von allen. Traust du dich?',
+    'Potzblitz, dieser Nebel! Irgendwo kreischen Möwen. Schau genau hin, sonst verwechselst du die Riegel.',
+    'Autsch, heißer Sand! Meine acht Arme tanzen schon. Schnell, sichern wir die Schätze vor den Möwen!',
+    'Huuu, hier spukt es! Sogar die Möwen gruseln sich. Das sind die schwersten Schätze von allen. Traust du dich?',
   ],
   keyOpen: 'noch nicht gespielt',
   duoRoles: ['Käpt’n', 'Matrose'],

@@ -2,7 +2,7 @@
 export const es = {
   /* Geschichte und Start */
   tagline: 'La app de tu cofre del tesoro',
-  w1H: '¡Sube la marea!',
+  w1H: '¡Que vienen las gaviotas!',
   w1P: 'El Capitán Botón y la pulpita Anilla han encontrado tesoros en cinco islas. ¡Pero unas gaviotas traviesas se llevan todo lo que brilla! Ayúdales a guardar los tesoros en el cofre.',
   w1Go: '¡Yo ayudo!',
   w2H: '¡Trae tu cofre del tesoro!',
@@ -44,7 +44,7 @@ export const es = {
   toHome: 'Al mapa del tesoro',
   toMap: 'Al mapa del tesoro',
   mapH: 'Tu mapa del tesoro',
-  homeFirst: 'Pon tu cofre en la mesa. ¡El primer tesoro te espera!',
+  homeFirst: 'Pon tu cofre en la mesa y salva el primer tesoro antes de que lleguen las gaviotas.',
   homeNext: 'Pon tu cofre en la mesa. Ahora toca el tesoro {n}.',
   homeAll: 'Los 105 tesoros están a salvo. ¡Las gaviotas se quedan sin nada!',
   goTask: 'Salvar el tesoro {n}',
@@ -72,12 +72,11 @@ export const es = {
   lvReplayP: 'Todos los tesoros de esta isla volverán a esperarte y perderás las monedas que ganaste aquí.',
   isleDoneH: '¡{lv}: conseguido!',
   isle0P: 'Ya sabes cómo funciona. ¡Todas las demás islas están abiertas!',
-  isleDoneP: 'Los {n} tesoros están a salvo. Puedes jugarlos otra vez para ganar más oro.',
+  isleDoneP: 'Los {n} tesoros están a salvo de las gaviotas. Puedes jugarlos otra vez para ganar más oro.',
   islePerfect: 'Los {n} tesoros con oro. ¡No se puede hacer mejor!',
   isleNext: 'Siguiente: {lv}',
   allDoneH: '¡Los {n} tesoros salvados!',
-  allDoneP:
-    'Que suba la marea: las gaviotas se quedan sin nada. ¡El Capitán Botón y Anilla están orgullosos de ti!',
+  allDoneP: '¡Las gaviotas se quedan sin nada! El Capitán Botón y Anilla están orgullosos de ti.',
 
   /* Ein Schatz */
   ph: ['Preparar', 'Pensar', 'Cerrar'],
@@ -173,7 +172,7 @@ export const es = {
   entryOkGo: 'Voy a mirar',
 
   /* Geschafft */
-  winH: ['¡Tesoro a salvo!', '¡Clac, cerrado, conseguido!', '¡Todo encaja!'],
+  winH: ['¡Tesoro a salvo!', '¡Clac, cerrado, conseguido!', '¡Este no se lo llevan las gaviotas!'],
   win3: 'Sin ninguna ayuda. ¡Eso es oro!',
   win2: 'Con una pequeña ayuda. ¡Eso es plata!',
   win1: 'Con un poco de ayuda. ¡Eso es bronce!',
@@ -237,8 +236,8 @@ export const es = {
   /* So geht's */
   rulesH: 'Cómo se juega',
   rulesP: 'Todo lo que tienes que saber sobre tu cofre.',
-  r1h: 'Pon los tesoros a salvo',
-  r1p: 'Sube la marea y las gaviotas vigilan. Pon bien las diez barras en tu cofre. Si la tapa se cierra del todo, el tesoro está a salvo. El Capitán Botón te ayuda con el cofre y Anilla con la tapa.',
+  r1h: 'Salva los tesoros de las gaviotas',
+  r1p: 'Unas gaviotas traviesas se llevan todo lo que brilla. Pon bien las diez barras en tu cofre. Si la tapa se cierra del todo, las gaviotas ya no pueden llevarse el tesoro. El Capitán Botón te ayuda con el cofre y Anilla con la tapa.',
   r2h: 'Cada botón necesita un anillo',
   r2p: 'Al cerrar, cada punto de la tapa toca un punto del cofre. Un botón solo encaja en un anillo. Dos botones o dos anillos se atascan.',
   r3h: '¿Quién toca a quién?',
@@ -272,8 +271,26 @@ export const es = {
   bkSetP: 'Idioma, aspecto y colores de las barras',
   bookP:
     'La historia, las instrucciones, los 105 tesoros y las soluciones en un cuaderno. El A5 es práctico, el A4 se lee mejor.',
-  cardsP:
-    'Tarjetas de 67 x 95 mm, impresas por los dos lados: instrucciones, los 105 tesoros y las soluciones. El mazo cabe en la parte de abajo del cofre si el papel tiene como máximo 0,3 mm de grosor.',
+  cardsP: 'Tarjetas de 67 x 95 mm: instrucciones, los 105 tesoros y las soluciones.',
+  cardsTwo: 'Dos tesoros por tarjeta',
+  cardsOne: 'Con un dorso bonito',
+  cardsKind: 'Tipo de tarjetas',
+  cardsTwoP:
+    '72 tarjetas en 9 hojas, un tesoro por cada lado. Todo el mazo cabe en el cofre si el papel tiene como máximo 0,3 mm de grosor.',
+  cardsOneP:
+    '144 tarjetas en 18 hojas, todas con el mismo dorso. Con papel de 0,3 mm cabe la mitad en el cofre; hasta 0,15 mm, el mazo entero.',
+  fixH: '¿Impresión desplazada?',
+  fixP: '¿No coinciden las dos caras? Imprime una hoja de prueba, mide y desplaza aquí. La dirección es la que ves en la vista previa.',
+  fixFront: 'Cara',
+  fixBack: 'Dorso',
+  fixDir: ['izquierda', 'derecha', 'arriba', 'abajo'],
+  fixMid: 'centrado',
+  fixEdge: 'Voltear la hoja',
+  fixLong: 'borde largo',
+  fixShort: 'borde corto',
+  edgeLong: 'voltear por el borde largo',
+  edgeShort: 'voltear por el borde corto',
+  fixZero: 'Centrar todo',
   backupP: 'Guarda jugadores, monedas y ajustes, por ejemplo para un móvil nuevo.',
   restoreBad: 'Esto no es una partida guardada de esta app.',
   printMine: 'Con los colores de mis barras',
@@ -322,7 +339,7 @@ export const es = {
   printCards: 'Imprimir tarjetas',
   cardsReady: 'Tus tarjetas están listas',
   cardsReadyP:
-    '{n} páginas para {s} hojas A4, ocho tarjetas por hoja. Imprime a doble cara, «voltear por el borde largo», al 100 %. Después corta por las líneas.',
+    '{n} páginas para {s} hojas A4, ocho tarjetas por hoja. Imprime a doble cara, «{e}», al 100 %. Después corta por las líneas.',
   wipe: 'Borrar todos los jugadores',
   removeQ: '¿Borrar a {name}? Se perderá todo su progreso. No se puede deshacer.',
   removeLastQ:
@@ -346,7 +363,9 @@ export const es = {
   adjS: 'Intensidad',
   adjHu: 'Tono',
   adjAgain: 'Medir otra vez',
-  adjFine: 'Ajustar el color actual',
+  adjFine: 'Mezclar tu propio color',
+  mixP: 'Mueve los controles hasta que la barra se parezca a la tuya.',
+  mixCode: 'Código de color del filamento',
   printReady: 'Tu cuaderno está listo',
   printReadyP: '{n} páginas en formato {f}. En el siguiente paso eliges tu impresora o «Guardar como PDF».',
   printNow: 'Imprimir o guardar como PDF',
@@ -408,11 +427,11 @@ export const es = {
   /* Figuren, Schatzkarte, zu zweit */
   who: ['Capitán Botón', 'Anilla'],
   tale: [
-    'Aquí practicamos. ¡Cinco tesoros en la arena y ya sabrás cómo funciona!',
+    'Aquí practicamos. Cinco tesoros en la arena: ¡rápido, al cofre antes de que los vean las gaviotas!',
     'Se está muy bien bajo las palmeras. ¡Por desgracia, las gaviotas piensan lo mismo!',
-    '¡Rayos, qué niebla! Fíjate muy bien o confundirás las barras.',
-    '¡Ay, la arena quema! Mis ocho brazos ya están bailando. ¡Rápido, salvemos los tesoros!',
-    '¡Uuuh, aquí hay fantasmas! Son los tesoros más difíciles de todos. ¿Te atreves?',
+    '¡Rayos, qué niebla! Se oyen gaviotas. Fíjate muy bien o confundirás las barras.',
+    '¡Ay, la arena quema! Mis ocho brazos ya están bailando. ¡Rápido, salvemos los tesoros de las gaviotas!',
+    '¡Uuuh, aquí hay fantasmas! Hasta las gaviotas tienen miedo. Son los tesoros más difíciles de todos. ¿Te atreves?',
   ],
   keyOpen: 'sin jugar todavía',
   duoRoles: ['Capitán', 'Marinero'],

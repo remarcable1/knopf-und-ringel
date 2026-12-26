@@ -2,7 +2,7 @@
 export const en = {
   /* Geschichte und Start */
   tagline: 'The app for your treasure chest',
-  w1H: 'The tide is coming!',
+  w1H: 'The seagulls are coming!',
   w1P: 'Captain Button and Ringlet the octopus have found treasure on five islands. But cheeky seagulls snatch everything that glitters! Help the two of them lock the treasure safely in the chest.',
   w1Go: 'I’ll help!',
   w2H: 'Get your treasure chest!',
@@ -44,7 +44,7 @@ export const en = {
   toHome: 'To the treasure map',
   toMap: 'To the treasure map',
   mapH: 'Your treasure map',
-  homeFirst: 'Put your chest on the table. The first treasure is waiting!',
+  homeFirst: 'Put your chest on the table and save the first treasure before the seagulls get it!',
   homeNext: 'Put your chest on the table. Treasure {n} is next.',
   homeAll: 'All 105 treasures are safe. No luck for the seagulls!',
   goTask: 'Save treasure {n}',
@@ -73,11 +73,11 @@ export const en = {
     'All the treasures on this island will be waiting for you again, and your coins from here will be gone.',
   isleDoneH: '{lv} complete!',
   isle0P: 'Now you know how it works. All the other islands are open!',
-  isleDoneP: 'All {n} treasures are safe. You can play them again to win more gold.',
+  isleDoneP: 'All {n} treasures are safe from the seagulls. You can play them again to win more gold.',
   islePerfect: 'All {n} treasures with gold. It doesn’t get better than that!',
   isleNext: 'Next: {lv}',
   allDoneH: 'All {n} treasures saved!',
-  allDoneP: 'Let the tide come in! The seagulls get nothing. Captain Button and Ringlet are proud of you!',
+  allDoneP: 'The seagulls get nothing! Captain Button and Ringlet are proud of you.',
 
   /* Ein Schatz */
   ph: ['Set up', 'Solve', 'Close'],
@@ -172,7 +172,7 @@ export const en = {
   entryOkGo: 'I’ll check',
 
   /* Geschafft */
-  winH: ['Treasure saved!', 'Snap, shut, done!', 'Everything fits!'],
+  winH: ['Treasure saved!', 'Snap, shut, done!', 'The seagulls won’t get this one!'],
   win3: 'Without any help. That’s gold!',
   win2: 'With a little help. That’s silver!',
   win1: 'With some help. That’s bronze!',
@@ -236,8 +236,8 @@ export const en = {
   /* So geht's */
   rulesH: 'How to play',
   rulesP: 'Everything you need to know about your chest.',
-  r1h: 'Bring the treasure to safety',
-  r1p: 'The tide is rising and the seagulls are watching. Lay all ten bars correctly in your chest. When the lid closes all the way, the treasure is safe. Captain Button helps you with the chest, Ringlet helps with the lid.',
+  r1h: 'Save the treasure from the seagulls',
+  r1p: 'Cheeky seagulls snatch everything that glitters. Lay all ten bars correctly in your chest. When the lid closes all the way, the seagulls can’t get at the treasure. Captain Button helps you with the chest, Ringlet helps with the lid.',
   r2h: 'Every button needs a ring',
   r2p: 'When you close the lid, every spot in the lid meets a spot in the chest. A button only fits into a ring. Two buttons or two rings get stuck.',
   r3h: 'Who meets whom?',
@@ -271,8 +271,26 @@ export const en = {
   bkSetP: 'Language, appearance and bar colours',
   bookP:
     'Story, instructions, all 105 treasures and the solutions as a booklet. A5 is handy, A4 is easiest to read.',
-  cardsP:
-    'Cards of 67 x 95 mm, printed on both sides: instructions, all 105 treasures and the solutions. The stack fits into the bottom of the chest if the paper is no thicker than 0.3 mm.',
+  cardsP: 'Cards of 67 x 95 mm: instructions, all 105 treasures and the solutions.',
+  cardsTwo: 'Two treasures per card',
+  cardsOne: 'With a pretty back',
+  cardsKind: 'Kind of cards',
+  cardsTwoP:
+    '72 cards on 9 sheets, one treasure on each side. The whole stack fits into the chest if the paper is no thicker than 0.3 mm.',
+  cardsOneP:
+    '144 cards on 18 sheets, all with the same back. With 0.3 mm paper half of them fit into the chest, with 0.15 mm or thinner the whole stack does.',
+  fixH: 'Print out of place?',
+  fixP: 'Front and back don’t line up? Print one test sheet, measure it and shift the print here. The direction is as you see the page in the print preview.',
+  fixFront: 'Front',
+  fixBack: 'Back',
+  fixDir: ['left', 'right', 'up', 'down'],
+  fixMid: 'centred',
+  fixEdge: 'Flip the sheet',
+  fixLong: 'long edge',
+  fixShort: 'short edge',
+  edgeLong: 'flip on long edge',
+  edgeShort: 'flip on short edge',
+  fixZero: 'Centre everything',
   backupP: 'Saves players, coins and settings, for example for a new phone.',
   restoreBad: 'This is not a saved game from this app.',
   printMine: 'In my bar colours',
@@ -321,7 +339,7 @@ export const en = {
   printCards: 'Print cards',
   cardsReady: 'Your cards are ready',
   cardsReadyP:
-    '{n} pages for {s} sheets of A4, eight cards per sheet. Print double-sided, “flip on long edge”, at 100 % size. Then cut along the lines.',
+    '{n} pages for {s} sheets of A4, eight cards per sheet. Print double-sided, “{e}”, at 100 % size. Then cut along the lines.',
   wipe: 'Delete all players',
   removeQ: 'Delete {name}? All their progress will be lost. This cannot be undone.',
   removeLastQ:
@@ -345,7 +363,9 @@ export const en = {
   adjS: 'Vividness',
   adjHu: 'Hue',
   adjAgain: 'Measure again',
-  adjFine: 'Fine-tune the current colour',
+  adjFine: 'Mix your own colour',
+  mixP: 'Move the sliders until the bar looks like yours.',
+  mixCode: 'Filament colour code',
   printReady: 'Your booklet is ready',
   printReadyP: '{n} pages in {f}. In the next step you choose your printer or “Save as PDF”.',
   printNow: 'Print or save as PDF',
@@ -407,11 +427,11 @@ export const en = {
   /* Figuren, Schatzkarte, zu zweit */
   who: ['Captain Button', 'Ringlet'],
   tale: [
-    'This is where we practise. Five treasures in the sand and you’ll know how it works!',
+    'This is where we practise. Five treasures in the sand. Quick, into the chest before the seagulls spot them!',
     'It’s lovely under the palm trees. Sadly, the seagulls think so too!',
-    'Blimey, this fog! Look very closely, or you’ll mix up the bars.',
-    'Ouch, hot sand! My eight arms are dancing already. Quick, let’s save the treasures!',
-    'Wooo, it’s haunted here! These are the hardest treasures of all. Do you dare?',
+    'Blimey, this fog! Seagulls are screeching somewhere. Look closely, or you’ll mix up the bars.',
+    'Ouch, hot sand! My eight arms are dancing already. Quick, let’s save the treasures from the seagulls!',
+    'Wooo, it’s haunted here! Even the seagulls are scared. These are the hardest treasures of all. Do you dare?',
   ],
   keyOpen: 'not played yet',
   duoRoles: ['Captain', 'Sailor'],

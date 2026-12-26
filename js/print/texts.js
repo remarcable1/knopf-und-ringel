@@ -11,7 +11,7 @@ export const PRINT_TEXTS = {
     play: [
       ['Aufbauen', 'Leg die Riegel genauso in deine Truhe und in den Deckel wie auf dem Bild.'],
       ['Knobeln', 'Finde den Platz für die übrigen Riegel. Jeder Knopf braucht einen Ring.'],
-      ['Zuklappen', 'Geht der Deckel ganz zu, ist der Schatz gesichert!'],
+      ['Zuklappen', 'Geht der Deckel ganz zu, ist der Schatz vor den Möwen sicher!'],
     ],
     readH: 'So liest du ein Bild',
     read: [
@@ -44,7 +44,7 @@ export const PRINT_TEXTS = {
     play: [
       ['Set up', 'Lay the bars in your chest and in the lid exactly as the picture shows.'],
       ['Solve', 'Find the right places for the bars that are left. Every button needs a ring.'],
-      ['Close', 'If the lid closes all the way, the treasure is safe!'],
+      ['Close', 'If the lid closes all the way, the treasure is safe from the seagulls!'],
     ],
     readH: 'How to read a picture',
     read: [
@@ -77,7 +77,7 @@ export const PRINT_TEXTS = {
     play: [
       ['Préparer', 'Pose les barres dans ton coffre et dans le couvercle exactement comme sur l’image.'],
       ['Chercher', 'Trouve la place des barres qui restent. Chaque bouton a besoin d’un anneau.'],
-      ['Fermer', 'Si le couvercle se ferme en entier, le trésor est sauvé !'],
+      ['Fermer', 'Si le couvercle se ferme en entier, le trésor est à l’abri des mouettes !'],
     ],
     readH: 'Comment lire une image',
     read: [
@@ -110,7 +110,7 @@ export const PRINT_TEXTS = {
     play: [
       ['Preparar', 'Pon las barras en tu cofre y en la tapa igual que en el dibujo.'],
       ['Pensar', 'Encuentra el sitio de las barras que quedan. Cada botón necesita un anillo.'],
-      ['Cerrar', 'Si la tapa se cierra del todo, ¡el tesoro está a salvo!'],
+      ['Cerrar', 'Si la tapa se cierra del todo, ¡el tesoro está a salvo de las gaviotas!'],
     ],
     readH: 'Cómo leer un dibujo',
     read: [

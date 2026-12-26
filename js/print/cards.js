@@ -1,7 +1,9 @@
 import { boat, captain, compass, octopus, waves } from '../art/figures.js';
+import { cardBack } from '../art/cardback.js';
 import { cardScene } from '../art/scenes.js';
 import { barPicture } from '../chest/bar.js';
 import { chestPicture } from '../chest/pictures.js';
+import { CARD_PRINT } from '../config.js';
 import { app } from '../core/state.js';
 import { LEVEL_TASKS, TASKS } from '../core/tasks.js';
 import { t } from '../i18n/index.js';
@@ -42,8 +44,16 @@ const box = (title, html) => `<div class="tip"><b>${title}</b>${html}</div>`;
 
 const PER_SHEET = 8;
 
-/** Alle Karten, 67 x 95 mm. So passen sie ins Geheimfach der Truhe. Auf ein A4-Blatt gehen acht, quer gelegt. */
-export function cardPages() {
+/** Gemeinsame Rückseite der einseitigen Karten. */
+const backCard = () => card(cardBack(gameName()), 'cback');
+
+/**
+ * Alle Karten, 67 x 95 mm. Auf ein A4-Blatt gehen acht, quer gelegt.
+ * single = false: Schatz auf beiden Seiten, 72 Karten, so passen sie alle ins Geheimfach der Truhe.
+ * single = true: vorne ein Schatz, hinten die gemeinsame Rückseite, 144 Karten.
+ * fix: Druckkorrektur, siehe CARD_PRINT in js/config.js.
+ */
+export function cardPages({ single = false, fix = CARD_PRINT } = {}) {
   const T = text(),
     solutions = [];
   for (let i = 0; i < TASKS.length; i += 4) solutions.push(solutionCard(TASKS.slice(i, i + 4)));
@@ -74,16 +84,37 @@ export function cardPages() {
   ];
 
   const none = '<div class="card"></div>',
-    cards = [];
-  for (let i = 0; i < sides.length; i += 2) cards.push([sides[i], sides[i + 1] || none]);
+    cards = single
+      ? sides.map(side => [side, backCard()])
+      : Array.from({ length: Math.ceil(sides.length / 2) }, (_, i) => [
+          sides[2 * i],
+          sides[2 * i + 1] || none,
+        ]),
+    page = (rear, x, y, turned, list) =>
+      `<section class="page cards${rear ? ' rear' : ''}${turned ? ' turned' : ''}"><div class="sheet" style="--x:${x}mm;--y:${y}mm">${list.join('')}</div></section>`,
+    empty = [none, none];
   let out = '';
   for (let i = 0; i < cards.length; i += PER_SHEET) {
-    const sheet = Array.from({ length: PER_SHEET }, (_, k) => cards[i + k] || [none, none]),
-      /* Rückseiten sind in jeder Reihe gespiegelt, damit sie beim Wenden zusammenpassen */
-      backs = sheet.map((_, k) => sheet[k < 4 ? 3 - k : 11 - k]);
+    /* Auf dem Hochformat-Blatt liegen zwei Karten nebeneinander und vier untereinander.
+       Vorne stehen die ersten vier links, von unten nach oben. Hinten sind links und rechts vertauscht,
+       damit nach dem Wenden jede Rückseite hinter ihrer Vorderseite liegt. */
+    const at = (row, column) => cards[i + column * 4 + 3 - row] || empty,
+      rows = [0, 1, 2, 3];
     out +=
-      `<section class="page cards"><div class="sheet">${sheet.map(c => c[0]).join('')}</div></section>` +
-      `<section class="page cards rear"><div class="sheet">${backs.map(c => c[1]).join('')}</div></section>`;
+      page(
+        false,
+        fix.front_x_mm,
+        fix.front_y_mm,
+        false,
+        rows.flatMap(r => [at(r, 0)[0], at(r, 1)[0]]),
+      ) +
+      page(
+        true,
+        fix.back_x_mm,
+        fix.back_y_mm,
+        fix.flip_edge === 'short',
+        rows.flatMap(r => [at(r, 1)[1], at(r, 0)[1]]),
+      );
   }
   return out;
 }

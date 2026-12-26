@@ -340,6 +340,14 @@
   top: -34px;
   animation: fly 3.6s ease-in-out infinite alternate;
 }
+.iscene .g1 {
+  position: absolute;
+  z-index: 1;
+  width: 52px;
+  right: 8%;
+  top: -6px;
+  animation: fly 3.6s ease-in-out infinite alternate;
+}
 .scene .boat {
   flex: 0 1 44%;
   width: 170px;

@@ -1,4 +1,4 @@
-import { coin, miniChest, waves } from '../art/figures.js';
+import { coin, gull, miniChest, waves } from '../art/figures.js';
 import { landscape } from '../art/scenes.js';
 import { coinsOf, introDone, levelSolved } from '../core/progress.js';
 import { app, player } from '../core/state.js';
@@ -20,7 +20,7 @@ export function viewIsland() {
     full = a === b,
     /* Auf jeder zweiten Insel erzählt die Krake */
     story = speech(l % 2, full ? t('isleFull') : t('tale')[l], full ? 'happy' : l === 4 ? 'worry' : 'hello');
-  return `<main class="view isl at${l}" style="${lvStyle(l)}"><section class="ihead sea">${landscape(l)}<header class="tbar"><button class="ib" data-act="up" aria-label="${esc(t('back'))}">${ic('back')}</button><h1>${t('lv')[l]}<small>${t('lvSub')[l]}</small></h1>${sayButton()}</header><div class="iscene">${story}</div>${waves()}</section>
+  return `<main class="view isl at${l}" style="${lvStyle(l)}"><section class="ihead sea">${landscape(l)}<header class="tbar"><button class="ib" data-act="up" aria-label="${esc(t('back'))}">${ic('back')}</button><h1>${t('lv')[l]}<small>${t('lvSub')[l]}</small></h1>${sayButton()}</header><div class="iscene">${full ? '' : gull('g1')}${story}</div>${waves()}</section>
     <div class="body"><div class="secth"><h2>${t('solvedOf', { a, b })}</h2>${purse(coinsOf(player(), tasks))}</div>
       ${full ? '' : `<p class="mid">${t(locked ? 'lvLocked' : 'isleHint')}</p>`}
       ${islandMap(l)}

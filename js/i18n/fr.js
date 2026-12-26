@@ -2,7 +2,7 @@
 export const fr = {
   /* Geschichte und Start */
   tagline: 'L’appli de ton coffre au trésor',
-  w1H: 'La marée monte !',
+  w1H: 'Les mouettes arrivent !',
   w1P: 'Capitaine Bouton et Annelle la pieuvre ont trouvé des trésors sur cinq îles. Mais des mouettes coquines volent tout ce qui brille ! Aide-les à mettre les trésors à l’abri dans le coffre.',
   w1Go: 'Je vous aide !',
   w2H: 'Va chercher ton coffre !',
@@ -44,7 +44,7 @@ export const fr = {
   toHome: 'Vers la carte au trésor',
   toMap: 'Vers la carte au trésor',
   mapH: 'Ta carte au trésor',
-  homeFirst: 'Pose ton coffre sur la table. Le premier trésor t’attend !',
+  homeFirst: 'Pose ton coffre sur la table et sauve le premier trésor avant les mouettes !',
   homeNext: 'Pose ton coffre sur la table. C’est le tour du trésor {n}.',
   homeAll: 'Les 105 trésors sont à l’abri. Les mouettes n’ont plus rien !',
   goTask: 'Sauver le trésor {n}',
@@ -72,12 +72,11 @@ export const fr = {
   lvReplayP: 'Tous les trésors de cette île t’attendront à nouveau, et tu perdras les pièces gagnées ici.',
   isleDoneH: '{lv} : c’est réussi !',
   isle0P: 'Maintenant, tu sais comment faire. Toutes les autres îles sont ouvertes !',
-  isleDoneP: 'Les {n} trésors sont à l’abri. Tu peux les rejouer pour gagner plus d’or.',
+  isleDoneP: 'Les {n} trésors sont à l’abri des mouettes. Tu peux les rejouer pour gagner plus d’or.',
   islePerfect: 'Les {n} trésors en or. On ne peut pas faire mieux !',
   isleNext: 'Suite : {lv}',
   allDoneH: 'Les {n} trésors sont sauvés !',
-  allDoneP:
-    'La marée peut monter, les mouettes n’auront rien. Capitaine Bouton et Annelle sont fiers de toi !',
+  allDoneP: 'Les mouettes n’auront rien ! Capitaine Bouton et Annelle sont fiers de toi.',
 
   /* Ein Schatz */
   ph: ['Préparer', 'Chercher', 'Fermer'],
@@ -172,7 +171,7 @@ export const fr = {
   entryOkGo: 'Je vérifie',
 
   /* Geschafft */
-  winH: ['Trésor sauvé !', 'Clac, fermé, gagné !', 'Tout va ensemble !'],
+  winH: ['Trésor sauvé !', 'Clac, fermé, gagné !', 'Celui-là, les mouettes ne l’auront pas !'],
   win3: 'Sans aucune aide. C’est de l’or !',
   win2: 'Avec une petite aide. C’est de l’argent !',
   win1: 'Avec un peu d’aide. C’est du bronze !',
@@ -236,8 +235,8 @@ export const fr = {
   /* So geht's */
   rulesH: 'Règles du jeu',
   rulesP: 'Tout ce qu’il faut savoir sur ton coffre.',
-  r1h: 'Mets les trésors à l’abri',
-  r1p: 'La marée monte et les mouettes guettent. Pose bien les dix barres dans ton coffre. Si le couvercle se ferme en entier, le trésor est sauvé. Capitaine Bouton t’aide pour le coffre, Annelle pour le couvercle.',
+  r1h: 'Sauve les trésors des mouettes',
+  r1p: 'Des mouettes coquines volent tout ce qui brille. Pose bien les dix barres dans ton coffre. Si le couvercle se ferme en entier, les mouettes ne peuvent plus prendre le trésor. Capitaine Bouton t’aide pour le coffre, Annelle pour le couvercle.',
   r2h: 'Chaque bouton a besoin d’un anneau',
   r2p: 'Quand tu fermes, chaque place du couvercle touche une place du coffre. Un bouton ne va que dans un anneau. Deux boutons ou deux anneaux coincent.',
   r3h: 'Qui touche qui ?',
@@ -272,8 +271,26 @@ export const fr = {
   bkSetP: 'Langue, apparence et couleurs des barres',
   bookP:
     'L’histoire, les règles, les 105 trésors et les solutions dans un livret. L’A5 est pratique, l’A4 se lit le mieux.',
-  cardsP:
-    'Cartes de 67 x 95 mm, imprimées recto verso : règles, les 105 trésors et les solutions. Le paquet tient en bas du coffre si le papier ne dépasse pas 0,3 mm d’épaisseur.',
+  cardsP: 'Cartes de 67 x 95 mm : règles, les 105 trésors et les solutions.',
+  cardsTwo: 'Deux trésors par carte',
+  cardsOne: 'Avec un joli dos',
+  cardsKind: 'Type de cartes',
+  cardsTwoP:
+    '72 cartes sur 9 feuilles, un trésor de chaque côté. Tout le paquet tient dans le coffre si le papier ne dépasse pas 0,3 mm d’épaisseur.',
+  cardsOneP:
+    '144 cartes sur 18 feuilles, toutes avec le même dos. Avec du papier de 0,3 mm, la moitié tient dans le coffre ; jusqu’à 0,15 mm, tout le paquet.',
+  fixH: 'Impression décalée ?',
+  fixP: 'Le recto et le verso ne tombent pas juste ? Imprime une feuille d’essai, mesure et décale ici. Le sens est celui de l’aperçu avant impression.',
+  fixFront: 'Recto',
+  fixBack: 'Verso',
+  fixDir: ['gauche', 'droite', 'haut', 'bas'],
+  fixMid: 'centré',
+  fixEdge: 'Retourner la feuille',
+  fixLong: 'bord long',
+  fixShort: 'bord court',
+  edgeLong: 'retourner sur le bord long',
+  edgeShort: 'retourner sur le bord court',
+  fixZero: 'Tout centrer',
   backupP: 'Enregistre les joueurs, les pièces et les réglages, par exemple pour un nouveau téléphone.',
   restoreBad: 'Ce n’est pas une sauvegarde de cette appli.',
   printMine: 'Avec les couleurs de mes barres',
@@ -322,7 +339,7 @@ export const fr = {
   printCards: 'Imprimer les cartes',
   cardsReady: 'Tes cartes sont prêtes',
   cardsReadyP:
-    '{n} pages pour {s} feuilles A4, huit cartes par feuille. Imprime en recto verso, « retourner sur le bord long », à 100 %. Coupe ensuite le long des lignes.',
+    '{n} pages pour {s} feuilles A4, huit cartes par feuille. Imprime en recto verso, « {e} », à 100 %. Coupe ensuite le long des lignes.',
   wipe: 'Supprimer tous les joueurs',
   removeQ: 'Supprimer {name} ? Toute sa progression sera perdue. Cette action est définitive.',
   removeLastQ:
@@ -346,7 +363,9 @@ export const fr = {
   adjS: 'Intensité',
   adjHu: 'Teinte',
   adjAgain: 'Mesurer à nouveau',
-  adjFine: 'Ajuster finement la couleur actuelle',
+  adjFine: 'Mélanger ta propre couleur',
+  mixP: 'Bouge les curseurs jusqu’à ce que la barre ressemble à la tienne.',
+  mixCode: 'Code couleur du filament',
   printReady: 'Ton livret est prêt',
   printReadyP:
     '{n} pages au format {f}. À l’étape suivante, tu choisis ton imprimante ou « Enregistrer en PDF ».',
@@ -409,11 +428,11 @@ export const fr = {
   /* Figuren, Schatzkarte, zu zweit */
   who: ['Capitaine Bouton', 'Annelle'],
   tale: [
-    'Ici, on s’entraîne. Cinq trésors dans le sable, et tu sauras comment ça marche !',
+    'Ici, on s’entraîne. Cinq trésors dans le sable : vite, dans le coffre, avant que les mouettes les voient !',
     'On est bien sous les palmiers. Hélas, les mouettes le pensent aussi !',
-    'Mille sabords, quel brouillard ! Regarde bien, sinon tu vas confondre les barres.',
-    'Aïe, le sable brûle ! Mes huit bras dansent déjà. Vite, sauvons les trésors !',
-    'Houuu, c’est hanté ici ! Voici les trésors les plus difficiles de tous. Tu oses ?',
+    'Mille sabords, quel brouillard ! Des mouettes crient quelque part. Regarde bien, sinon tu vas confondre les barres.',
+    'Aïe, le sable brûle ! Mes huit bras dansent déjà. Vite, sauvons les trésors des mouettes !',
+    'Houuu, c’est hanté ici ! Même les mouettes ont peur. Voici les trésors les plus difficiles de tous. Tu oses ?',
   ],
   keyOpen: 'pas encore joué',
   duoRoles: ['Capitaine', 'Matelot'],

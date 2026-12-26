@@ -1,4 +1,4 @@
-import { DEF_COLORS, KEY, LANGS } from '../config.js';
+import { CARD_PRINT, CARD_PRINT_MAX, DEF_COLORS, KEY, LANGS } from '../config.js';
 
 export function load() {
   let s = null;
@@ -23,6 +23,11 @@ export function normalize(s) {
   }
   if (!['auto', 'light', 'dark'].includes(s.theme)) s.theme = 'auto';
   s.motion = s.motion !== false;
+  const fix = s.cardPrint && typeof s.cardPrint === 'object' ? s.cardPrint : {};
+  s.cardPrint = { ...CARD_PRINT };
+  for (const k of ['front_x_mm', 'front_y_mm', 'back_x_mm', 'back_y_mm'])
+    if (Number.isFinite(fix[k])) s.cardPrint[k] = Math.max(-CARD_PRINT_MAX, Math.min(CARD_PRINT_MAX, fix[k]));
+  if (['long', 'short'].includes(fix.flip_edge)) s.cardPrint.flip_edge = fix.flip_edge;
   if (s.lid !== 'flat') s.lid = 'arch';
   if (typeof s.drawer !== 'boolean') s.drawer = s.players.some(p => p && p.secret) ? true : null;
   s.players = s.players.filter(p => p && p.id && typeof p.name === 'string');
@@ -73,6 +78,7 @@ export const app = {
   restore: null,
   camera: null,
   adjust: null,
+  mix: null,
   photo: null,
   shareImage: null,
 };
