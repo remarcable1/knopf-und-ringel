@@ -245,7 +245,7 @@ export const fr = {
   r4h: 'Chaque barre a deux côtés',
   r4p: 'Un côté a un rond, l’autre un triangle. Les boutons et les anneaux sont différents de chaque côté. Tu peux retourner chaque barre et la faire tourner.',
   r5h: 'Retirer les barres',
-  r5p: 'Appuie sur un bout, et l’autre se lève. Les barres du couvercle sortent par le haut. Tu peux prendre chaque barre toute seule.',
+  r5p: 'Tourne un peu la barre du coffre sur le côté, tu pourras alors la saisir et la sortir. Les barres du couvercle sortent par le haut. Tu peux prendre chaque barre séparément.',
   r6h: 'Gagner des pièces',
   r6p: 'Chaque trésor sauvé te donne une pièce. Moins tu as besoin d’aide, plus elle a de valeur.',
   r7h: 'À deux : à vos ordres, capitaine !',

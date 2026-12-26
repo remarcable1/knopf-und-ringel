@@ -246,7 +246,7 @@ export const es = {
   r4h: 'Cada barra tiene dos lados',
   r4p: 'Un lado tiene un círculo y el otro un triángulo. Los botones y los anillos son distintos en cada lado. Puedes darle la vuelta a cada barra y también girarla.',
   r5h: 'Sacar las barras',
-  r5p: 'Aprieta un extremo y el otro sube. Las barras de la tapa salen por arriba. Puedes sacar cada barra por separado.',
+  r5p: 'Gira un poco hacia un lado la barra del cofre y así podrás agarrarla y sacarla. Las barras de la tapa salen por arriba. Puedes sacar cada barra por separado.',
   r6h: 'Ganar monedas',
   r6p: 'Por cada tesoro que salvas recibes una moneda. Cuanta menos ayuda necesites, más vale.',
   r7h: 'A dos: ¡a la orden, capitán!',

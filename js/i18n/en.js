@@ -247,7 +247,7 @@ export const en = {
   r4h: 'Every bar has two sides',
   r4p: 'One side has a circle, the other a triangle. The buttons and rings are different on each side. You can flip every bar over and turn it around.',
   r5h: 'Taking bars out',
-  r5p: 'Push one end down and the other end comes up. Pull the bars in the lid out at the top. You can take out any bar on its own.',
+  r5p: 'Twist a bar in the chest a little to the side, then you can grip it and lift it out. Pull the bars in the lid out at the top. You can take out any bar on its own.',
   r6h: 'Collecting coins',
   r6p: 'You get a coin for every treasure you save. The less help you need, the more it is worth.',
   r7h: 'For two: Captain’s orders!',

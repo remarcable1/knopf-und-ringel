@@ -246,7 +246,7 @@ export const de = {
   r4h: 'Jeder Riegel hat zwei Seiten',
   r4p: 'Eine Seite hat einen Kreis, die andere ein Dreieck. Knöpfe und Ringe sitzen auf jeder Seite anders. Du kannst jeden Riegel umdrehen und herumdrehen.',
   r5h: 'Riegel wieder herausholen',
-  r5p: 'Drück ein Ende nach unten, dann kommt das andere hoch. Aus dem Deckel ziehst du die Riegel nach oben heraus. Du kannst jeden einzeln nehmen.',
+  r5p: 'Dreh einen Riegel in der Truhe ein Stück zur Seite, dann kannst du ihn greifen und herausheben. Aus dem Deckel ziehst du die Riegel nach oben heraus. Du kannst jeden einzeln nehmen.',
   r6h: 'Münzen sammeln',
   r6p: 'Für jeden gesicherten Schatz bekommst du eine Münze. Je weniger Hilfe du brauchst, desto wertvoller ist sie.',
   r7h: 'Zu zweit: Käpt’n, sag an!',
