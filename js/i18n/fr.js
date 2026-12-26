@@ -129,9 +129,9 @@ export const fr = {
 
   /* Zuklappen */
   shutH: 'Le couvercle est-il bien fermé ?',
-  shutP: 'Les dix barres doivent être dedans. Ferme le couvercle et appuie doucement devant jusqu’au clic.',
+  shutP: 'Les dix barres doivent être dedans. Ferme le couvercle sans forcer. Est-il bien posé tout autour ?',
   shutP2:
-    'Ferme le couvercle jusqu’au clic. Puis tire le cadenas devant. Si le tiroir secret s’ouvre, tout est juste.',
+    'Ferme le couvercle en entier, sans forcer. Puis tire le cadenas devant. Si le tiroir secret s’ouvre, tout est juste.',
   shutYes: 'Oui, fermé !',
   shutNo: 'Il coince',
   jamH: 'Le couvercle coince ? Pas grave !',
@@ -167,6 +167,7 @@ export const fr = {
     'Chaque barre est-elle bien à plat dans sa rangée ?',
     'Les barres du couvercle sont-elles tout en bas ?',
     'Toutes les barres sont-elles exactement comme sur l’image ?',
+    'Le verrou doré du couvercle est-il bien ouvert ?',
   ],
   entryOkGo: 'Je vérifie',
 
@@ -262,7 +263,7 @@ export const fr = {
   /* Für Erwachsene */
   safeH: 'Sécurité',
   safeP:
-    'Ne convient pas aux enfants de moins de 3 ans, car de petites pièces peuvent se détacher. Le coffre a besoin d’une table bien plane. Vérifiez de temps en temps les vis, le cadenas et les pièces dorées.',
+    'Ne convient pas aux enfants de moins de 3 ans, car de petites pièces peuvent se détacher. Le coffre a besoin d’une table bien plane. Vérifiez de temps en temps les vis, le cadenas et les pièces dorées. Pour ranger le coffre, fermer le verrou doré du couvercle ; le rouvrir pour jouer.',
   treatH: 'Astuce : cacher une surprise',
   treatP:
     'Certains coffres ont en bas un tiroir secret, que l’appli ne révèle qu’après le premier trésor. Les pièces d’or imprimées vont devant, les cartes derrière, sur le lève-cartes. Des bonbons seulement emballés. Le tiroir s’enclenche quand le coffre est ouvert.',

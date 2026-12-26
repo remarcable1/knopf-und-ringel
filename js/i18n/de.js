@@ -129,9 +129,10 @@ export const de = {
 
   /* Zuklappen */
   shutH: 'Ist der Deckel ganz zu?',
-  shutP: 'Alle zehn Riegel müssen drin sein. Klapp den Deckel zu und drück vorne sanft, bis es klickt.',
+  shutP:
+    'Alle zehn Riegel müssen drin sein. Klapp den Deckel zu, ohne fest zu drücken. Liegt er ringsum auf?',
   shutP2:
-    'Klapp den Deckel zu, bis es klickt. Dann zieh vorne am Schloss. Geht das Geheimfach auf, stimmt alles.',
+    'Klapp den Deckel ganz zu, ohne fest zu drücken. Dann zieh vorne am Schloss. Geht das Geheimfach auf, stimmt alles.',
   shutYes: 'Ja, zu!',
   shutNo: 'Er klemmt',
   jamH: 'Der Deckel klemmt? Kein Problem!',
@@ -167,6 +168,7 @@ export const de = {
     'Liegt jeder Riegel flach in seiner Reihe?',
     'Stecken die Riegel im Deckel ganz unten?',
     'Sehen alle Riegel genauso aus wie auf dem Bild?',
+    'Ist der goldene Verschluss am Deckel aufgeschoben?',
   ],
   entryOkGo: 'Ich schaue nach',
 
@@ -262,7 +264,7 @@ export const de = {
   /* Für Erwachsene */
   safeH: 'Sicherheit',
   safeP:
-    'Nicht für Kinder unter 3 Jahren, denn es gibt lösbare Kleinteile. Die Truhe braucht einen ebenen Tisch. Schrauben, Schloss und Goldteile ab und zu nachsehen.',
+    'Nicht für Kinder unter 3 Jahren, denn es gibt lösbare Kleinteile. Die Truhe braucht einen ebenen Tisch. Schrauben, Schloss und Goldteile ab und zu nachsehen. Zum Verstauen den goldenen Verschluss am Deckel zuschieben, zum Spielen wieder auf.',
   treatH: 'Tipp: Überraschung verstecken',
   treatP:
     'Manche Truhen haben unten ein Geheimfach, das die App erst nach dem ersten Schatz verrät. Vorn passen die gedruckten Goldmünzen hinein, hinten liegen die Karten auf dem Kartenheber. Süßes nur verpackt hineinlegen. Bei offener Truhe rastet das Fach ein.',

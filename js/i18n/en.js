@@ -130,9 +130,10 @@ export const en = {
 
   /* Zuklappen */
   shutH: 'Is the lid fully closed?',
-  shutP: 'All ten bars must be inside. Close the lid and press gently at the front until it clicks.',
+  shutP:
+    'All ten bars must be inside. Close the lid without pressing hard. Does it lie flat all the way round?',
   shutP2:
-    'Close the lid until it clicks. Then pull the lock at the front. If the secret drawer opens, everything is right.',
+    'Close the lid all the way without pressing hard. Then pull the lock at the front. If the secret drawer opens, everything is right.',
   shutYes: 'Yes, closed!',
   shutNo: 'It’s stuck',
   jamH: 'Is the lid stuck? No problem!',
@@ -168,6 +169,7 @@ export const en = {
     'Is every bar lying flat in its row?',
     'Are the bars in the lid pushed all the way down?',
     'Do all the bars look exactly like the picture?',
+    'Is the golden latch on the lid slid open?',
   ],
   entryOkGo: 'I’ll check',
 
@@ -263,7 +265,7 @@ export const en = {
   /* Für Erwachsene */
   safeH: 'Safety',
   safeP:
-    'Not for children under 3, because there are small parts that can come off. The chest needs a level table. Check the screws, lock and gold parts from time to time.',
+    'Not for children under 3, because there are small parts that can come off. The chest needs a level table. Check the screws, lock and gold parts from time to time. Slide the golden latch on the lid shut for storage and open it again to play.',
   treatH: 'Tip: hide a surprise',
   treatP:
     'Some chests have a secret drawer at the bottom, which the app only reveals after the first treasure. The printed gold coins fit in the front, the cards lie on the card lifter at the back. Sweets only if wrapped. The drawer clicks in when the chest is open.',

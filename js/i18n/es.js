@@ -130,9 +130,9 @@ export const es = {
   /* Zuklappen */
   shutH: '¿La tapa está bien cerrada?',
   shutP:
-    'Las diez barras tienen que estar dentro. Cierra la tapa y aprieta suavemente por delante hasta que haga clic.',
+    'Las diez barras tienen que estar dentro. Cierra la tapa sin apretar fuerte. ¿Queda bien apoyada por todos lados?',
   shutP2:
-    'Cierra la tapa hasta que haga clic. Luego tira del candado de delante. Si se abre el cajón secreto, todo está bien.',
+    'Cierra la tapa del todo, sin apretar fuerte. Luego tira del candado de delante. Si se abre el cajón secreto, todo está bien.',
   shutYes: '¡Sí, cerrada!',
   shutNo: 'Se atasca',
   jamH: '¿La tapa se atasca? ¡No pasa nada!',
@@ -168,6 +168,7 @@ export const es = {
     '¿Cada barra está plana en su fila?',
     '¿Las barras de la tapa están abajo del todo?',
     '¿Todas las barras están igual que en el dibujo?',
+    '¿Está abierto el cierre dorado de la tapa?',
   ],
   entryOkGo: 'Voy a mirar',
 
@@ -263,7 +264,7 @@ export const es = {
   /* Für Erwachsene */
   safeH: 'Seguridad',
   safeP:
-    'No apto para menores de 3 años, porque hay piezas pequeñas que se pueden soltar. El cofre necesita una mesa plana. Conviene revisar de vez en cuando los tornillos, el candado y las piezas doradas.',
+    'No apto para menores de 3 años, porque hay piezas pequeñas que se pueden soltar. El cofre necesita una mesa plana. Conviene revisar de vez en cuando los tornillos, el candado y las piezas doradas. Para guardar el cofre, cerrar el pestillo dorado de la tapa; abrirlo otra vez para jugar.',
   treatH: 'Idea: esconder una sorpresa',
   treatP:
     'Algunos cofres tienen abajo un cajón secreto que la app solo descubre después del primer tesoro. Delante caben las monedas de oro impresas y detrás van las tarjetas, sobre el elevador de tarjetas. Dulces solo si van envueltos. Con el cofre abierto, el cajón queda encajado.',

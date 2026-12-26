@@ -112,13 +112,15 @@
   left: 0;
   top: calc((68.3 + 71) * var(--mm));
   width: 100%;
-  height: calc(68 * var(--mm));
+  /* Der Bügel ragt 12 mm über die Kante, vor den Deckel. Darum steht das Bild knapp vor der Wand. */
+  --up: 12;
+  height: calc((67 + var(--up)) * var(--mm));
   background:
     url('../assets/img/front.webp') 0 0 / 100% 100%,
-    linear-gradient(#5d3016, #5d3016) 50% calc(2 * var(--mm)) / calc(140 * var(--mm)) calc(63 * var(--mm))
-      no-repeat;
+    linear-gradient(#5d3016, #5d3016) 50% calc((var(--up) - 2) * var(--mm)) / calc(140 * var(--mm))
+      calc(66 * var(--mm)) no-repeat;
   transform-origin: 50% 0;
-  transform: rotateX(-90deg) translateY(calc(-1 * var(--mm)));
+  transform: rotateX(-90deg) translate3d(0, calc(var(--up) * -1 * var(--mm)), calc(0.8 * var(--mm)));
 }
 
 /* Flacher Deckel, ohne Geheimfach ist auch der Kasten niedriger */
@@ -130,12 +132,18 @@
   background-image: url('../assets/img/lidfront-flat.webp');
   transform: translateZ(calc(-3.4 * var(--mm))) rotateX(90deg);
 }
+/* Flacher Deckel mit Geheimfach: Schloss ohne Bügel, das Bild hat oben 3 mm Luft für die Fuge */
+.flat:not(.low) .front {
+  --up: 4;
+  background-image: url('../assets/img/front-flat-drawer.webp'), linear-gradient(#5d3016, #5d3016);
+}
 .low .front {
-  height: calc(52 * var(--mm));
+  --up: 9;
+  height: calc((51 + var(--up)) * var(--mm));
   background:
     url('../assets/img/front-flat.webp') 0 0 / 100% 100%,
-    linear-gradient(#5d3016, #5d3016) 50% calc(2 * var(--mm)) / calc(140 * var(--mm)) calc(47 * var(--mm))
-      no-repeat;
+    linear-gradient(#5d3016, #5d3016) 50% calc((var(--up) - 2) * var(--mm)) / calc(140 * var(--mm))
+      calc(50 * var(--mm)) no-repeat;
 }
 
 /* Zu zweit: Es ist nur eine Hälfte da, dafür größer */

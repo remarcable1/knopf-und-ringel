@@ -1,6 +1,6 @@
 {
   "name": "schatztruhe",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "description": "Begleit-App zur Schatztruhe",
   "type": "module",
